@@ -1,0 +1,83 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap"
+	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt">
+	<ObjectPageSection id="id_OPS_it0006" title="{i18n>title0006}">
+		<subSections>
+			<ObjectPageSubSection id="id_OPSS_it0006">
+				<blocks>
+					<m:IconTabBar expanded="{device>/isNoPhone}">
+						<m:items>
+							<m:IconTabFilter text="{i18n>title0006}">
+								<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="false"/>
+								<form:SimpleForm id="id_SF_it0006" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3"
+									emptySpanL="4" emptySpanM="4" columnsL="1" columnsM="1">
+									<form:toolbar>
+										<m:Toolbar>
+											<m:ToolbarSpacer/>
+											<m:Button id="btnSave0006" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0006"/>
+											<m:Button id="btnEdit0006" icon="sap-icon://edit" text="{i18n>btnEdit}" press="_onBtnClick0006"/>
+										</m:Toolbar>
+									</form:toolbar>
+									<form:content>
+										<m:Label text="{i18n>Statu}" class="formLabel"/>
+										<m:MessageStrip text="{ parts: [ {path:'mainView>/Address/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
+											type="{ path: 'mainView>/Address/Statu', formatter: '.formatter.StatuState' }" showIcon="false" showCloseButton="false"/>
+										<!--1. adres satırı-->
+										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Stras/@sap:label}" class="formLabel"/>
+										<m:Input value="{mainView>/Address/Pnnnn/Stras}" maxLength="40" valueState="{/Strasf}" type="Text"
+											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
+								 
+							
+										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Locat/@sap:label}" class="formLabel"/>
+										<m:Input value="{mainView>/Address/Pnnnn/Locat}" maxLength="40" valueState="{/Locatf}" type="Text"
+											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
+
+										<!--İl / İlçe-->
+										<m:Label text="{sap>/#PersonelData0006/Pnnnn/State/@sap:label}" class="formLabel"/>
+										<m:Input id="id_State" type="Text" showValueHelp="true" valueHelpOnly="true" value="{mainView>/Address/Pnnnn/State}"
+											valueHelpRequest="_handleVHOpen" width="15rem" enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"
+											fieldWidth="30%"
+											description="{ parts: [ {path:'mainView>/Address/Pnnnn/State'}, 'i18n>Field_State' ] , formatter:'.formatter.KeyValueField'}"/>
+
+										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Ort01/@sap:label} / {sap>/#PersonelData0006/Pnnnn/Ort02/@sap:label}" class="formLabel"/>	
+										<m:Input id="Ort01" value="{mainView>/Address/Pnnnn/Ort01}" maxLength="40" valueState="{/Ort01f}" type="Text"
+											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
+										<m:Input id="Ort02" value="{mainView>/Address/Pnnnn/Ort02}" maxLength="40" valueState="{/Ort02f}" type="Text"
+											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
+
+										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Telnr/@sap:label}" class="formLabel"/>
+										<m:Input id="Telnr" value="{mainView>/Address/Pnnnn/Telnr}" maxLength="40" valueState="{/Telnrf}" type="Text"
+											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
+									 
+										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Pstlz/@sap:label}" class="formLabel"/>
+										<m:Input id="Pstlz" value="{mainView>/Address/Pnnnn/Pstlz}" maxLength="40" valueState="{/Pstlzf}" type="Text"
+											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
+									 
+										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Zzyak/@sap:label}" class="formLabel"/>
+										<m:Input id="Zzyak" value="{mainView>/Address/Pnnnn/Zzyak}" maxLength="40" valueState="{/Zzyakf}" type="Text"
+											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
+
+									</form:content>
+								</form:SimpleForm>
+							</m:IconTabFilter>
+							<m:IconTabFilter text="{i18n>titleAttach}">
+								<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="false"/>
+								<m:UploadCollection id="UploadCollection0006" uploadEnabled="true" instantUpload="true" uploadComplete="onUploadComplete"
+									fileDeleted="onFileDeleted" beforeUploadStarts="onBeforeUploadStarts" change="onChange" uploadUrl="{mainView>/AttachmentUploadUrl}"
+									items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}">
+									<m:items>
+										<m:UploadCollectionItem documentId="{sap>Guid}|{sap>Docid}" fileName="{sap>FileName}" mimeType="{sap>FileType}" url="{sap>FileUrl}"
+											attributes="{ path: 'attributes', templateShareable: false }" enableEdit="false">
+											<m:attributes>
+												<m:ObjectAttribute title="{title}" text="{ parts: [ 'text', 'type' ] }" active="false"/>
+											</m:attributes>
+										</m:UploadCollectionItem>
+									</m:items>
+								</m:UploadCollection>
+							</m:IconTabFilter>
+						</m:items>
+					</m:IconTabBar>
+				</blocks>
+			</ObjectPageSubSection>
+		</subSections>
+	</ObjectPageSection>
+</core:FragmentDefinition>

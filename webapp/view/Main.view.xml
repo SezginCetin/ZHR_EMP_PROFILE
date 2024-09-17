@@ -1,0 +1,35 @@
+<mvc:View controllerName="com.tupras.zhrempprofile.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:m="sap.m" xmlns="sap.uxap"  xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+    <m:Page id="page" title="{i18n>title}">
+				<m:content>
+					<ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" enableLazyLoading="false">
+						<headerTitle>
+							<ObjectPageHeader isObjectIconAlwaysVisible="false" isObjectTitleAlwaysVisible="false" showPlaceholder="true" objectImageShape="Circle"
+								objectTitle="{mainView>/User/Ename}" objectImageAlt="{mainView>/User/Pernr}"
+								objectImageURI="/sap/opu/odata/sap/HCMFAB_MYPROFILE_SRV/EmployeePictureSet('{mainView>/User/Pernr}')/$value" 
+								showTitleSelector="false" 	/>
+						</headerTitle>
+						<headerContent>
+							<l:VerticalLayout>
+								<m:Text text=" {= parseFloat(${mainView>/User/Pernr}) }"/>
+								<m:Text text="{mainView>/User/OrgehText}"/>
+								<m:Text text="{mainView>/User/PlansText}"/>
+								<m:Text text="{mainView>/User/StellText}"/>
+							</l:VerticalLayout>
+							<l:VerticalLayout>
+								<l:layoutData>
+									<ObjectPageHeaderLayoutData visibleS="false" visibleM="false"/>
+								</l:layoutData>
+								<m:ObjectStatus title="{sap>/#EmployeeInfo/OfficeTel/@sap:label}" text="{mainView>/User/OfficeTel}" state="Success"/>
+								<m:ObjectStatus title="{sap>/#EmployeeInfo/Email/@sap:label}" text="{mainView>/User/Email}"/>
+							</l:VerticalLayout>
+						</headerContent>
+						<sections>
+							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0006" type="XML"/>
+							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0105" type="XML"/>
+						</sections>
+					</ObjectPageLayout>
+				</m:content>
+    </m:Page>
+</mvc:View>

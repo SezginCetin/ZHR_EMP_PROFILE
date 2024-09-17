@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZHR_EMP_PROFILE_SRV" xml:lang="tr" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <EntityType Name="EmployeeInfo" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personel no." sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Userid" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ename" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Adı Soyadı" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Werks" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Pers.alanı" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="WerksText" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Pers.aln.metni" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Btrtl" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Pers.alt alanı" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BtrtlText" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Alt aln.metni" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Orgeh" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Org.birimi" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrgehText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Org.birimi" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Stell" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="İş" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StellText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="İş" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Plans" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Pozisyon" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PlansText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Pozisyon" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Email" Type="Edm.String" Nullable="false" MaxLength="241" sap:unicode="false" sap:label="Email" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Hiredate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="İşe giriş tarihi" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="toCommunication" Relationship="ZHR_EMP_PROFILE_SRV.toCommunication" FromRole="FromRole_toCommunication" ToRole="ToRole_toCommunication"/>
+                <NavigationProperty Name="toAddress" Relationship="ZHR_EMP_PROFILE_SRV.toAddress" FromRole="FromRole_toAddress" ToRole="ToRole_toAddress"/>
+            </EntityType>
+            <EntityType Name="KeyValue" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Fieldname"/>
+                    <PropertyRef Name="Filter"/>
+                    <PropertyRef Name="Key"/>
+                </Key>
+                <Property Name="Fieldname" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="FIELDNAME" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Filter" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="FILTER" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Key" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="KEY" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Value" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="VALUE" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+            </EntityType>
+            <EntityType Name="PersonelData0105" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pakey" Type="ZHR_EMP_PROFILE_SRV.Pakey" Nullable="false"/>
+                <Property Name="Return" Type="ZHR_EMP_PROFILE_SRV.Return" Nullable="false"/>
+                <Property Name="Pnnnn" Type="ZHR_EMP_PROFILE_SRV.Ps0105" Nullable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Guid" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Statu" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="PersonelData0006" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pakey" Type="ZHR_EMP_PROFILE_SRV.Pakey" Nullable="false"/>
+                <Property Name="Pnnnn" Type="ZHR_EMP_PROFILE_SRV.Ps0006" Nullable="false"/>
+                <Property Name="Return" Type="ZHR_EMP_PROFILE_SRV.Return" Nullable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Guid" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Statu" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="PersonelDataFile" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Guid"/>
+                    <PropertyRef Name="Docid"/>
+                </Key>
+                <Property Name="Return" Type="ZHR_EMP_PROFILE_SRV.Return" Nullable="false"/>
+                <Property Name="Guid" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:creatable="false" sap:sortable="false"/>
+                <Property Name="Docid" Type="Edm.String" Nullable="false" MaxLength="46" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Infotype" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" sap:unicode="false" sap:sortable="false"/>
+                <Property Name="FileType" Type="Edm.String" MaxLength="128" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileSize" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileContent" Type="Edm.Binary" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileUrl" Type="Edm.String" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Action" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+            </EntityType>
+            <ComplexType Name="Pakey">
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Personel no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Subty" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Alt tip" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Objps" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Nesne tn." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sprps" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Blokaj gös." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Endda" Type="Edm.DateTime" Precision="7" sap:label="Gçrl.sonu" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Begda" Type="Edm.DateTime" Precision="7" sap:label="Gçrl.bşl." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Seqnr" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Bil.tipi kyt.no" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="Return">
+                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="İleti tipi" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Message" Type="Edm.String" Nullable="false" MaxLength="220" sap:label="İleti metni" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="Ps0105">
+                <Property Name="Usrty" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Tür" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Usrid" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Sistem tanıtıcısı" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UsridLong" Type="Edm.String" Nullable="false" MaxLength="241" sap:label="Uzun tn./no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="Ps0006">
+                <Property Name="Anssa" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Adres türü" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Stras" Type="Edm.String" Nullable="false" MaxLength="60" sap:label="Sokak/konut no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ort01" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Şehir" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ort02" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Semt" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pstlz" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="PKd/İl" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Land1" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Ülke" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Telnr" Type="Edm.String" Nullable="false" MaxLength="14" sap:label="Telefon no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Locat" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="2.adres satırı" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="State" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="İl" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzyak" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Yakınlık Derecesi" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <Association Name="toCommunication" sap:content-version="1">
+                <End Type="ZHR_EMP_PROFILE_SRV.EmployeeInfo" Multiplicity="1" Role="FromRole_toCommunication"/>
+                <End Type="ZHR_EMP_PROFILE_SRV.PersonelData0105" Multiplicity="*" Role="ToRole_toCommunication"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_toCommunication">
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_toCommunication">
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="toAddress" sap:content-version="1">
+                <End Type="ZHR_EMP_PROFILE_SRV.EmployeeInfo" Multiplicity="1" Role="FromRole_toAddress"/>
+                <End Type="ZHR_EMP_PROFILE_SRV.PersonelData0006" Multiplicity="*" Role="ToRole_toAddress"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_toAddress">
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_toAddress">
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZHR_EMP_PROFILE_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="PersonelData0105Set" EntityType="ZHR_EMP_PROFILE_SRV.PersonelData0105" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="PersonelData0006Set" EntityType="ZHR_EMP_PROFILE_SRV.PersonelData0006" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="PersonelDataFileSet" EntityType="ZHR_EMP_PROFILE_SRV.PersonelDataFile" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="EmployeeInfoSet" EntityType="ZHR_EMP_PROFILE_SRV.EmployeeInfo" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="KeyValueSet" EntityType="ZHR_EMP_PROFILE_SRV.KeyValue" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="toCommunicationSet" Association="ZHR_EMP_PROFILE_SRV.toCommunication" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="EmployeeInfoSet" Role="FromRole_toCommunication"/>
+                    <End EntitySet="PersonelData0105Set" Role="ToRole_toCommunication"/>
+                </AssociationSet>
+                <AssociationSet Name="toAddressSet" Association="ZHR_EMP_PROFILE_SRV.toAddress" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="EmployeeInfoSet" Role="FromRole_toAddress"/>
+                    <End EntitySet="PersonelData0006Set" Role="ToRole_toAddress"/>
+                </AssociationSet>
+            </EntityContainer>
+            <atom:link rel="self" href="https://tupgwdev.tuprasnet.local:44300/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://tupgwdev.tuprasnet.local:44300/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
