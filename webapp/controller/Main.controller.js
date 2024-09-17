@@ -18,9 +18,10 @@ function (BaseController,formatter,Filter,FilterOperator,MessageBox) {
 			this.getView().addStyleClass(this.getOwnerComponent().getContentDensityClass());
 			this.setModel(oModel, "mainView");
 			this._oBusy = new sap.m.BusyDialog();
-			if (sap.ushell) {
-				this.oCrossAppNavigator = sap.ushell.Container.getService("CrossApplicationNavigation");
-			}
+		//Hata verdiği için kapattım - Sezgin
+		//	if (sap.ushell) {
+		//		this.oCrossAppNavigator = sap.ushell.Container.getService("CrossApplicationNavigation");
+		//	}
 			this._getDefaults();
 
 			oModelSAP.attachRequestCompleted(function (oEvent) {
