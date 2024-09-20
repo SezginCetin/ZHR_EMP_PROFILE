@@ -13,8 +13,8 @@
 									<form:toolbar>
 										<Toolbar>
 											<ToolbarSpacer/>
-											<Button id="btnSave0105_CELL" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0105"/>
-											<Button id="btnEdit0105_CELL" icon="sap-icon://edit" text="{i18n>btnEdit}" press="_onBtnClick0105"/>
+											<Button id="btnSave0105_0004" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0105"/>
+											<Button id="btnEdit0105_0004" icon="sap-icon://edit" text="{i18n>btnEdit}" press="_onBtnClick0105"/>
 										</Toolbar>
 									</form:toolbar>
 									<form:content>

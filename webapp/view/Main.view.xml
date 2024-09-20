@@ -21,12 +21,13 @@
 								<l:layoutData>
 									<ObjectPageHeaderLayoutData visibleS="false" visibleM="false"/>
 								</l:layoutData>
-								<m:ObjectStatus title="{sap>/#EmployeeInfo/OfficeTel/@sap:label}" text="{mainView>/User/OfficeTel}" state="Success"/>
+								
 								<m:ObjectStatus title="{sap>/#EmployeeInfo/Email/@sap:label}" text="{mainView>/User/Email}"/>
 							</l:VerticalLayout>
 						</headerContent>
 						<sections>
 							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0006" type="XML"/>
+							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0022" type="XML"/>
 							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0105" type="XML"/>
 						</sections>
 					</ObjectPageLayout>

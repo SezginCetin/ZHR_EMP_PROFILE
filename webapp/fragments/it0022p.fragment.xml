@@ -1,0 +1,111 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap"
+	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt">
+	<m:Dialog showHeader="false">
+		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
+			<m:items>
+				<m:IconTabFilter text="{i18n>title0022}">
+					<form:SimpleForm maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
+						emptySpanM="4" columnsL="1" columnsM="1">
+						<form:content>
+							<m:Label text="{i18n>Statu}" class="formLabel"/>
+							<m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
+								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" showCloseButton="false"/>
+							
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Slart/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:ComboBox id="id_Slart" selectedKey="{/Pnnnn/Slart}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" change="_onComboBox"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Slart'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:ComboBox>
+
+							<m:Label  text="{sap>/#PersonelData0022/Pnnnn/Schcd/@sap:label}" class="formLabel" design="Bold"    />
+							<m:VBox>
+
+								<m:Input id="id_Schcd" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Schcd}"
+									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+									fieldWidth="30%"  visible="{= ${/Pnnnn/Slart} === '50' ? false : true }"
+									description="{ parts: [ {path:'/Pnnnn/Schcd'}, 'i18n>Field_Schcd' ] , formatter:'.formatter.KeyValueField'}"/>		
+
+								<m:Input id="id_Ausbi" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Ausbi}"
+									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
+									description="{ parts: [ {path:'/Pnnnn/Ausbi'}, 'i18n>Field_Ausbi' ] , formatter:'.formatter.KeyValueField'}"/>		
+
+								<m:Input id="id_Insti" value="{/Pnnnn/Insti}" type="Text" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"  
+												    visible="{= ${/Pnnnn/Slart} === '50' ? false : true }"/>
+			
+							</m:VBox>
+
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Faccd/@sap:label}" class="formLabel" design="Bold"/>
+							<m:Input id="id_Faccd" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Faccd}"
+									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
+									description="{ parts: [ {path:'/Pnnnn/Faccd'}, 'i18n>Field_Faccd' ] , formatter:'.formatter.KeyValueField'}"/>								
+							<!-- 	
+							<m:ComboBox id="id_Faccd"  selectedKey="{/Pnnnn/Faccd}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
+								 visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
+								 	    
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Faccd'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:ComboBox>
+				 				
+							<m:ComboBox id="id_Sltp1"  selectedKey="{/Pnnnn/Sltp1}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
+							   visible="{= ${mainView>/Pnnnn/Slart} === '50' ? false : true }"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Fachr'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:ComboBox> 
+							-->
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Sltp1/@sap:label}" class="formLabel" design="Bold"/>
+							<m:Input id="id_Sltp1" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Sltp1}"
+									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
+									description="{ parts: [ {path:'/Pnnnn/Sltp1'}, 'i18n>Field_Fachr' ] , formatter:'.formatter.KeyValueField'}"/>		
+
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Sltp2/@sap:label}" class="formLabel" design="Bold"/>
+	 						<m:Input id="id_Sltp2" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Sltp2}"
+									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
+									description="{ parts: [ {path:'/Pnnnn/Sltp2'}, 'i18n>Field_Fachr' ] , formatter:'.formatter.KeyValueField'}"/>		
+
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Slabs/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:ComboBox selectedKey="{/Pnnnn/Slabs}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
+								 visible="{= ${mainView>/Pnnnn/Slart} === '50' ? false : true }"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Slabs'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:ComboBox>
+
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Emark/@sap:label}" class="formLabel" design="Bold"/>
+							<m:Input value="{/Pnnnn/Emark}" maxLength="5" type="Text" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" width="5em"/>
+ 
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Zbegda/@sap:label}" class="formLabel" design="Bold"/>
+							<m:DatePicker dateValue="{/Pnnnn/Zbegda}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" valueFormat="yyyyMMdd"
+								displayFormat="short" width="150px"/>
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Zendda/@sap:label}" class="formLabel" design="Bold"/>
+							<m:DatePicker dateValue="{/Pnnnn/Zendda}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" valueFormat="yyyyMMdd"
+								displayFormat="short" width="150px"/>
+
+						</form:content>
+					</form:SimpleForm>
+				</m:IconTabFilter>
+				<m:IconTabFilter text="{i18n>titleAttach}" id="idFiles_UploadCollection0022p">
+					<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="true"/>
+					<m:UploadCollection id="UploadCollection0022p" uploadEnabled="true" instantUpload="true" uploadComplete="onUploadComplete"
+						fileDeleted="onFileDeleted" beforeUploadStarts="onBeforeUploadStarts" change="onChange" uploadUrl="{/AttachmentUploadUrl}"
+						fileType="{/allowedFileExtension}" items="{ path: '/items', templateShareable: false }">
+						<m:items>
+							<m:UploadCollectionItem documentId="{Guid}" fileName="{FileName}" mimeType="{FileType}" url="{FileUrl}"
+								attributes="{ path: 'attributes', templateShareable: false }">
+								<m:attributes>
+									<m:ObjectAttribute title="{title}" text="{ parts: [ 'text', 'type' ] }" active="false"/>
+								</m:attributes>
+							</m:UploadCollectionItem>
+						</m:items>
+					</m:UploadCollection>
+				</m:IconTabFilter>
+			</m:items>
+		</m:IconTabBar>
+		<m:buttons>
+			<m:Button id="btnSave0022" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0022"/>
+			<m:Button text="{i18n>btnClose}" icon="sap-icon://reset" press="_closeDialog"/>
+		</m:buttons>
+	</m:Dialog>
+</core:FragmentDefinition>

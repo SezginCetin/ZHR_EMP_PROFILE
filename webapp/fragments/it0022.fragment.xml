@@ -1,0 +1,64 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns:u="sap.uxap" xmlns="sap.ui.table"
+	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table">
+	<u:ObjectPageSection id="id_OPS_it0022" title="{i18n>title0022}">
+		<u:subSections>
+			<u:ObjectPageSubSection id="id_OPSS_it0022">
+				<u:blocks> 
+					<m:IconTabBar expanded="{device>/isNoPhone}">
+						<m:items>
+						<m:IconTabFilter text="{i18n>title0022}">
+						<m:Table id="table0022" items="{mainView>/Education}">
+						<m:headerToolbar>
+							<m:Toolbar>
+								<m:ToolbarSpacer/>
+								<m:Button id="btnAddNew0022" text="{i18n>btnAddNew}" press="_onBtnClick0022" icon="sap-icon://add-document"/>
+							</m:Toolbar>
+						</m:headerToolbar>						
+							<m:columns>
+								<m:Column demandPopin="true"><m:Text text="{i18n>Statu}"/></m:Column>
+								<m:Column demandPopin="true" mergeDuplicates="true"><m:Text text="{sap>/#PersonelData0022/Pnnnn/Slart/@sap:label}"/></m:Column>
+								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Schcd/@sap:label}"/></m:Column>
+								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Sltp1/@sap:label}"/></m:Column>
+								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Sltp2/@sap:label}"/></m:Column>
+								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Slabs/@sap:label}"/></m:Column>
+								<m:Column hAlign="Center" width="4em"></m:Column>
+							</m:columns>
+							<m:items>
+								<m:ColumnListItem>
+									<m:cells>
+								        <m:ObjectStatus text="{ parts: [ {path:'mainView>Statu'}, {path:'i18n>Field_Statu'} ] , formatter:'.formatter.KeyValueField'}"
+										 	state="{ path: 'mainView>Statu', formatter: '.formatter.StatuState' }"/>
+										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Slart'} , {path:'i18n>Field_Slart'} ] , formatter:'.formatter.KeyValueField'}"/>
+										<!--<m:Text text="{mainView>Pnnnn/Insti}"/>-->
+										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Ausbi'}, {path:'i18n>Field_Ausbi'} ] , formatter:'.formatter.KeyValueField'}"/>
+										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Sltp1'}, {path:'i18n>Field_Fachr'} ] , formatter:'.formatter.KeyValueField'}"/>
+										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Sltp2'}, {path:'i18n>Field_Fachr'} ] , formatter:'.formatter.KeyValueField'}"/>
+										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Slabs'}, {path:'i18n>Field_Slabs'} ] , formatter:'.formatter.KeyValueField'}"/>
+										<m:Button id="btnEdit0022" icon="sap-icon://edit" press="_onBtnClick0022"/>
+									</m:cells>
+								</m:ColumnListItem>
+							</m:items>
+						</m:Table>
+						</m:IconTabFilter> 
+							<m:IconTabFilter text="{i18n>titleAttach}" visible="false">
+								<m:UploadCollection id="UploadCollection0022" uploadEnabled="false" instantUpload="true" uploadComplete="onUploadComplete"
+									fileDeleted="onFileDeleted" beforeUploadStarts="onBeforeUploadStarts" change="onChange" uploadUrl="{/AttachmentUploadUrl}"
+									fileType="{/allowedFileExtension}" items="{ path: '/items', templateShareable: false }">
+									<m:items>
+										<m:UploadCollectionItem documentId="{Guid}" fileName="{FileName}" mimeType="{FileType}" url="{FileUrl}"
+											attributes="{ path: 'attributes', templateShareable: false }" enableDelete="false" enableEdit="false">
+											<m:attributes>
+												<m:ObjectAttribute title="{title}" text="{ parts: [ 'text', 'type' ] }" active="false"/>
+											</m:attributes>
+										</m:UploadCollectionItem>
+									</m:items>
+								</m:UploadCollection>
+							</m:IconTabFilter>
+							</m:items>
+						</m:IconTabBar>
+
+				</u:blocks>
+			</u:ObjectPageSubSection>
+		</u:subSections>
+	</u:ObjectPageSection>
+</core:FragmentDefinition>
