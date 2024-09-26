@@ -1,0 +1,24 @@
+{
+    "changeReason": [
+        {
+            "Key": "G",
+            "Value": "Veri Düzeltme"
+        },
+        {
+            "Key": "E",
+            "Value": "Evlenme"
+        },
+        {
+            "Key": "B",
+            "Value": "Boşanma"
+        },
+        {
+            "Key": "D",
+            "Value": "Doğum"
+        },
+        {
+            "Key": "V",
+            "Value": "Vefat"
+        }
+    ]
+}

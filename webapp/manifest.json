@@ -69,6 +69,12 @@
                     "bundleName": "com.tupras.zhrempprofile.i18n.i18n"
                 }
             },
+            "model": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "uri": "./model/model.json",
+                "preload": true
+            },
             "sap": {
                 "preload": true,
                 "dataSource": "ZHR_EMP_PROFILE_SRV",

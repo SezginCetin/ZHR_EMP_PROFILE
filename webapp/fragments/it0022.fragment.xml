@@ -16,7 +16,7 @@
 						</m:headerToolbar>						
 							<m:columns>
 								<m:Column demandPopin="true"><m:Text text="{i18n>Statu}"/></m:Column>
-								<m:Column demandPopin="true" mergeDuplicates="true"><m:Text text="{sap>/#PersonelData0022/Pnnnn/Slart/@sap:label}"/></m:Column>
+								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Slart/@sap:label}"/></m:Column>
 								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Schcd/@sap:label}"/></m:Column>
 								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Sltp1/@sap:label}"/></m:Column>
 								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Sltp2/@sap:label}"/></m:Column>
@@ -30,7 +30,7 @@
 										 	state="{ path: 'mainView>Statu', formatter: '.formatter.StatuState' }"/>
 										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Slart'} , {path:'i18n>Field_Slart'} ] , formatter:'.formatter.KeyValueField'}"/>
 										<!--<m:Text text="{mainView>Pnnnn/Insti}"/>-->
-										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Ausbi'}, {path:'i18n>Field_Ausbi'} ] , formatter:'.formatter.KeyValueField'}"/>
+										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Ausbi'}, {path:'i18n>Field_Ausbi'} ] , formatter:'.formatter.KeyValueField'} {mainView>Pnnnn/Insti}"/>
 										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Sltp1'}, {path:'i18n>Field_Fachr'} ] , formatter:'.formatter.KeyValueField'}"/>
 										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Sltp2'}, {path:'i18n>Field_Fachr'} ] , formatter:'.formatter.KeyValueField'}"/>
 										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Slabs'}, {path:'i18n>Field_Slabs'} ] , formatter:'.formatter.KeyValueField'}"/>
@@ -40,20 +40,7 @@
 							</m:items>
 						</m:Table>
 						</m:IconTabFilter> 
-							<m:IconTabFilter text="{i18n>titleAttach}" visible="false">
-								<m:UploadCollection id="UploadCollection0022" uploadEnabled="false" instantUpload="true" uploadComplete="onUploadComplete"
-									fileDeleted="onFileDeleted" beforeUploadStarts="onBeforeUploadStarts" change="onChange" uploadUrl="{/AttachmentUploadUrl}"
-									fileType="{/allowedFileExtension}" items="{ path: '/items', templateShareable: false }">
-									<m:items>
-										<m:UploadCollectionItem documentId="{Guid}" fileName="{FileName}" mimeType="{FileType}" url="{FileUrl}"
-											attributes="{ path: 'attributes', templateShareable: false }" enableDelete="false" enableEdit="false">
-											<m:attributes>
-												<m:ObjectAttribute title="{title}" text="{ parts: [ 'text', 'type' ] }" active="false"/>
-											</m:attributes>
-										</m:UploadCollectionItem>
-									</m:items>
-								</m:UploadCollection>
-							</m:IconTabFilter>
+ 
 							</m:items>
 						</m:IconTabBar>
 

@@ -1,5 +1,5 @@
 <core:FragmentDefinition xmlns:vbm="sap.ui.vbm" xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap"
-	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt">
+	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt"  xmlns:upload="sap.m.upload">
 	<ObjectPageSection id="id_OPS_it0006" title="{i18n>title0006}">
 		<subSections>
 			<ObjectPageSubSection id="id_OPSS_it0006">
@@ -32,7 +32,7 @@
 											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
 
 									 
-										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Ort01/@sap:label} / {sap>/#PersonelData0006/Pnnnn/Ort02/@sap:label}" class="formLabel"/>	
+										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Ort01/@sap:label} / {sap>/#PersonelData0006/Pnnnn/Ort02/@sap:label}" class="formLabel" required="true"/>	
 										<m:Input id="Ort01" value="{mainView>/Address/Pnnnn/Ort01}" maxLength="40" valueState="{/Ort01f}" type="Text"
 											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
 										<m:Input id="Ort02" value="{mainView>/Address/Pnnnn/Ort02}" maxLength="40" valueState="{/Ort02f}" type="Text"
@@ -48,33 +48,32 @@
 										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Pstlz/@sap:label}" class="formLabel"/>
 										 
 										<m:Input id="Pstlz" value="{mainView>/Address/Pnnnn/Pstlz}" maxLength="15" valueState="{/Pstlzf}" type="Text"
-											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
+											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }" width="8rem" />
 
 										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Telnr/@sap:label}" class="formLabel"/>
-										<m:Input id="Telnr" value="{mainView>/Address/Pnnnn/Telnr}" maxLength="40" valueState="{/Telnrf}" type="Text"
-											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
-										 
-										<m:Label text="{sap>/#PersonelData0006/Pnnnn/Zzyak/@sap:label}" class="formLabel"/>
-										<m:Input id="Zzyak" value="{mainView>/Address/Pnnnn/Zzyak}" maxLength="40" valueState="{/Zzyakf}" type="Text"
-											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"/>
+										<m:Input id="Telnr" value="{mainView>/Address/Pnnnn/Telnr}" maxLength="20" valueState="{/Telnrf}" type="Text"
+											enabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }" width="8rem" />
 
 									</form:content>
 								</form:SimpleForm>
 							</m:IconTabFilter>
 							<m:IconTabFilter text="{i18n>titleAttach}">
 								<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="false"/>
-								<m:UploadCollection id="UploadCollection0006" uploadEnabled="true" instantUpload="true" uploadComplete="onUploadComplete"
-									fileDeleted="onFileDeleted" beforeUploadStarts="onBeforeUploadStarts" change="onChange" uploadUrl="{mainView>/AttachmentUploadUrl}"
-									items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}">
-									<m:items>
-										<m:UploadCollectionItem documentId="{sap>Guid}|{sap>Docid}" fileName="{sap>FileName}" mimeType="{sap>FileType}" url="{sap>FileUrl}"
-											attributes="{ path: 'attributes', templateShareable: false }" enableEdit="false">
-											<m:attributes>
-												<m:ObjectAttribute title="{title}" text="{ parts: [ 'text', 'type' ] }" active="false"/>
-											</m:attributes>
-										</m:UploadCollectionItem>
-									</m:items>
-								</m:UploadCollection>
+
+
+									<upload:UploadSet id="UploadCollection0006" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
+									    instantUpload="false"
+										uploadEnabled="{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }"  
+										uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
+										afterItemRemoved="onFileDeleted"
+										beforeUploadStarts="onBeforeUploadStarts">
+										<upload:items>
+											<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
+												url="{sap>FileUrl}" enabledEdit="false"
+												visibleRemove= "{ path: 'mainView>/Address/Status', formatter: '.formatter.EditMode' }" />
+										</upload:items>
+									</upload:UploadSet>
+
 							</m:IconTabFilter>
 						</m:items>
 					</m:IconTabBar>

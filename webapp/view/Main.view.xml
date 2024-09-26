@@ -27,6 +27,7 @@
 						</headerContent>
 						<sections>
 							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0006" type="XML"/>
+							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0021" type="XML"/>
 							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0022" type="XML"/>
 							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0105" type="XML"/>
 						</sections>

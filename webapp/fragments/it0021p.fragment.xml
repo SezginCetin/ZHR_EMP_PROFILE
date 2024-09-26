@@ -1,0 +1,132 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap"
+	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt"  xmlns:upload="sap.m.upload">
+	<m:Dialog showHeader="false">
+		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
+			<m:items>
+				<m:IconTabFilter text="{i18n>title0021}">
+					<form:SimpleForm id="id_OPSS_it0021p" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
+						emptySpanM="4" columnsL="1" columnsM="1">
+						<form:content>
+							 
+							<m:Label text="{i18n>Statu}" class="formLabel"/>
+							<m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
+								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" showCloseButton="false"/>
+							 
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Famsa/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:Select id="id_SelectFamsa" selectedKey="{/Pnnnn/Famsa}"  change="_onChangeSelect"
+								enabled="{= ${/Guid} === '0' ? true : false }"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Subty'}, { path : 'Filter', operator : 'EQ', value1 : '0021'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:Select>
+
+
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Emrgn/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<l:VerticalLayout  id="id_SelectReasonContent" 	width="100%">
+								<l:content>
+									<m:Select id="id_SelectReason" selectedKey="{/Pnnnn/Emrgn}"   change="_onChangeSelect"
+										items="{ path: 'model>/changeReason',  templateShareable:false}">
+										<core:Item text="{model>Value}" key="{model>Key}"/>
+									</m:Select>
+								</l:content>
+							</l:VerticalLayout>
+ 
+
+							<!--Cinsiyet-->
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fasex/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:Select selectedKey="{/Pnnnn/Fasex}" 
+								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Gesch'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:Select>
+							<!--Adı-->
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Favor/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:Input value="{/Pnnnn/Favor}" type="Text" 
+								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"/>
+							<!--Soyadı-->
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fanam/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:Input value="{/Pnnnn/Fanam}" type="Text" 
+								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"/>
+							<!--Doğum tarihi-->
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fgbdt/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:DatePicker dateValue="{/Pnnnn/Fgbdt}" valueFormat="yyyyMMdd" displayFormat="short" width="150px" 
+								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"/>
+							<!--Doğum yeri-->
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fgbot/@sap:label}" class="formLabel"  design="Bold"/>
+							<m:Input value="{/Pnnnn/Fgbot}" type="Text" 
+								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"/>
+
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Erbnr/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:MaskInput value="{/Pnnnn/Erbnr}"  width="15rem" mask="99999999999"  placeholderSymbol="_"
+								   enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"/>
+
+							<!--Doğduğu Ülke-->
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fgbld/@sap:label}" class="formLabel"  design="Bold"/>
+							<m:ComboBox
+								showSecondaryValues= "true" selectedKey="{/Pnnnn/Fgbld}"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Land1'} ] , templateShareable:false,length : 500 }">
+								<core:ListItem text="{mainView>Value}" key="{mainView>Key}" additionalText = "{mainView>Key}"/>
+							</m:ComboBox>
+
+
+							<!--Uyruğu-->
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fanat/@sap:label}" class="formLabel"  design="Bold"/>
+							<m:ComboBox
+								showSecondaryValues= "true" selectedKey="{/Pnnnn/Fanat}"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Land1'} ] , templateShareable:false,length : 500 }">
+								<core:ListItem text="{mainView>Value}" key="{mainView>Key}" additionalText = "{mainView>Key}"/>
+							</m:ComboBox>
+
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fnmzu/@sap:label}" class="formLabel"  design="Bold"/>
+
+							<m:Select selectedKey="{/Pnnnn/Fnmzu}" 
+								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Fnmzu'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Value}"/>
+							</m:Select>
+
+
+
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Zztelnr/@sap:label}" class="formLabel"  design="Bold" required="true" />
+							<m:MaskInput id="id_Zztelnr" mask="(999) 999 9999"  placeholderSymbol="_" placeholder="Numaranın başına 0 koymadan giriniz." 
+								value="{/Pnnnn/Zztelnr}"   
+								width="15rem"  showClearIcon="true" 
+								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }" />
+
+				   
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Zztup/@sap:label}" class="formLabel"  design="Bold"  />
+							<m:Switch state="{/Pnnnn/Zztup}" customTextOn="Yes" customTextOff="No"/>
+
+							<m:Label text="{sap>/#PersonelData0021/Pakey/Begda/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:DatePicker dateValue="{/Pakey/Endda}" valueFormat="yyyyMMdd" displayFormat="short" width="150px"
+								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
+								visible="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? true : false }"/>
+
+						</form:content>
+					</form:SimpleForm>
+				</m:IconTabFilter>
+				<m:IconTabFilter text="{i18n>titleAttach}" id="idFiles_UploadCollection0021p">
+					<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="false"/>
+ 
+					<upload:UploadSet id="UploadCollection0021" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
+						instantUpload="false"
+						uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
+						uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
+						afterItemRemoved="onFileDeleted"
+						beforeUploadStarts="onBeforeUploadStarts">
+						<upload:items>
+							<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
+								url="{sap>FileUrl}" enabledEdit="false"
+								visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }"/>
+						</upload:items>
+					</upload:UploadSet>
+
+ 
+				</m:IconTabFilter>
+			</m:items>
+		</m:IconTabBar>
+		<m:buttons>
+			<m:Button id="btnSave0021" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0021"/>
+			<m:Button text="{i18n>btnClose}" icon="sap-icon://reset" press="_closeDialog"/>
+		</m:buttons>
+	</m:Dialog>
+</core:FragmentDefinition>

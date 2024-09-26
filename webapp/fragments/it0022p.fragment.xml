@@ -1,5 +1,5 @@
 <core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap"
-	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt">
+	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt"  xmlns:upload="sap.m.upload">
 	<m:Dialog showHeader="false">
 		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
 			<m:items>
@@ -39,7 +39,11 @@
 							<m:Input id="id_Faccd" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Faccd}"
 									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
 									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
-									description="{ parts: [ {path:'/Pnnnn/Faccd'}, 'i18n>Field_Faccd' ] , formatter:'.formatter.KeyValueField'}"/>								
+									description="{ parts: [ {path:'/Pnnnn/Faccd'}, 'i18n>Field_Faccd' ] , formatter:'.formatter.KeyValueField'}"/>		
+							
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Dptmt/@sap:label}" class="formLabel" design="Bold"/>
+							<m:Input id="id_Dptmt" value="{/Pnnnn/Dptmt}" type="Text" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"  
+												    visible="{= ${/Pnnnn/Slart} === '50' ? false : true }"/>							
 							<!-- 	
 							<m:ComboBox id="id_Faccd"  selectedKey="{/Pnnnn/Faccd}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
 								 visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
@@ -88,18 +92,18 @@
 				</m:IconTabFilter>
 				<m:IconTabFilter text="{i18n>titleAttach}" id="idFiles_UploadCollection0022p">
 					<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="true"/>
-					<m:UploadCollection id="UploadCollection0022p" uploadEnabled="true" instantUpload="true" uploadComplete="onUploadComplete"
-						fileDeleted="onFileDeleted" beforeUploadStarts="onBeforeUploadStarts" change="onChange" uploadUrl="{/AttachmentUploadUrl}"
-						fileType="{/allowedFileExtension}" items="{ path: '/items', templateShareable: false }">
-						<m:items>
-							<m:UploadCollectionItem documentId="{Guid}" fileName="{FileName}" mimeType="{FileType}" url="{FileUrl}"
-								attributes="{ path: 'attributes', templateShareable: false }">
-								<m:attributes>
-									<m:ObjectAttribute title="{title}" text="{ parts: [ 'text', 'type' ] }" active="false"/>
-								</m:attributes>
-							</m:UploadCollectionItem>
-						</m:items>
-					</m:UploadCollection>
+					<upload:UploadSet id="UploadCollection0022" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
+						instantUpload="false"
+						uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
+						uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
+						afterItemRemoved="onFileDeleted"
+						beforeUploadStarts="onBeforeUploadStarts">
+						<upload:items>
+							<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
+								url="{sap>FileUrl}" enabledEdit="false"
+								visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }"/>
+						</upload:items>
+					</upload:UploadSet>
 				</m:IconTabFilter>
 			</m:items>
 		</m:IconTabBar>
