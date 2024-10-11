@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns:u="sap.uxap" xmlns="sap.ui.table"
+	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table">
+	<u:ObjectPageSection id="id_OPS_it0057" title="{i18n>title0057}">
+		<u:subSections>
+			<u:ObjectPageSubSection id="id_OPSS_it0057">
+				<u:blocks>
+					<m:Table id="table0057" items="{mainView>/Membership}">
+						<m:headerToolbar>
+							<m:Toolbar>
+								<m:ToolbarSpacer/>
+								<m:Button id="btnAddNew0057" text="{i18n>btnAddNew}" press="_onBtnClick0057" icon="sap-icon://add-document"/>
+							</m:Toolbar>
+						</m:headerToolbar>
+						<m:columns>
+                             
+							<m:Column demandPopin="true"><m:Text text="{i18n>Statu}"/></m:Column>
+							<m:Column><m:Text text="{sap>/#PersonelData0057/Pakey/Begda/@sap:label}"/></m:Column>
+							<m:Column><m:Text text="{sap>/#PersonelData0057/Pakey/Endda/@sap:label}"/></m:Column>
+							<m:Column><m:Text text="{sap>/#PersonelData0057/Pnnnn/Mgart/@sap:label}"/></m:Column> 
+							<m:Column hAlign="Center" width="4em"></m:Column>
+						</m:columns>
+						<m:items>
+							<m:ColumnListItem>
+								<m:cells>
+									<m:ObjectStatus text="{ parts: [ {path:'mainView>Statu'}, {path:'i18n>Field_Statu'} ] , formatter:'.formatter.KeyValueField'}"
+										state="{ path: 'mainView>Statu', formatter: '.formatter.StatuState' }"/>
+									<m:Text text="{ path:'mainView>Pakey/Begda', type:'sap.ui.model.type.Date', formatOptions: { style: 'short'} }"/>
+									<m:Text text="{ path:'mainView>Pakey/Endda', type:'sap.ui.model.type.Date', formatOptions: { style: 'short'} }"/>
+									<m:Text
+										text="{ parts: [ {path:'mainView>Pnnnn/Mgart'} , {path:'i18n>Field_it0057'}, {path:'i18n>Field_Subty'} ] , formatter:'.formatter.KeyValueFieldF'}"/>
+									<m:Button id="btnEdit0057" icon="sap-icon://edit" press="_onBtnClick0057"/>
+									
+								</m:cells>
+							</m:ColumnListItem>
+						</m:items>
+					</m:Table>
+				</u:blocks>
+			</u:ObjectPageSubSection>
+		</u:subSections>
+	</u:ObjectPageSection>
+</core:FragmentDefinition>

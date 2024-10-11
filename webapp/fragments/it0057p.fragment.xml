@@ -1,0 +1,61 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap"
+	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt"  xmlns:upload="sap.m.upload">
+	<m:Dialog showHeader="false">
+		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
+			<m:items>
+				<m:IconTabFilter text="{i18n>title0057}">
+					<form:SimpleForm id = "id_OPSS_it0057p" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
+						emptySpanM="4" columnsL="1" columnsM="1">
+						<form:content>
+							<m:Label text="{i18n>Statu}" class="formLabel"/>
+							<m:VBox >
+							<m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
+								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" showCloseButton="false"/>
+
+
+							<m:MessageStrip text="{i18n>Msg04}" showIcon="false" showCloseButton="true" 
+										 visible="{= ${mainView>/User/PnnnTrfgr} === 'PL-1' ||  ${mainView>/User/PnnnTrfgr} === 'PL-2'  ||  ${mainView>/User/PnnnTrfgr} === 'PL-3' ||  ${mainView>/User/PnnnTrfgr} === 'PL-4'  ? false : true }"/>	
+
+							</m:VBox>
+							
+							<m:Label text="{sap>/#PersonelData0057/Pnnnn/Mgart/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:Select selectedKey="{/Pnnnn/Mgart}" 
+								 enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Subty'},
+																				  { path : 'Filter', operator : 'EQ', value1 : '0057'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:Select>
+ 
+							<m:Label text="{sap>/#PersonelData0021/Pakey/Begda/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:DatePicker dateValue="{/Pakey/Begda}" valueFormat="yyyyMMdd" displayFormat="short" width="150px"
+								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />
+
+							<m:Label text="{i18n>Lbl0057_01}" class="formLabel"/>
+							<m:Switch state="{/Pnnnn/Grpgr}" customTextOn="E" customTextOff="H" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />	
+
+						</form:content>
+					</form:SimpleForm>
+				</m:IconTabFilter>
+				<m:IconTabFilter text="{i18n>titleAttach}" id="idFiles_UploadCollection0057p">
+	 
+					<upload:UploadSet id="UploadCollection0057" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
+						instantUpload="false"
+						uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
+						uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
+						afterItemRemoved="onFileDeleted"
+						beforeUploadStarts="onBeforeUploadStarts">
+						<upload:items>
+							<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
+								url="{sap>FileUrl}" enabledEdit="false"
+								visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }"/>
+						</upload:items>
+					</upload:UploadSet>
+				</m:IconTabFilter>
+			</m:items>
+		</m:IconTabBar>
+		<m:buttons>
+			<m:Button id="btnSave0057" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0057"/>
+			<m:Button text="{i18n>btnClose}" icon="sap-icon://reset" press="_closeDialog"/>
+		</m:buttons>
+	</m:Dialog>
+</core:FragmentDefinition>
