@@ -293,7 +293,6 @@ sap.ui.define([
 
 				var oData = this.getModel().getProperty("/Membership");
 				var othat = this;
-				debugger;
 
 				//4 ve 7 aynı anda olamaz.
 				//11 ve 8 aynı anda olamaz
