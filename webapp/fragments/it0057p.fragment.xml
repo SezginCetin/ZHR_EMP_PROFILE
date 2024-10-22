@@ -8,33 +8,76 @@
 						emptySpanM="4" columnsL="1" columnsM="1">
 						<form:content>
 							<m:Label text="{i18n>Statu}" class="formLabel"/>
-							<m:VBox >
+							<m:VBox>
 							<m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
 								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" showCloseButton="false"/>
 
 
-							<m:MessageStrip text="{i18n>Msg04}" showIcon="false" showCloseButton="true" 
+							<m:MessageStrip text="{i18n>Msg04}" showIcon="false" showCloseButton="true" type="Warning"
 										 visible="{= ${mainView>/User/PnnnTrfgr} === 'PL-1' ||  ${mainView>/User/PnnnTrfgr} === 'PL-2'  ||  ${mainView>/User/PnnnTrfgr} === 'PL-3' ||  ${mainView>/User/PnnnTrfgr} === 'PL-4'  ? false : true }"/>	
 
 							</m:VBox>
 							
 							<m:Label text="{sap>/#PersonelData0057/Pnnnn/Mgart/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:VBox>
 							<m:Select selectedKey="{/Pnnnn/Mgart}" 
 								 enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
 								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Subty'},
 																				  { path : 'Filter', operator : 'EQ', value1 : '0057'} ] , templateShareable:false}">
 								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
 							</m:Select>
- 
+
+							<m:Link id = "idLinkTSS" text="{i18n>Lbl_TSSForm}" 	press="_FileTemplate($event ,'TSS')"  visible="{= ${/Pnnnn/Mgart} === '7'  ? true : false }"/>	
+							<m:Link id = "idLinkVSS" text="{i18n>Lbl_VSSForm}" 	press="_FileTemplate($event ,'VSS')"  visible="{= ${/Pnnnn/Mgart} === '4'  ? true : false }"/>
+							</m:VBox>
+
 							<m:Label text="{sap>/#PersonelData0021/Pakey/Begda/@sap:label}" class="formLabel" required="true" design="Bold"/>
 							<m:DatePicker dateValue="{/Pakey/Begda}" valueFormat="yyyyMMdd" displayFormat="short" width="150px"
 								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />
 
 							<m:Label text="{i18n>Lbl0057_01}" class="formLabel"/>
-							<m:Switch state="{/Pnnnn/Grpgr}" customTextOn="E" customTextOff="H" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />	
+							<m:CheckBox selected="{/Pnnnn/Grpgr}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />	
 
+							<m:Label text="{i18n>Lbl0057_02}" class="formLabel"/>
+							<m:CheckBox selected="false" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+								 visible="{= ${/Pnnnn/Grpgr} === false  || ${/Pnnnn/Mgart} === '7' ? false : true }" />
+								
 						</form:content>
 					</form:SimpleForm>
+
+
+					<m:Table id="table0057_f" items="{mainView>/Family57}" visible="{= ${/Pnnnn/Mgart} === '4'  ? true : false }">
+						<m:columns>
+							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Famsa/@sap:label}"/></m:Column>
+							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Fasex/@sap:label}"/></m:Column>
+							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Favor/@sap:label}"/></m:Column>
+							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Fgbdt/@sap:label}"/></m:Column>
+							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Erbnr/@sap:label}"/></m:Column>
+							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Fnmzu/@sap:label}"/></m:Column> 
+						</m:columns>
+						<m:items>
+							<m:ColumnListItem>
+								<m:cells>
+									<m:Text
+										text="{ parts: [ {path:'mainView>Pnnnn/Famsa'} , {path:'i18n>Field_it0021'}, {path:'i18n>Field_Subty'} ] , formatter:'.formatter.KeyValueFieldF'}"/>
+									<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Fasex'}, {path:'i18n>Field_Gesch'} ] , formatter:'.formatter.KeyValueField'}"/>
+									<m:Text text="{mainView>Pnnnn/Favor} {mainView>Pnnnn/Fanam}"/>
+									<m:Text text="{ path:'mainView>Pnnnn/Fgbdt', type:'sap.ui.model.type.Date', formatOptions: { style: 'short'} }"/>
+									<m:Text text="{mainView>Pnnnn/Erbnr}"/>
+									<m:Select selectedKey="{mainView>Pnnnn/Fnmzu}" 
+										enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+										items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Fnmzu'} ] , templateShareable:false}">
+										<core:Item text="{mainView>Value}" key="{mainView>Value}"/>
+									</m:Select>		 
+  
+								</m:cells>
+							</m:ColumnListItem>
+						</m:items>
+					</m:Table>
+
+
+
+ 
 				</m:IconTabFilter>
 				<m:IconTabFilter text="{i18n>titleAttach}" id="idFiles_UploadCollection0057p">
 	 

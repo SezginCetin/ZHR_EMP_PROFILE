@@ -20,6 +20,11 @@ sap.ui.define([
 				this._oBusy = new sap.m.BusyDialog();
 				this._getDefaults();
 
+				this._pdfViewer = new sap.m.PDFViewer({
+					isTrustedSource: true
+				});
+				this.getView().addDependent(this._pdfViewer);
+
 				oModelSAP.attachRequestCompleted(function (oEvent) {
 					var entityName = oEvent.getParameter("url").split("?", 1)[0];
 					if (entityName === "EmployeeInfoSet") {
@@ -89,6 +94,9 @@ sap.ui.define([
 							oModel.setProperty("/Education", oData.results[0].toEducation.results);
 							oModel.setProperty("/Family", oData.results[0].toFamily.results);
 							oModel.setProperty("/Membership", oData.results[0].toMembership.results);
+
+							oModel.setProperty("/Family57", oData.results[0].toFamily.results.filter((oFamily) => oFamily.Statu === "01"));
+
 							othat._oBusy.close();
 						}
 					},
@@ -194,7 +202,10 @@ sap.ui.define([
 				var oModel = this.getModel();
 				switch (oEvent.getParameter("id").split("Main--")[1]) {
 					case "btnEdit0006":
-						oModel.setProperty("/Address/Status", "Edit");
+						if (oModel.getProperty("/Address/Status") === "Edit")
+							oModel.setProperty("/Address/Status", "");
+						else
+							oModel.setProperty("/Address/Status", "Edit");
 						break;
 					case "btnSave0006":
 						if (this._onSubmitCheck("id_SF_it0006") === true)
@@ -218,7 +229,10 @@ sap.ui.define([
 					case "btnEdit0105":
 						for (var i = 0; i < oCommunication.length; i += 1) {
 							if (oCommunication[i].Pakey.Subty === btnSubty) {
-								oModel.setProperty("/Communication/" + i + "/Status", "Edit");
+								if (oModel.getProperty("/Communication/" + i + "/Status") === "Edit")
+									oModel.setProperty("/Communication/" + i + "/Status", "");
+								else
+									oModel.setProperty("/Communication/" + i + "/Status", "Edit");
 							}
 						}
 						break;
@@ -283,14 +297,14 @@ sap.ui.define([
 
 				//4 ve 7 aynı anda olamaz.
 				//11 ve 8 aynı anda olamaz
-				
+
 				oData.forEach(function (Data) {
-					if ( ( ( sData.Pnnnn.Mgart === '4') && (Data.Pnnnn.Mgart === '7') ) || ( ( sData.Pnnnn.Mgart === '7') && (Data.Pnnnn.Mgart === '4') ) )
-						othat._BCAddMessage("E", othat.getBundleText("Err01"));			
-					if ( ( ( sData.Pnnnn.Mgart === '8') && (Data.Pnnnn.Mgart === '11') ) || ( ( sData.Pnnnn.Mgart === '11') && (Data.Pnnnn.Mgart === '8') ) )
-						othat._BCAddMessage("E", othat.getBundleText("Err02"));	
+					if (((sData.Pnnnn.Mgart === '4') && (Data.Pnnnn.Mgart === '7')) || ((sData.Pnnnn.Mgart === '7') && (Data.Pnnnn.Mgart === '4')))
+						othat._BCAddMessage("E", othat.getBundleText("Err01"));
+					if (((sData.Pnnnn.Mgart === '8') && (Data.Pnnnn.Mgart === '11')) || ((sData.Pnnnn.Mgart === '11') && (Data.Pnnnn.Mgart === '8')))
+						othat._BCAddMessage("E", othat.getBundleText("Err02"));
 				});
-				
+
 				this._onSubmitCheck("id_OPSS_it0057p");
 				/*
 				var oUploadCollection = this.byId("UploadCollection0057");
@@ -307,7 +321,7 @@ sap.ui.define([
 				else {
 					return false;
 				}
-			},			
+			},
 			_onSubmitCheck: function (sID) {
 
 				var oForm = this.getView().byId(sID).getContent();
@@ -329,7 +343,8 @@ sap.ui.define([
 											type: sap.ui.core.MessageType.Error,
 											description: oLabel.getProperty("text") + " zorunludur.",
 											groupName: "Zorunlu Alan",
-											processor: othat.getModel() }) 	);
+											processor: othat.getModel()
+										}));
 								}
 					}
 				});
@@ -716,6 +731,12 @@ sap.ui.define([
 						type: "Information"
 					});
 				oVC.addContent(oMsgStrip);
+			},
+			_FileTemplate: function (oEvent, oFileId) {
+				var oSource = this.getOwnerComponent().getModel("sap").sServiceUrl + "/FileTemplateSet('" + oFileId + "')/$value";
+				this._pdfViewer.setSource(oSource);
+				this._pdfViewer.setTitle('Attachment.pdf');
+				this._pdfViewer.open();
 			}
 
 		});
