@@ -2,7 +2,7 @@ sap.ui.define([
 	"sap/ui/core/mvc/Controller",
 	"sap/ui/model/Filter",
 	"sap/m/MessageItem"
-], function (Controller, Filter,MessageItem) {
+], function (Controller, Filter, MessageItem) {
 	"use strict";
 
 	return Controller.extend("com.tupras.zhrempprofile.controller.BaseController", {
@@ -10,19 +10,20 @@ sap.ui.define([
 			return this.getOwnerComponent().getRouter();
 		},
 		getModel: function (sName) {
-			if (sName) { 
-				return this.getView().getModel(sName); 
-			}else { 
-				return this.getView().getModel("mainView"); }
+			if (sName) {
+				return this.getView().getModel(sName);
+			} else {
+				return this.getView().getModel("mainView");
+			}
 
 		},
 		setModel: function (oModel, sName) {
-			if (sName){
+			if (sName) {
 				return this.getView().setModel(oModel, sName);
-			}else{
+			} else {
 				return this.getView().setModel(oModel, "mainView");
 			}
-				
+
 		},
 		getResourceBundle: function () {
 			return this.getOwnerComponent().getModel("i18n").getResourceBundle();
@@ -36,15 +37,15 @@ sap.ui.define([
 			oMessageManager.registerObject(this.getView(), true);
 			if (!this._oMessagePopover) {
 				var oMessageTemplate = new MessageItem({
-					type: '{message>type}',
-					title: '{message>message}',
-					description: '{message>description}',
+					type: "{message>type}",
+					title: "{message>message}",
+					description: "{message>description}",
 					groupName: "{message>groupName}"
 				});
 
 				var oPopover = this.getView().byId("popover");
 				if (!oPopover) { oPopover = new sap.m.MessagePopover("popover"); }
-					
+
 				oPopover.bindAggregation("items", {
 					template: oMessageTemplate,
 					path: "message>/"
@@ -55,32 +56,32 @@ sap.ui.define([
 		},
 		_BCAddMessage: function (ptype, pMessage, pDescr) {
 			var othat = this;
-			var oMsg = {
+			var oMessage = {
 				message: pMessage,
 				type: ptype,
 				description: pDescr
 			};
 			switch (ptype) {
 				case "S":
-					oMsg.type = sap.ui.core.MessageType.Success;
+					oMessage.type = sap.ui.core.MessageType.Success;
 					break;
 				case "E":
-					oMsg.type = sap.ui.core.MessageType.Error;
+					oMessage.type = sap.ui.core.MessageType.Error;
 					break;
 				case "W":
-					oMsg.type = sap.ui.core.MessageType.Warning;
+					oMessage.type = sap.ui.core.MessageType.Warning;
 					break;
 				default:
-					oMsg.type = sap.ui.core.MessageType.None;
+					oMessage.type = sap.ui.core.MessageType.None;
 			}
 
-			if (!pDescr) oMsg.description = pMessage;
+			if (!pDescr) { oMessage.description = pMessage; }
 
 			this.getView().getMessageManager().addMessages(
 				new sap.ui.core.message.Message({
-					message: oMsg.message,
-					type: oMsg.type,
-					description: oMsg.description,
+					message: oMessage.message,
+					type: oMessage.type,
+					description: oMessage.description,
 					processor: othat.getModel()
 				})
 			);
@@ -96,7 +97,7 @@ sap.ui.define([
 				var oContent = [];
 
 				for (var i = 0; i < aMessages.length; i += 1) {
-					if (pState !== "Error") pState = aMessages[i].type;
+					if (pState !== "Error"){ pState = aMessages[i].type; }
 					oContent.push(new sap.m.MessageStrip({
 						text: aMessages[i].message,
 						type: aMessages[i].type
@@ -115,15 +116,12 @@ sap.ui.define([
 						}
 					}),
 					afterClose: function () {
-
 						for (i = 0; i < aMessages.length; i += 1) {
-							if (aMessages[i].type !== "Error") this.getView().getMessageManager().removeMessages(aMessages[i]);
+							if (aMessages[i].type !== "Error") { this.getView().getMessageManager().removeMessages(aMessages[i]); }
 						}
 						dialog.destroy();
-
 					}
 				});
-
 				dialog.open();
 			}
 		},
@@ -133,7 +131,7 @@ sap.ui.define([
 			if (!this._oDialog) {
 				this._oDialog = null;
 			}
-			this._oDialogId = oEvent.getParameter("id").split('--')[1];
+			this._oDialogId = oEvent.getParameter("id").split("--")[1];
 			this._oSHFieldId = oEvent.getParameter("id");
 			this._oDialog = new sap.m.SelectDialog({
 				title: title,
@@ -163,29 +161,26 @@ sap.ui.define([
 			var aContexts = oEvent.getParameter("selectedContexts");
 			var oModel = oEvent.getSource().getModel();
 			if (aContexts) {
-				var oId = this._oDialogsPath; //sPath + this._oDialogId.split('_')[1];
-				var oIdText = oId + "_tx"; //+ this._oDialogId.split('_')[1];
+				var oId = this._oDialogsPath; //sPath + this._oDialogId.split("_")[1];
+				var oIdText = oId + "_tx"; //+ this._oDialogId.split("_")[1];
 				var sId = "";
 				if (aContexts) {
-					if (aContexts && aContexts.length) {
-						if (aContexts && aContexts.length) {
-							for (var i = 0; i < aContexts.length; i += 1) {
-								var oSelected = oModel.getProperty(aContexts[i].sPath);
-								oModel.setProperty(oId, oSelected.Key); 
-								if (oId.substring(0, 6) === "/Pnnnn") {
-									try {
-										sId = this._oSHFieldId;
-										this.getView().byId(this._oSHFieldId).setValue(this.getModel().getProperty(aContexts[i].sPath).Key);
-									} catch (err) { }
-								} else {
-									try {
-										sId = this._oDialogId;
-										this.getView().byId(this._oDialogId).setValue(this.getModel().getProperty(aContexts[i].sPath).Key);
-									} catch (err) { }
-								}
-							}
+					for (var i = 0; i < aContexts.length; i += 1) {
+						var oSelected = oModel.getProperty(aContexts[i].sPath);
+						oModel.setProperty(oId, oSelected.Key);
+						if (oId.substring(0, 6) === "/Pnnnn") {
+							try {
+								sId = this._oSHFieldId;
+								this.getView().byId(this._oSHFieldId).setValue(this.getModel().getProperty(aContexts[i].sPath).Key);
+							} catch (err) { }
+						} else {
+							try {
+								sId = this._oDialogId;
+								this.getView().byId(this._oDialogId).setValue(this.getModel().getProperty(aContexts[i].sPath).Key);
+							} catch (err) { }
 						}
 					}
+
 					oEvent.getSource().getBinding("items").filter([]);
 					sap.ui.controller("com.tupras.zhrempprofile.controller.Main")._BChandleVHCloseMain(sId, oSelected);
 				}
@@ -199,11 +194,13 @@ sap.ui.define([
 				if (oCombinedFilter) {
 					if (oCombinedFilter.aFilters) {
 						for (var i = 0; i < oCombinedFilter.aFilters.length; i += 1) {
-							if (oCombinedFilter.aFilters[i].oValue1 !== undefined)
+							if (oCombinedFilter.aFilters[i].oValue1 !== undefined) {
 								aFilter.push(oCombinedFilter.aFilters[i]);
+							}
 						}
-					} else
+					} else {
 						aFilter.push(new Filter(oCombinedFilter.sPath, oCombinedFilter.sOperator, oCombinedFilter.oValue1));
+					}
 				} else if (oEvent.getParameter("itemsBinding").aFilters) {
 					aFilter = oEvent.getParameter("itemsBinding").aFilters;
 				}

@@ -173,20 +173,23 @@ sap.ui.define([
 					case btnSave:
 						switch (sInfty) {
 							case "0021":
-								if (this._checkIT0021() === true)
+								if (this._checkIT0021() === true) {
 									this._saveITnnnn(oModelName, "/PersonelData0021Set", "UploadCollection0021", true, "title0021");
+								}
 								break;
 							case "0022":
-								if (this._checkIT0022() === true)
+								if (this._checkIT0022() === true) {
 									this._saveITnnnn(oModelName, "/PersonelData0022Set", "UploadCollection0022", true, "title0022");
+								}
 								break;
 							case "0057":
-								if (this._checkIT0057() === true)
+								if (this._checkIT0057() === true) {
 									this._saveITnnnn(oModelName, "/PersonelData0057Set", "UploadCollection0057", true, "title0057");
+								}
 								break;
 						}
 						break;
-					default: 
+					default:
 				}
 				this._BCMessageDialog();
 			},
@@ -305,11 +308,10 @@ sap.ui.define([
 				//11 ve 8 aynı anda olamaz
 
 				oData.forEach(function (Data) {
-					if (((sData.Pnnnn.Mgart === "4") && (Data.Pnnnn.Mgart === "7")) || ((sData.Pnnnn.Mgart === "7") && (Data.Pnnnn.Mgart === "4"))) {
+					if ((sData.Pnnnn.Mgart === "4" && Data.Pnnnn.Mgart === "7") || (sData.Pnnnn.Mgart === "7" && Data.Pnnnn.Mgart === "4")) {
 						othat._BCAddMessage("E", othat.getBundleText("Err01"));
 					}
-
-					if (((sData.Pnnnn.Mgart === "8") && (Data.Pnnnn.Mgart === "11")) || ((sData.Pnnnn.Mgart === "11") && (Data.Pnnnn.Mgart === "8"))) {
+					if ((sData.Pnnnn.Mgart === "8" && Data.Pnnnn.Mgart === "11") || (sData.Pnnnn.Mgart === "11" && Data.Pnnnn.Mgart === "8")) {
 						othat._BCAddMessage("E", othat.getBundleText("Err02"));
 					}
 				});
@@ -609,9 +611,9 @@ sap.ui.define([
 					this._oDialog = null;
 				}
 				var aId = oEvent.getParameter("id").split("Main--");
-				if (aId.length > 1)
+				if (aId.length > 1) {
 					var sId = aId[1];
-				else sId = aId[0];
+				} else { sId = aId[0]; }
 				switch (sId) {
 					case "id_Fgbld":
 						aFilters.push(new Filter("Fieldname", "EQ", "Land1"));
@@ -627,7 +629,7 @@ sap.ui.define([
 						aFilters.push(new Filter("Fieldname", "EQ", "Fachr"));
 					default:
 						var param = sId.split("_")[1];
-						if (sId.split("_")[1].split("-").length > 1) param = sId.split("_")[1].split("-")[0];
+						if (sId.split("_")[1].split("-").length > 1) { param = sId.split("_")[1].split("-")[0]; }
 
 						aFilters.push(new Filter("Fieldname", "EQ", param));
 
@@ -659,7 +661,7 @@ sap.ui.define([
 			},
 
 			_closeDialog: function (oEvent) {
-				if (!this._oDialogPnnnn) return;
+				if (!this._oDialogPnnnn) { return; }
 				try {
 					oEvent.getSource().getParent().getParent().getParent().getParent().getParent().getParent().getParent().close();
 				} catch (err) { }
