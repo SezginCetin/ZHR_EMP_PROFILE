@@ -186,7 +186,7 @@ sap.ui.define([
 								break;
 						}
 						break;
-					default:
+					default: 
 				}
 				this._BCMessageDialog();
 			},
