@@ -127,8 +127,8 @@ sap.ui.define([
 				var btnSave = "btnSave" + sInfty;
 				if (pId.split("Main--").length > 1) {
 					var sId = pId.split("Main--")[1].split("_")[0].split("-")[0];
-					if (pId.split("Main--").length > 2) var sIndex = pId.split("Main--")[2].split("-")[1];
-				} else sId = pId;
+					if (pId.split("Main--").length > 2) { var sIndex = pId.split("Main--")[2].split("-")[1]; }
+				} else { sId = pId; }
 				switch (sInfty) {
 					case "0021":
 						oTable = this.getView().byId("table0021");
@@ -384,22 +384,20 @@ sap.ui.define([
 				var sData = oModel.getProperty(pModelName);
 
 				var sCollection = pCollection + "p";
-				if (pModelName === "/Address") sCollection = pCollection;
-				//if (pAttach)
-				//if (this._checkAttachment(sCollection, pTitle) === false) return;
+				if (pModelName === "/Address") { sCollection = pCollection; }
 				var tRequest = [];
 				if (this._oDialogPnnnn) {
 					tRequest.push(this._oDialogPnnnn.getModel().getData());
 				} else {
-					if (pModelName === "/Address" || pModelName.substring(0, 14) === "/Communication")
+					if (pModelName === "/Address" || pModelName.substring(0, 14) === "/Communication") {
 						tRequest.push(sData);
-					else
-						tRequest = sData; // 105 ve 0006 ortak kullanım için bu şekilde yapıldı
+					}
+					else {
+						tRequest = sData;
+					}// 105 ve 0006 ortak kullanım için bu şekilde yapıldı
 				}
 
-				//if (pModelName === "/Family") {
-				//	tRequest[0].Pnnnn.Fgbdt = this.createDateUTC(tRequest[0].Pnnnn.Fgbdt); //Doğum tarihi
-				//}
+
 				for (var index in tRequest) {
 					var sRequest = {};
 					sRequest = tRequest[index];
@@ -439,10 +437,11 @@ sap.ui.define([
 								}
 
 								if (oFlag === "")
-									if (pModelName === "/Address" || pModelName.substring(0, 14) === "/Communication")
+									if (pModelName === "/Address" || pModelName.substring(0, 14) === "/Communication") {
 										sData = oData;
-									else
+									} else {
 										sData.push(oData);
+									}
 
 								oModel.setProperty(pModelName, sData);
 								othat.uploadDocument(pCollection);

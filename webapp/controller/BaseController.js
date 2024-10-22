@@ -63,16 +63,16 @@ sap.ui.define([
 			};
 			switch (ptype) {
 				case "S":
-					oMessage.type = sap.ui.core.MessageType.Success;
+					oMessage.type = "Success";
 					break;
 				case "E":
-					oMessage.type = sap.ui.core.MessageType.Error;
+					oMessage.type = "Error";
 					break;
 				case "W":
-					oMessage.type = sap.ui.core.MessageType.Warning;
+					oMessage.type = "Warning";
 					break;
 				default:
-					oMessage.type = sap.ui.core.MessageType.None;
+					oMessage.type = "None";
 			}
 
 			if (!pDescr) { oMessage.description = pMessage; }
