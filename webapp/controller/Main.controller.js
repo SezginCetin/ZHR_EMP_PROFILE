@@ -102,10 +102,10 @@ sap.ui.define([
 					},
 					error: function (oError) {
 						othat._oBusy.close();
-						var aMessages = this.getView().getMessageManager().getMessageModel().getProperty("/");
+						var aMessages = sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/");
 						for (var i = 0; i < aMessages.length; i += 1) {
 							if (aMessages[i].code === "SY/530" || aMessages[i].code === "/IWBEP/CX_MGW_BUSI_EXCEPTION") {
-								this.getView().getMessageManager().removeMessages(aMessages[i]);
+								sap.ui.getCore().getMessageManager().removeMessages(aMessages[i]);
 							}
 							continue;
 						}
@@ -270,9 +270,9 @@ sap.ui.define([
 					this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText("title0021")));
 				}
 
-				if (this.getView().getMessageManager().getMessageModel().getProperty("/").length < 1)
+				if (sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/").length < 1) {
 					return true;
-				else {
+				} else {
 					return false;
 				}
 			},
@@ -291,9 +291,9 @@ sap.ui.define([
 					this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText("title0021")));
 				}
 
-				if (this.getView().getMessageManager().getMessageModel().getProperty("/").length < 1)
+				if (sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/").length < 1) {
 					return true;
-				else {
+				} else {
 					return false;
 				}
 			},
@@ -326,7 +326,7 @@ sap.ui.define([
 					this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText("title0057")));
 				}
 				*/
-				if (this.getView().getMessageManager().getMessageModel().getProperty("/").length < 1) {
+				if (sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/").length < 1) {
 					return true;
 				}
 				else {
@@ -343,12 +343,12 @@ sap.ui.define([
 					if (typeof Field.getValue === "function") {
 						Field.setValueState("None");
 						var oLabel = Field.getLabels()[0];
-						if (Field.getLabels().length > 0)
-							if ((oLabel.getProperty("required") === true) && (Field.getVisible() === true))
+						if (Field.getLabels().length > 0) {
+							if ((oLabel.getProperty("required") === true) && (Field.getVisible() === true)) {
 								if (!Field.getValue() || Field.getValue().length < 1) {
 									Field.setValueState("Error");
 									sError = false;
-									this.getView().getMessageManager().addMessages(
+									sap.ui.getCore().getMessageManager().addMessages(
 										new sap.ui.core.message.Message({
 											message: oLabel.getProperty("text") + " zorunludur.",
 											type: sap.ui.core.MessageType.Error,
@@ -357,6 +357,8 @@ sap.ui.define([
 											processor: othat.getModel()
 										}));
 								}
+							}
+						}
 					}
 				});
 				return sError;
@@ -365,7 +367,7 @@ sap.ui.define([
 			_checkRequired: function (ovalue, ofieldname) {
 				if ((!ovalue) || (ovalue === "")) {
 					var othat = this;
-					this.getView().getMessageManager().addMessages(
+					sap.ui.getCore().getMessageManager().addMessages(
 						new sap.ui.core.message.Message({
 							message: this.getBundleText("RequiredF", this.getBundleText(ofieldname)),
 							type: sap.ui.core.MessageType.Error,
@@ -409,7 +411,7 @@ sap.ui.define([
 						Statu: sRequest.Statu
 					};
 
-					if (sRequest.Status === "Edit") oRequest.Statu = "05";
+					if (sRequest.Status === "Edit") { oRequest.Statu = "05"; }
 
 					oModelSAP.create(pService, oRequest, {
 						success: function (oData, oResponse) {
@@ -454,9 +456,9 @@ sap.ui.define([
 							}
 						},
 						error: function (oError) {
-							var aMessages = this.getView().getMessageManager().getMessageModel().getProperty("/");
+							var aMessages = sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/");
 							for (var i = 0; i < aMessages.length; i += 1) {
-								if (aMessages[i].code === "SY/530" || aMessages[i].code === "/IWBEP/CX_MGW_BUSI_EXCEPTION") this.getView().getMessageManager()
+								if (aMessages[i].code === "SY/530" || aMessages[i].code === "/IWBEP/CX_MGW_BUSI_EXCEPTION") sap.ui.getCore().getMessageManager()
 									.removeMessages(aMessages[i]);
 								continue;
 							}
@@ -487,9 +489,9 @@ sap.ui.define([
 				var oModel = this.getModel();
 				var sGuid;
 				// Header Slug
-				if (oEvent.getParameter("id").split("Main--").length > 1)
+				if (oEvent.getParameter("id").split("Main--").length > 1) {
 					var sId = oEvent.getParameter("id").split("Main--")[1];
-				else sId = oEvent.getParameter("id");
+				} else { sId = oEvent.getParameter("id"); }
 				var sInfty = "";
 				switch (sId) {
 					case "UploadCollection0006":
