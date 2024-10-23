@@ -33,7 +33,7 @@ sap.ui.define([
 			return sValue;
 		},
 		_BCInitMessageManager: function () {
-			var oMessageManager = this.getView().getMessageManager();
+			var oMessageManager = sap.ui.getCore().getMessageManager();
 			oMessageManager.registerObject(this.getView(), true);
 			if (!this._oMessagePopover) {
 				var oMessageTemplate = new MessageItem({
@@ -77,7 +77,7 @@ sap.ui.define([
 
 			if (!pDescr) { oMessage.description = pMessage; }
 
-			this.getView().getMessageManager().addMessages(
+			sap.ui.getCore().getMessageManager().addMessages(
 				new sap.ui.core.message.Message({
 					message: oMessage.message,
 					type: oMessage.type,
@@ -87,11 +87,11 @@ sap.ui.define([
 			);
 		},
 		_BCClearMessageManager: function () {
-			this.getView().getMessageManager().removeAllMessages();
+			sap.ui.getCore().getMessageManager().removeAllMessages();
 		},
 		_BCMessageDialog: function () {
 			var othat = this;
-			var aMessages = this.getView().getMessageManager().getMessageModel().getProperty("/");
+			var aMessages = sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/");
 			var pState = "";
 			if (aMessages.length > 0) {
 				var oContent = [];
@@ -117,7 +117,7 @@ sap.ui.define([
 					}),
 					afterClose: function () {
 						for (i = 0; i < aMessages.length; i += 1) {
-							if (aMessages[i].type !== "Error") { this.getView().getMessageManager().removeMessages(aMessages[i]); }
+							if (aMessages[i].type !== "Error") { sap.ui.getCore().getMessageManager().removeMessages(aMessages[i]); }
 						}
 						dialog.destroy();
 					}
