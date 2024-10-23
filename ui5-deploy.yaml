@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
 
-specVersion: "3.1"
+specVersion: '3.1'
 metadata:
-  name: com.tupras.zhrempprofile
+  name: env:UI5_PROJECT
 type: application
 builder:
   resources:
@@ -14,12 +14,13 @@ builder:
       afterTask: generateCachebusterInfo
       configuration:
         target:
-          destination: TGD_XSENKRON
-          url: http://tupgwdev.tuprasnet.local:44300
+          url: env:UI5_SERVER
+        credentials:
+          username: env:UI5_USERNAME
+          password: env:UI5_PASSWORD
         app:
-          name: ZHR_EMP_PROFILE
-          description: zhr_emp_profile
-          package: ZHR_FIORI
+          name: env:UI5_PROJECT
+          description: env:UI5_PROJECT
+          package: env:UI5_PACKAGE
           transport: TGDK905675
-        exclude:
-          - /test/
+
