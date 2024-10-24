@@ -4,7 +4,7 @@
 		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
 			<m:items>
 				<m:IconTabFilter text="{i18n>title0022}">
-					<form:SimpleForm maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
+					<form:SimpleForm  id="id_OPSS_it0022p" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
 						emptySpanM="4" columnsL="1" columnsM="1">
 						<form:content>
 							<m:Label text="{i18n>Statu}" class="formLabel"/>
