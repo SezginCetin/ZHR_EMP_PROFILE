@@ -13,8 +13,10 @@
 									<form:toolbar>
 										<Toolbar>
 											<ToolbarSpacer/>
-											<Button id="btnSave0105_0004" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0105"/>
-											<Button id="btnEdit0105_0004" icon="sap-icon://edit" text="{i18n>btnEdit}" press="_onBtnClick0105"/>
+											<Button id="btnSave0105_0004" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0105" visible="{ path: 'mainView>/Communication/0/Status', formatter: '.formatter.EditMode' }"/>
+											<Button id="btnEdit0105_0004" press="_onBtnClick0105" 
+																		  text="{= ${mainView>/Communication/0/Status} === 'Edit'  ? ${i18n>btnReset} : ${i18n>btnEdit} }" 
+																		  icon="{= ${mainView>/Communication/0/Status} === 'Edit'  ? 'sap-icon://decline' : 'sap-icon://edit' }" />
 										</Toolbar>
 									</form:toolbar>
 									<form:content>

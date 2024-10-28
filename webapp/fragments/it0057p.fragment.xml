@@ -4,14 +4,13 @@
 		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
 			<m:items>
 				<m:IconTabFilter text="{i18n>title0057}">
-					<form:SimpleForm id = "id_OPSS_it0057p" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
-						emptySpanM="4" columnsL="1" columnsM="1">
+					<form:SimpleForm id = "id_OPSS_it0057p" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="2" labelSpanM="2" emptySpanL="3"
+						emptySpanM="3" columnsL="1" columnsM="1">
 						<form:content>
 							<m:Label text="{i18n>Statu}" class="formLabel"/>
 							<m:VBox>
 							<m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
 								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" showCloseButton="false"/>
-
 
 							<m:MessageStrip text="{i18n>Msg04}" showIcon="false" showCloseButton="true" type="Warning"
 										 visible="{= ${mainView>/User/PnnnTrfgr} === 'PL-1' ||  ${mainView>/User/PnnnTrfgr} === 'PL-2'  ||  ${mainView>/User/PnnnTrfgr} === 'PL-3' ||  ${mainView>/User/PnnnTrfgr} === 'PL-4'  ? false : true }"/>	
@@ -36,64 +35,66 @@
 								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />
 
 							<m:Label text="{i18n>Lbl0057_01}" class="formLabel"/>
-							<m:CheckBox selected="{/Pnnnn/Grpgr}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />	
+							<m:CheckBox selected="{/Pnnnn/Grpgr}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+									visible="{= ${/Pnnnn/Mgart} === '4' ? true : false }" />			
 
-							<m:Label text="{i18n>Lbl0057_02}" class="formLabel"/>
-							<m:CheckBox selected="false" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
-								 visible="{= ${/Pnnnn/Grpgr} === false  || ${/Pnnnn/Mgart} === '7' ? false : true }" />
-								
-						</form:content>
+							<m:Label text="{i18n>title0021}" class="formLabel"/>
+							<m:Table id="table0057_f" items="{mainView>/Family57}" visible="{= ${/Pnnnn/Mgart} === '4' || ${/Pnnnn/Mgart} === '7'  ? true : false }" >
+								<m:columns>
+									<m:Column><m:Text text="{i18n>Statu}"/></m:Column>
+									<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Favor/@sap:label}"/></m:Column>
+									<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Fgbdt/@sap:label}"/></m:Column>
+									<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Erbnr/@sap:label}"/></m:Column>
+									<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Zzsap/@sap:label}"/></m:Column> 
+									<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Fnmzu/@sap:label}"/></m:Column> 
+								</m:columns>
+								<m:items>
+									<m:ColumnListItem>
+										<m:cells>
+											<m:ObjectStatus text="{ parts: [ {path:'mainView>Statu'}, {path:'i18n>Field_Statu'} ] , formatter:'.formatter.KeyValueField'}"
+												state="{ path: 'mainView>Statu', formatter: '.formatter.StatuState' }"/>
+											<m:ObjectIdentifier
+												title="{mainView>Pnnnn/Favor} {mainView>Pnnnn/Fanam}"
+												text="{ parts: [ {path:'mainView>Pnnnn/Famsa'} , {path:'i18n>Field_it0021'}, {path:'i18n>Field_Subty'} ] , formatter:'.formatter.KeyValueFieldF'}"/>
+											<m:Text text="{ path:'mainView>Pnnnn/Fgbdt', type:'sap.ui.model.type.Date', formatOptions: { style: 'short'} }"/>
+											<m:Text text="{mainView>Pnnnn/Erbnr}"/>
+											<m:Select selectedKey="{mainView>Pnnnn/Zzsap}" 
+												enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+												items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Zzsap'} ] , templateShareable:false}">
+												<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+											</m:Select>	
+											<m:Select selectedKey="{mainView>Pnnnn/Fnmzu}" 
+												enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
+												items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Fnmzu'} ] , templateShareable:false}">
+												<core:Item text="{mainView>Value}" key="{mainView>Value}"/>
+											</m:Select>		 
+		
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+
+							<m:Label text="{i18n>titleAttach}" class="formLabel" required="true"/>
+	
+							<upload:UploadSet id="UploadCollection0057" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
+								instantUpload="false"
+								uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
+								uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
+								afterItemRemoved="onFileDeleted"
+								beforeUploadStarts="onBeforeUploadStarts">
+								<upload:items>
+									<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
+										url="{sap>FileUrl}" enabledEdit="false"
+										visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }"/>
+								</upload:items>
+							</upload:UploadSet> 
+			 
+					</form:content>
 					</form:SimpleForm>
 
-
-					<m:Table id="table0057_f" items="{mainView>/Family57}" visible="{= ${/Pnnnn/Mgart} === '4'  ? true : false }">
-						<m:columns>
-							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Famsa/@sap:label}"/></m:Column>
-							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Fasex/@sap:label}"/></m:Column>
-							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Favor/@sap:label}"/></m:Column>
-							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Fgbdt/@sap:label}"/></m:Column>
-							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Erbnr/@sap:label}"/></m:Column>
-							<m:Column><m:Text text="{sap>/#PersonelData0021/Pnnnn/Fnmzu/@sap:label}"/></m:Column> 
-						</m:columns>
-						<m:items>
-							<m:ColumnListItem>
-								<m:cells>
-									<m:Text
-										text="{ parts: [ {path:'mainView>Pnnnn/Famsa'} , {path:'i18n>Field_it0021'}, {path:'i18n>Field_Subty'} ] , formatter:'.formatter.KeyValueFieldF'}"/>
-									<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Fasex'}, {path:'i18n>Field_Gesch'} ] , formatter:'.formatter.KeyValueField'}"/>
-									<m:Text text="{mainView>Pnnnn/Favor} {mainView>Pnnnn/Fanam}"/>
-									<m:Text text="{ path:'mainView>Pnnnn/Fgbdt', type:'sap.ui.model.type.Date', formatOptions: { style: 'short'} }"/>
-									<m:Text text="{mainView>Pnnnn/Erbnr}"/>
-									<m:Select selectedKey="{mainView>Pnnnn/Fnmzu}" 
-										enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
-										items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Fnmzu'} ] , templateShareable:false}">
-										<core:Item text="{mainView>Value}" key="{mainView>Value}"/>
-									</m:Select>		 
-  
-								</m:cells>
-							</m:ColumnListItem>
-						</m:items>
-					</m:Table>
-
-
-
- 
-				</m:IconTabFilter>
-				<m:IconTabFilter text="{i18n>titleAttach}" id="idFiles_UploadCollection0057p">
+				</m:IconTabFilter> 
 	 
-					<upload:UploadSet id="UploadCollection0057" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
-						instantUpload="false"
-						uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
-						uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
-						afterItemRemoved="onFileDeleted"
-						beforeUploadStarts="onBeforeUploadStarts">
-						<upload:items>
-							<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
-								url="{sap>FileUrl}" enabledEdit="false"
-								visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }"/>
-						</upload:items>
-					</upload:UploadSet>
-				</m:IconTabFilter>
+
 			</m:items>
 		</m:IconTabBar>
 		<m:buttons>

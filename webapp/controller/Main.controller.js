@@ -54,6 +54,7 @@ sap.ui.define([
 					new Filter("Fieldname", FilterOperator.EQ, "Schcd"),
 					new Filter("Fieldname", FilterOperator.EQ, "Faccd"),
 					new Filter("Fieldname", FilterOperator.EQ, "Fnmzu"),
+					new Filter("Fieldname", FilterOperator.EQ, "Zzsap"),
 					new Filter("Fieldname", FilterOperator.EQ, "Anzeh0022"),
 					new Filter("Fieldname", FilterOperator.EQ, "Subty0105"),
 				];
@@ -83,7 +84,7 @@ sap.ui.define([
 				aFilters.push(new Filter("Pernr", FilterOperator.EQ, ""));
 				oModelSAP.read("/EmployeeInfoSet", {
 					urlParameters: {
-						"$expand": "toAddress,toCommunication,toEducation,toFamily,toMembership"
+						"$expand": "toAddress,toCommunication,toEducation,toFamily,toMembership,toFamily57"
 					},
 					filters: aFilters,
 					success: function (oData) {
@@ -95,7 +96,9 @@ sap.ui.define([
 							oModel.setProperty("/Family", oData.results[0].toFamily.results);
 							oModel.setProperty("/Membership", oData.results[0].toMembership.results);
 
-							oModel.setProperty("/Family57", oData.results[0].toFamily.results.filter((oFamily) => oFamily.Statu === "01"));
+							oModel.setProperty("/Family57", oData.results[0].toFamily57.results);
+							//oModel.setProperty("/Family", oData.results[0].toFamily.results.filter((oFamily) => oFamily.Pakey.Sprps === ""));
+							//oModel.setProperty("/Family57", oData.results[0].toFamily.results.filter((oFamily) => oFamily.Statu === "01" ));
 
 							othat._oBusy.close();
 						}
@@ -260,15 +263,7 @@ sap.ui.define([
 				var sData = oModel.getData();
 
 				this._onSubmitCheck("id_OPSS_it0021p");
-
-				var oUploadCollection = this.byId("UploadCollection0021");
-				if (oUploadCollection) {
-					if ((oUploadCollection.getItems().length === 0) && (oUploadCollection.getIncompleteItems() === 0)) {
-						this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText("title0021")));
-					}
-				} else {
-					this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText("title0021")));
-				}
+				this._onSubmitCheckAttach("UploadCollection0021", "title0021");
 
 				if (sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/").length < 1) {
 					return true;
@@ -281,15 +276,7 @@ sap.ui.define([
 				var sData = oModel.getData();
 
 				this._onSubmitCheck("id_OPSS_it0022p");
-
-				var oUploadCollection = this.byId("UploadCollection0022");
-				if (oUploadCollection) {
-					if ((oUploadCollection.getItems().length === 0) && (oUploadCollection.getIncompleteItems() === 0)) {
-						this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText("title0021")));
-					}
-				} else {
-					this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText("title0021")));
-				}
+				this._onSubmitCheckAttach("UploadCollection0022", "title0021");
 
 				if (sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/").length < 1) {
 					return true;
@@ -316,21 +303,23 @@ sap.ui.define([
 					}
 				});
 				this._onSubmitCheck("id_OPSS_it0057p");
-				/*
-				var oUploadCollection = this.byId("UploadCollection0057");
-				if (oUploadCollection) {
-					if ((oUploadCollection.getItems().length === 0) && (oUploadCollection.getIncompleteItems() === 0)) {
-						this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText("title0057")));
-					}
-				} else {
-					this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText("title0057")));
-				}
-				*/
+				this._onSubmitCheckAttach("UploadCollection0057", "title0057");
+
 				if (sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/").length < 1) {
 					return true;
 				}
 				else {
 					return false;
+				}
+			},
+			_onSubmitCheckAttach: function (sId, sText) {
+				var oUploadCollection = this.byId(sId);
+				if (oUploadCollection) {
+					if ((oUploadCollection.getItems().length === 0) && (oUploadCollection.getIncompleteItems().length === 0)) {
+						this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText(sText)));
+					}
+				} else {
+					this._BCAddMessage("E", this.getBundleText("Msg02", this.getBundleText(sText)));
 				}
 			},
 			_onSubmitCheck: function (sID) {
@@ -385,6 +374,42 @@ sap.ui.define([
 				var othat = this;
 				var sData = oModel.getProperty(pModelName);
 
+				debugger;
+				if (pModelName === "/Membership") {
+					var oFamily57 = oModel.getProperty("/Family57");
+					for (var tabix in oFamily57) {
+						var sFMember = {};
+						sFMember = oFamily57[tabix];
+						if (sFMember.Pakey.Subty === "1") {
+							sData[0].Pnnnn.Spouse.Fnmzu = sFMember.Pnnnn.Fnmzu;
+							sData[0].Pnnnn.Spouse.Zzsap = sFMember.Pnnnn.Zzsap;
+						} else {
+							switch (sFMember.Pakey.Objps) {
+								case "01":
+									sData[0].Pnnnn.Child01.Fnmzu = sFMember.Pnnnn.Fnmzu;
+									sData[0].Pnnnn.Child01.Zzsap = sFMember.Pnnnn.Zzsap;
+									break;
+								case "02":
+									sData[0].Pnnnn.Child02.Fnmzu = sFMember.Pnnnn.Fnmzu;
+									sData[0].Pnnnn.Child02.Zzsap = sFMember.Pnnnn.Zzsap;
+									break;
+								case "03":
+									sData[0].Pnnnn.Child03.Fnmzu = sFMember.Pnnnn.Fnmzu;
+									sData[0].Pnnnn.Child03.Zzsap = sFMember.Pnnnn.Zzsap;
+									break;
+								case "04":
+									sData[0].Pnnnn.Child04.Fnmzu = sFMember.Pnnnn.Fnmzu;
+									sData[0].Pnnnn.Child04.Zzsap = sFMember.Pnnnn.Zzsap;
+									break;
+								case "05":
+									sData[0].Pnnnn.Child05.Fnmzu = sFMember.Pnnnn.Fnmzu;
+									sData[0].Pnnnn.Child05.Zzsap = sFMember.Pnnnn.Zzsap;
+									break;
+							}
+						}
+					}
+				}
+
 				var sCollection = pCollection + "p";
 				if (pModelName === "/Address") { sCollection = pCollection; }
 				var tRequest = [];
@@ -398,7 +423,6 @@ sap.ui.define([
 						tRequest = sData;
 					}// 105 ve 0006 ortak kullanım için bu şekilde yapıldı
 				}
-
 
 				for (var index in tRequest) {
 					var sRequest = {};
@@ -424,7 +448,6 @@ sap.ui.define([
 										oFlag = "X";
 										break;
 									}
-									//if (sData[i].Pakey === oData.Pakey) {
 									if (oData.Pakey.Begda !== null) {
 										if (sData[i].Pakey.Begda.getTime() === oData.Pakey.Begda.getTime() &&
 											sData[i].Pakey.Endda.getTime() === oData.Pakey.Endda.getTime() &&
@@ -506,6 +529,10 @@ sap.ui.define([
 						sInfty = "0022";
 						sGuid = this._oDialogPnnnn.getModel().getData().Guid;
 						break;
+					case "UploadCollection0057":
+						sInfty = "0057";
+						sGuid = this._oDialogPnnnn.getModel().getData().Guid;
+						break;	
 				}
 
 				const oItem = oEvent.getParameter("item");
@@ -646,10 +673,12 @@ sap.ui.define([
 				oModel.setData(oData);
 				if (!this._oDialogPnnnn) {
 					this._oDialogPnnnn = sap.ui.xmlfragment(this.getView().getId(), sId, this);
+					/*
 					//if (pId === "it0021p" || pId === "it9017p") {
 					this._oDialogPnnnn.setContentWidth("1000px");
 					this._oDialogPnnnn.setContentHeight("700px");
 					//}
+					*/
 					this._oDialogPnnnn.setDraggable(true);
 				}
 				this._oDialogPnnnn.setModel(oModel);
@@ -657,7 +686,14 @@ sap.ui.define([
 				jQuery.sap.syncStyleClass("sapUiSizeCompact", this.getView(), this._oDialogPnnnn);
 				if (pId === "it0021p") {
 					this._getAttach("UploadCollection0021", oData.Guid);
+					if (!oData.Pnnnn.Famsa) { oData.Pnnnn.Famsa = "1"; }
+					this._filterSelectReason(oData.Pnnnn.Famsa);
 				}
+				if (pId === "it0057p") {
+					this._getAttach("UploadCollection0057", oData.Guid);
+					this._filterFamily(oData.Guid);
+				}
+
 				this._oDialogPnnnn.open();
 			},
 
@@ -702,12 +738,15 @@ sap.ui.define([
 								case "2": oData.Pnnnn.Emrgn = "D"; break;
 								default: oData.Pnnnn.Emrgn = "G"; break;
 							}
-						} return;
+						}
+
+						this._filterSelectReason(oData.Pnnnn.Famsa);
+						return;
 						break;
 				}
 
 				oEvent.getSource().setValueState(sap.ui.core.ValueState.None);
-
+				/*
 				if (oData.Pnnnn.Famsa === "1") {
 					if (sSelectedKey === "D") {
 						oEvent.getSource().setValueState(sap.ui.core.ValueState.Error);
@@ -720,9 +759,25 @@ sap.ui.define([
 						MessageBox.warning("Hatalı seçim.");
 						oEvent.getSource().setSelectedKey(oEvent.getParameter("previousSelectedItem").getKey());
 					}
-				}
+				}*/
 				this._generateMsgStrip(oEvent.getSource().getSelectedKey());
 
+			},
+			_filterSelectReason: function (oFamsa) {
+				var oFilter = [new Filter("Famsa", FilterOperator.EQ, oFamsa),
+				new Filter("Famsa", FilterOperator.EQ, "")
+				];
+				var oControlBinding = this.getView().byId("id_SelectReason").getBinding("items");
+				oControlBinding.filter(oFilter);
+			},
+			_filterFamily: function (oGuid) {
+				if (oGuid !== "0000000000") {
+					var oFilter = [new Filter("MGuid", FilterOperator.EQ, oGuid)];
+				} else {
+					oFilter = [new Filter("Guid", FilterOperator.EQ, oGuid)];
+				}
+				var oControlBinding = this.getView().byId("table0057_f").getBinding("items");
+				oControlBinding.filter(oFilter);
 			},
 			_generateMsgStrip: function (sKey) {
 				var sText = "";

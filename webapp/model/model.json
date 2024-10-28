@@ -2,23 +2,28 @@
     "changeReason": [
         {
             "Key": "G",
-            "Value": "Veri Düzeltme"
+            "Value": "Veri Düzeltme",
+            "Famsa":"" 
         },
         {
             "Key": "E",
-            "Value": "Evlenme"
+            "Value": "Evlenme",
+            "Famsa":"1" 
         },
         {
             "Key": "B",
-            "Value": "Boşanma"
+            "Value": "Boşanma",
+            "Famsa":"1" 
         },
         {
             "Key": "D",
-            "Value": "Doğum"
+            "Value": "Doğum",
+            "Famsa":"2"
         },
         {
             "Key": "V",
-            "Value": "Vefat"
+            "Value": "Vefat",
+            "Famsa":"" 
         }
     ]
 }

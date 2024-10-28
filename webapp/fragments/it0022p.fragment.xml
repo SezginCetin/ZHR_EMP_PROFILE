@@ -89,22 +89,26 @@
 
 						</form:content>
 					</form:SimpleForm>
+						<m:Panel expandable="true" headerText="{i18n>titleAttach}" width="auto" class="sapUiResponsiveMargin" expanded="true">
+							<m:content>			
+								<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="true"/>
+								<upload:UploadSet id="UploadCollection0022" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
+									instantUpload="false"
+									uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
+									uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
+									afterItemRemoved="onFileDeleted"
+									beforeUploadStarts="onBeforeUploadStarts">
+									<upload:items>
+										<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
+											url="{sap>FileUrl}" enabledEdit="false"
+											visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }"/>
+									</upload:items>
+								</upload:UploadSet>
+							</m:content>
+						</m:Panel>
+				
 				</m:IconTabFilter>
-				<m:IconTabFilter text="{i18n>titleAttach}" id="idFiles_UploadCollection0022p">
-					<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="true"/>
-					<upload:UploadSet id="UploadCollection0022" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
-						instantUpload="false"
-						uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
-						uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
-						afterItemRemoved="onFileDeleted"
-						beforeUploadStarts="onBeforeUploadStarts">
-						<upload:items>
-							<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
-								url="{sap>FileUrl}" enabledEdit="false"
-								visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }"/>
-						</upload:items>
-					</upload:UploadSet>
-				</m:IconTabFilter>
+
 			</m:items>
 		</m:IconTabBar>
 		<m:buttons>

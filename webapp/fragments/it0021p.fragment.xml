@@ -24,7 +24,7 @@
 							<l:VerticalLayout  id="id_SelectReasonContent" 	width="100%">
 								<l:content>
 									<m:Select id="id_SelectReason" selectedKey="{/Pnnnn/Emrgn}"   change="_onChangeSelect"
-										items="{ path: 'model>/changeReason',  templateShareable:false}">
+										items="{ path: 'model>/changeReason', templateShareable:false}" >
 										<core:Item text="{model>Value}" key="{model>Key}"/>
 									</m:Select>
 								</l:content>
@@ -103,25 +103,28 @@
 
 						</form:content>
 					</form:SimpleForm>
-				</m:IconTabFilter>
-				<m:IconTabFilter text="{i18n>titleAttach}" id="idFiles_UploadCollection0021p">
-					<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="false"/>
- 
-					<upload:UploadSet id="UploadCollection0021" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
-						instantUpload="false"
-						uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
-						uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
-						afterItemRemoved="onFileDeleted"
-						beforeUploadStarts="onBeforeUploadStarts">
-						<upload:items>
-							<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
-								url="{sap>FileUrl}" enabledEdit="false"
-								visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }"/>
-						</upload:items>
-					</upload:UploadSet>
 
- 
+
+					<m:Panel expandable="true" headerText="{i18n>titleAttach}" width="auto" class="sapUiResponsiveMargin" expanded="true">
+						<m:content>
+							<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="false"/>
+							<upload:UploadSet id="UploadCollection0021" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
+								instantUpload="false"
+								uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
+								uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
+								afterItemRemoved="onFileDeleted"
+								beforeUploadStarts="onBeforeUploadStarts">
+								<upload:items>
+									<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
+										url="{sap>FileUrl}" enabledEdit="false"
+										visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }"/>
+								</upload:items>
+							</upload:UploadSet>
+						</m:content>
+					</m:Panel>
+
 				</m:IconTabFilter>
+ 
 			</m:items>
 		</m:IconTabBar>
 		<m:buttons>
