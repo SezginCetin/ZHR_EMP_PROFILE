@@ -77,12 +77,15 @@
 							</m:ComboBox>
 
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fnmzu/@sap:label}" class="formLabel"  design="Bold"/>
-
+							<m:VBox>
 							<m:Select selectedKey="{/Pnnnn/Fnmzu}" 
 								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"
 								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Fnmzu'} ] , templateShareable:false}">
 								<core:Item text="{mainView>Value}" key="{mainView>Value}"/>
 							</m:Select>
+							<m:Link id = "idLinkTSS" text="{i18n>Lbl_TSSForm}" 	press="_FileTemplate($event ,'TSS')"  visible="{= ${/Pnnnn/Fnmzu} === 'Tamamlyc.Silver'  ? true : false }"/>	
+							<m:Link id = "idLinkVSS" text="{i18n>Lbl_VSSForm}" 	press="_FileTemplate($event ,'VSS')"  visible="{= ${/Pnnnn/Fnmzu} === 'Vakıf Sağlık'  ? true : false }"/>
+							</m:VBox>
 
 
 
@@ -94,7 +97,7 @@
 
 				   
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Zztup/@sap:label}" class="formLabel"  design="Bold"  />
-							<m:Switch state="{/Pnnnn/Zztup}" customTextOn="Yes" customTextOff="No"/>
+							<m:CheckBox selected="{/Pnnnn/Zztup}" enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"	  />									
 
 							<m:Label text="{sap>/#PersonelData0021/Pakey/Begda/@sap:label}" class="formLabel" required="true" design="Bold"/>
 							<m:DatePicker dateValue="{/Pakey/Endda}" valueFormat="yyyyMMdd" displayFormat="short" width="150px"
@@ -105,9 +108,9 @@
 					</form:SimpleForm>
 
 
-					<m:Panel expandable="true" headerText="{i18n>titleAttach}" width="auto" class="sapUiResponsiveMargin" expanded="true">
+					<m:Panel expandable="false" headerText="{i18n>titleAttach}" width="auto" class="sapUiResponsiveMargin" expanded="true">
 						<m:content>
-							<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="false"/>
+							<m:MessageStrip text="{i18n>Msg03}" showIcon="false" />
 							<upload:UploadSet id="UploadCollection0021" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
 								instantUpload="false"
 								uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"

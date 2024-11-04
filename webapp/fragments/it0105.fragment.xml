@@ -30,6 +30,47 @@
 									</form:content>
 								</form:SimpleForm>
 							</IconTabFilter>
+
+
+ 
+							<IconTabFilter text="{i18n>Subty0006_3}">
+								<form:SimpleForm maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
+									emptySpanM="4" columnsL="1" columnsM="1">
+									<form:toolbar>
+										<Toolbar>
+											<ToolbarSpacer/>
+											<Button id="btnSave0006_3" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0105" visible="{ path: 'mainView>/Address3/0/Status', formatter: '.formatter.EditMode' }"/>
+											<Button id="btnEdit0006_3" press="_onBtnClick0105" 
+																		  text="{= ${mainView>/Address3/0/Status} === 'Edit'  ? ${i18n>btnReset} : ${i18n>btnEdit} }" 
+																		  icon="{= ${mainView>/Address3/0/Status} === 'Edit'  ? 'sap-icon://decline' : 'sap-icon://edit' }" />
+										</Toolbar>
+									</form:toolbar>
+									<form:content>
+										<Label text="{i18n>Statu}" class="formLabel"/>
+										<ObjectStatus
+											text="{ parts: [ {path:'mainView>/Address3/0/Statu'}, {path:'i18n>Field_Statu'} ] , formatter:'.formatter.KeyValueField'}"
+											state="{ path: 'mainView>/Address3/0/Statu', formatter: '.formatter.StatuState' }"/>
+										<Label text="{sap>/#PersonelData0006/Pnnnn/Name2/@sap:label}" class="formLabel"  design="Bold" required="true"  />
+										<Input value="{mainView>/Address3/0/Pnnnn/Name2}" maxLength="40" width="300px" type="Text"
+											enabled="{ path: 'mainView>/Address3/0/Status', formatter: '.formatter.EditMode' }"/>
+
+										<Label text="{sap>/#PersonelData0006/Pnnnn/Telnr/@sap:label}" class="formLabel"  design="Bold" required="true" />
+										<MaskInput  mask="(999) 999 9999"  placeholderSymbol="_" placeholder="Numaranın başına 0 koymadan giriniz." 
+											value="{mainView>/Address3/0/Pnnnn/Telnr}"   
+											width="15rem"  showClearIcon="true" 
+											enabled="{ path: 'mainView>/Address3/0/Status', formatter: '.formatter.EditMode' }" />
+
+										<Label text="{sap>/#PersonelData0006/Pnnnn/Zzyak/@sap:label}" class="formLabel"  design="Bold" required="true" />
+										<Select selectedKey="{mainView>/Address3/0/Pnnnn/Zzyak}" width="150px"
+											enabled="{ path: 'mainView>/Address3/0/Status', formatter: '.formatter.EditMode' }" 
+											items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Zzyak'} ] , templateShareable:false}">
+											<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+										</Select>
+
+									</form:content>
+								</form:SimpleForm>
+							</IconTabFilter>
+
 						</items>
 					</IconTabBar>
 				</u:blocks>

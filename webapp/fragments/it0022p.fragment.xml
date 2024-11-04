@@ -5,11 +5,11 @@
 			<m:items>
 				<m:IconTabFilter text="{i18n>title0022}">
 					<form:SimpleForm  id="id_OPSS_it0022p" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
-						emptySpanM="4" columnsL="1" columnsM="1">
+						emptySpanM="4" columnsL="2" columnsM="2">
 						<form:content>
 							<m:Label text="{i18n>Statu}" class="formLabel"/>
 							<m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
-								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" showCloseButton="false"/>
+								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" />
 							
 							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Slart/@sap:label}" class="formLabel" required="true" design="Bold"/>
 							<m:ComboBox id="id_Slart" selectedKey="{/Pnnnn/Slart}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" change="_onComboBox"
@@ -22,28 +22,28 @@
 
 								<m:Input id="id_Schcd" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Schcd}"
 									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
-									fieldWidth="30%"  visible="{= ${/Pnnnn/Slart} === '50' ? false : true }"
+									fieldWidth="30%"  visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52'  ? false : true }"
 									description="{ parts: [ {path:'/Pnnnn/Schcd'}, 'i18n>Field_Schcd' ] , formatter:'.formatter.KeyValueField'}"/>		
 
 								<m:Input id="id_Ausbi" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Ausbi}"
 									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
-									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
+									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? true : false }"
 									description="{ parts: [ {path:'/Pnnnn/Ausbi'}, 'i18n>Field_Ausbi' ] , formatter:'.formatter.KeyValueField'}"/>		
 
 								<m:Input id="id_Insti" value="{/Pnnnn/Insti}" type="Text" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"  
-												    visible="{= ${/Pnnnn/Slart} === '50' ? false : true }"/>
+												    visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? false : true }"/>
 			
 							</m:VBox>
 
 							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Faccd/@sap:label}" class="formLabel" design="Bold"/>
 							<m:Input id="id_Faccd" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Faccd}"
 									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
-									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
+									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? true : false }"
 									description="{ parts: [ {path:'/Pnnnn/Faccd'}, 'i18n>Field_Faccd' ] , formatter:'.formatter.KeyValueField'}"/>		
 							
 							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Dptmt/@sap:label}" class="formLabel" design="Bold"/>
 							<m:Input id="id_Dptmt" value="{/Pnnnn/Dptmt}" type="Text" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"  
-												    visible="{= ${/Pnnnn/Slart} === '50' ? false : true }"/>							
+												    visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? false : true }"/>							
 							<!-- 	
 							<m:ComboBox id="id_Faccd"  selectedKey="{/Pnnnn/Faccd}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
 								 visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
@@ -61,18 +61,18 @@
 							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Sltp1/@sap:label}" class="formLabel" design="Bold"/>
 							<m:Input id="id_Sltp1" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Sltp1}"
 									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
-									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
+									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? true : false }"
 									description="{ parts: [ {path:'/Pnnnn/Sltp1'}, 'i18n>Field_Fachr' ] , formatter:'.formatter.KeyValueField'}"/>		
 
 							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Sltp2/@sap:label}" class="formLabel" design="Bold"/>
 	 						<m:Input id="id_Sltp2" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Sltp2}"
 									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
-									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
+									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? true : false }"
 									description="{ parts: [ {path:'/Pnnnn/Sltp2'}, 'i18n>Field_Fachr' ] , formatter:'.formatter.KeyValueField'}"/>		
 
 							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Slabs/@sap:label}" class="formLabel" required="true" design="Bold"/>
 							<m:ComboBox selectedKey="{/Pnnnn/Slabs}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
-								 visible="{= ${mainView>/Pnnnn/Slart} === '50' ? false : true }"
+								 visible="{= ${mainView>/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? false : true }"
 								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Slabs'} ] , templateShareable:false}">
 								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
 							</m:ComboBox>
@@ -89,9 +89,9 @@
 
 						</form:content>
 					</form:SimpleForm>
-						<m:Panel expandable="true" headerText="{i18n>titleAttach}" width="auto" class="sapUiResponsiveMargin" expanded="true">
+						<m:Panel expandable="false" headerText="{i18n>titleAttach}" width="auto" class="sapUiResponsiveMargin" expanded="true">
 							<m:content>			
-								<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="true"/>
+								<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="false"/>
 								<upload:UploadSet id="UploadCollection0022" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
 									instantUpload="false"
 									uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
