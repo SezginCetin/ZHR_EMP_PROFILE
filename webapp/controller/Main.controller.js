@@ -259,10 +259,7 @@ sap.ui.define([
 				}
 			},
 			_checkIT0006: function () {
-				var oModel = this._oDialogPnnnn.getModel();
-				var sData = oModel.getData();
-				this._onSubmitCheck("id_SF_it0006")
-			 
+				this._onSubmitCheck("id_SF_it0006");
 				this._onSubmitCheckAttach("UploadCollection0006", "title0006");
 
 				if (sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/").length < 1) {
@@ -387,7 +384,6 @@ sap.ui.define([
 				var othat = this;
 				var sData = oModel.getProperty(pModelName);
 
-				debugger;
 				if (pModelName === "/Membership") {
 					var oFamily57 = oModel.getProperty("/Family57");
 					for (var tabix in oFamily57) {
