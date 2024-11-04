@@ -619,7 +619,6 @@ sap.ui.define([
 
 			},
 			onBeforeItemRemoved: function (oEvent) {
-				debugger;
 				var oUploadCollection = oEvent.getSource();
 				if(this._oDialogPnnnn.getModel().getData().Statu === "05" && ( oUploadCollection.getItems().length + oUploadCollection.getIncompleteItems().length ) < 2 ){
 					oEvent.preventDefault();
