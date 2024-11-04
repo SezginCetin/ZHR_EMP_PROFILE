@@ -30,7 +30,10 @@ sap.ui.define([], function () {
 			return value;
 		},
 
-		EditMode: function (sStatu) {
+		EditMode: function (sStatu,sEnabled) {
+			if(sEnabled){
+				if(sEnabled === false){ return false }
+			}
 			switch (sStatu) {
 			case "New":
 				return true;

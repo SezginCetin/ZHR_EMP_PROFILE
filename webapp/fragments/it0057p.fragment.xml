@@ -3,7 +3,7 @@
 	<m:Dialog showHeader="false">
 		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
 			<m:items>
-				<m:IconTabFilter text="{i18n>title0057}">
+				<m:IconTabFilter text="{i18n>title0057}" enabled="{mainView>/UI/Membership/Editable}">
 					<form:SimpleForm id = "id_OPSS_it0057p" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="2" labelSpanM="2" emptySpanL="3"
 						emptySpanM="3" columnsL="2" columnsM="2">
 						<form:content>
@@ -13,7 +13,7 @@
 								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" />
 
 							<m:MessageStrip text="{i18n>Msg04}" showIcon="false" showCloseButton="true" type="Warning"
-										 visible="{= ${mainView>/User/PnnnTrfgr} === 'PL-1' ||  ${mainView>/User/PnnnTrfgr} === 'PL-2'  ||  ${mainView>/User/PnnnTrfgr} === 'PL-3' ||  ${mainView>/User/PnnnTrfgr} === 'PL-4'  ? false : true }"/>	
+										 visible="{= ${mainView>/User/Trfgr} === 'PL-1' ||  ${mainView>/User/Trfgr} === 'PL-2'  ||  ${mainView>/User/Trfgr} === 'PL-3' ||  ${mainView>/User/Trfgr} === 'PL-4' ||  ${mainView>/User/Trfgr} === ''  ? false : true }"/>	
 
 							</m:VBox>
 							
@@ -78,7 +78,8 @@
 	
 							<upload:UploadSet id="UploadCollection0057" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
 								instantUpload="false"
-								uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
+								uploadButtonInvisible="{=!${mainView>/UI/Membership/Editable}}"
+								uploadEnabled="{ parts: [{ path: '/Status' }, { path: 'mainView>/UI/Membership/Editable' }], formatter: '.formatter.EditMode' }"
 								uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
 								afterItemRemoved="onFileDeleted"
 								beforeUploadStarts="onBeforeUploadStarts">
@@ -98,7 +99,7 @@
 			</m:items>
 		</m:IconTabBar>
 		<m:buttons>
-			<m:Button id="btnSave0057" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0057"/>
+			<m:Button id="btnSave0057" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0057" visible="{mainView>/UI/Membership/Editable}"/>
 			<m:Button text="{i18n>btnClose}" icon="sap-icon://reset" press="_closeDialog"/>
 		</m:buttons>
 	</m:Dialog>

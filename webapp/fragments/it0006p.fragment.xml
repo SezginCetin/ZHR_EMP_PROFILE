@@ -3,7 +3,7 @@
 	<m:Dialog showHeader="false">
 		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
 			<m:items>
-				<m:IconTabFilter text="{i18n>title0006}">
+				<m:IconTabFilter text="{i18n>title0006}" enabled="{mainView>/UI/Address/Editable}">
 					<form:SimpleForm id="id_OPSS_it0006p" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
 						emptySpanM="4" columnsL="1" columnsM="1">
 						<form:content>
@@ -49,10 +49,12 @@
 						<m:content>
 							<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="false"/>
 							<upload:UploadSet id="UploadCollection0006" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
-								instantUpload="false"
-								uploadEnabled=  "{ path: '/Status', formatter: '.formatter.EditMode' }"
+								instantUpload="false"								
+								uploadButtonInvisible="{=!${mainView>/UI/Address/Editable}}"
+								uploadEnabled="{ parts: [{ path: '/Status' }, { path: 'mainView>/UI/Address/Editable' }], formatter: '.formatter.EditMode' }"
 								uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
 								afterItemRemoved="onFileDeleted"
+								beforeItemRemoved = "onBeforeItemRemoved"
 								beforeUploadStarts="onBeforeUploadStarts">
 								<upload:items>
 									<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"
@@ -68,7 +70,7 @@
 			</m:items>
 		</m:IconTabBar>
 		<m:buttons>
-			<m:Button id="btnSave0006" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0006"/>
+			<m:Button id="btnSave0006" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0006" visible="{mainView>/UI/Address/Editable}"/>
 			<m:Button text="{i18n>btnClose}" icon="sap-icon://reset" press="_closeDialog"/>
 		</m:buttons>
 	</m:Dialog>

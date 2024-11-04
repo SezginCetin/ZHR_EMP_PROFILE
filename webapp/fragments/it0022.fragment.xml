@@ -1,6 +1,6 @@
 <core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns:u="sap.uxap" xmlns="sap.ui.table"
 	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table">
-	<u:ObjectPageSection id="id_OPS_it0022" title="{i18n>title0022}">
+	<u:ObjectPageSection id="id_OPS_it0022" title="{i18n>title0022}" visible="{mainView>/UI/Education/Visible}">
 		<u:subSections>
 			<u:ObjectPageSubSection id="id_OPSS_it0022">
 				<u:blocks> 
@@ -11,7 +11,7 @@
 						<m:headerToolbar>
 							<m:Toolbar>
 								<m:ToolbarSpacer/>
-								<m:Button id="btnAddNew0022" text="{i18n>btnAddNew}" press="_onBtnClick0022" icon="sap-icon://add-document"/>
+								<m:Button id="btnAddNew0022" text="{i18n>btnAddNew}" press="_onBtnClick0022" icon="sap-icon://add-document" visible="{mainView>/UI/Education/Editable}"/>
 							</m:Toolbar>
 						</m:headerToolbar>						
 							<m:columns>

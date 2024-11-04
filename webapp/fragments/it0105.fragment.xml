@@ -7,14 +7,14 @@
 					<IconTabBar expanded="{device>/isNoPhone}" class="sapUiResponsiveContentPadding" headerBackgroundDesign="Translucent">
 						<items>
 							<!--Cep Telefonu -->
-							<IconTabFilter text="{i18n>Subty0004}">
+							<IconTabFilter text="{i18n>Subty0004}" visible="{mainView>/UI/Communication/Visible}">
 								<form:SimpleForm maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
 									emptySpanM="4" columnsL="1" columnsM="1">
 									<form:toolbar>
 										<Toolbar>
 											<ToolbarSpacer/>
 											<Button id="btnSave0105_0004" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0105" visible="{ path: 'mainView>/Communication/0/Status', formatter: '.formatter.EditMode' }"/>
-											<Button id="btnEdit0105_0004" press="_onBtnClick0105" 
+											<Button id="btnEdit0105_0004" press="_onBtnClick0105"  visible="{mainView>/UI/Communication/Editable}"
 																		  text="{= ${mainView>/Communication/0/Status} === 'Edit'  ? ${i18n>btnReset} : ${i18n>btnEdit} }" 
 																		  icon="{= ${mainView>/Communication/0/Status} === 'Edit'  ? 'sap-icon://decline' : 'sap-icon://edit' }" />
 										</Toolbar>
@@ -33,14 +33,14 @@
 
 
  
-							<IconTabFilter text="{i18n>Subty0006_3}">
+							<IconTabFilter text="{i18n>Subty0006_3}" visible="{mainView>/UI/Address3/Visible}">
 								<form:SimpleForm maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
 									emptySpanM="4" columnsL="1" columnsM="1">
 									<form:toolbar>
 										<Toolbar>
 											<ToolbarSpacer/>
 											<Button id="btnSave0006_3" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0105" visible="{ path: 'mainView>/Address3/0/Status', formatter: '.formatter.EditMode' }"/>
-											<Button id="btnEdit0006_3" press="_onBtnClick0105" 
+											<Button id="btnEdit0006_3" press="_onBtnClick0105"  visible="{mainView>/UI/Address3/Editable}"
 																		  text="{= ${mainView>/Address3/0/Status} === 'Edit'  ? ${i18n>btnReset} : ${i18n>btnEdit} }" 
 																		  icon="{= ${mainView>/Address3/0/Status} === 'Edit'  ? 'sap-icon://decline' : 'sap-icon://edit' }" />
 										</Toolbar>

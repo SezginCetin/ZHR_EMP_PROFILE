@@ -73,6 +73,19 @@ sap.ui.define([
 					}
 				});
 
+				oModelSAP.read("/AppSettingSet", { 
+					success: function (oData) {
+						if (oData) {
+							oModel.setProperty("/UI",{});
+							oModel.setProperty("/UI/Address", oData.results.filter((oSetting) => oSetting.AppId === "001")[0]);
+							oModel.setProperty("/UI/Family", oData.results.filter((oSetting) => oSetting.AppId === "002")[0]);
+							oModel.setProperty("/UI/Education", oData.results.filter((oSetting) => oSetting.AppId === "003")[0]);
+							oModel.setProperty("/UI/Membership", oData.results.filter((oSetting) => oSetting.AppId === "004")[0]);
+							oModel.setProperty("/UI/Communication", oData.results.filter((oSetting) => oSetting.AppId === "005")[0]);
+							oModel.setProperty("/UI/Address3", oData.results.filter((oSetting) => oSetting.AppId === "006")[0]); 
+						}
+					}
+				});
 				var sServiceUrl = this.getOwnerComponent().getModel("sap").sServiceUrl;
 				var sUploadUrl = sServiceUrl + "/PersonelDataFileSet";
 				oModel.setProperty("/AttachmentUploadUrl", sUploadUrl);
@@ -605,7 +618,14 @@ sap.ui.define([
 				oUploadCollection.getBinding("items").refresh();
 
 			},
-
+			onBeforeItemRemoved: function (oEvent) {
+				debugger;
+				var oUploadCollection = oEvent.getSource();
+				if(this._oDialogPnnnn.getModel().getData().Statu === "05" && ( oUploadCollection.getItems().length + oUploadCollection.getIncompleteItems().length ) < 2 ){
+					oEvent.preventDefault();
+					MessageBox.error(this.getBundleText("Msg05"));
+				} 
+			},
 			onFileDeleted: function (oEvent) {
 				var oModelSAP = this.getOwnerComponent().getModel("sap");
 				var oUploadCollection = oEvent.getSource();
@@ -789,9 +809,8 @@ sap.ui.define([
 
 			},
 			_filterSelectReason: function (oFamsa) {
-				var oFilter = [new Filter("Famsa", FilterOperator.EQ, oFamsa),
-				new Filter("Famsa", FilterOperator.EQ, "")
-				];
+				var oFilter = [ new Filter("Famsa", FilterOperator.EQ, oFamsa),
+							    new Filter("Famsa", FilterOperator.EQ, "") 	];
 				var oControlBinding = this.getView().byId("id_SelectReason").getBinding("items");
 				oControlBinding.filter(oFilter);
 			},

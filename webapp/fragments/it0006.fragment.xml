@@ -1,6 +1,6 @@
 <core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns:u="sap.uxap" xmlns="sap.ui.table"
 	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table">
-	<u:ObjectPageSection id="id_OPS_it0006" title="{i18n>title0006}">
+	<u:ObjectPageSection id="id_OPS_it0006" title="{i18n>title0006}" visible="{mainView>/UI/Address/Visible}">
 		<u:subSections>
 			<u:ObjectPageSubSection id="id_OPSS_it0006">
 				<u:blocks>
