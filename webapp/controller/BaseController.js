@@ -208,6 +208,11 @@ sap.ui.define([
 			aFilter.push(new Filter("Value", sap.ui.model.FilterOperator.StartsWith, sValue));
 			var oBinding = oEvent.getSource().getBinding("items");
 			oBinding.filter(aFilter);
+		},
+		createDateUTC: function (date) {
+			if (date) {
+				return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes(), date.getSeconds()));
+			}
 		}
 
 	});

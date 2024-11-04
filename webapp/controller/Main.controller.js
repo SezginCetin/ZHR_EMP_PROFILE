@@ -218,9 +218,9 @@ sap.ui.define([
 						}
 						break;
 					case "btnSave0006":
-						if (this._onSubmitCheck("id_SF_it0006") === true) {
+						if (this._checkIT0006() === true) {
 							this._saveITnnnn("/Address", "/PersonelData0006Set", "UploadCollection0006", true, "title0006");
-						}
+						 }
 						break;
 					case "btnAtta0006":
 						var oUploadCollection = this.byId("UploadCollection");
@@ -256,6 +256,19 @@ sap.ui.define([
 							}
 						}
 						this._saveITnnnn("/Communication/" + selIndex, "/PersonelData0105Set");
+				}
+			},
+			_checkIT0006: function () {
+				var oModel = this._oDialogPnnnn.getModel();
+				var sData = oModel.getData();
+				this._onSubmitCheck("id_SF_it0006")
+			 
+				this._onSubmitCheckAttach("UploadCollection0006", "title0006");
+
+				if (sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/").length < 1) {
+					return true;
+				} else {
+					return false;
 				}
 			},
 			_checkIT0021: function () {
@@ -435,6 +448,9 @@ sap.ui.define([
 						Statu: sRequest.Statu
 					};
 
+					if (oRequest.Pakey.Begda){
+						oRequest.Pakey.Begda = this.createDateUTC( oRequest.Pakey.Begda );
+					}	
 					if (sRequest.Status === "Edit") { oRequest.Statu = "05"; }
 
 					oModelSAP.create(pService, oRequest, {
