@@ -11,10 +11,8 @@ sap.ui.define([
 		return BaseController.extend("com.tupras.zhrempprofile.controller.Main", {
 			formatter: formatter,
 			onInit: function () {
-				var that = this;
-				var oModelSAP = this.getOwnerComponent().getModel("sap");
 				var oModel = new sap.ui.model.json.JSONModel();
-				var aFilters = [];
+			 
 				this.getView().addStyleClass(this.getOwnerComponent().getContentDensityClass());
 				this.setModel(oModel, "mainView");
 				this._oBusy = new sap.m.BusyDialog();
@@ -26,6 +24,8 @@ sap.ui.define([
 				this.getView().addDependent(this._pdfViewer);
 
 				/*
+				var that = this;
+				var oModelSAP = this.getOwnerComponent().getModel("sap");
 				oModelSAP.attachRequestCompleted(function (oEvent) {
 					var entityName = oEvent.getParameter("url").split("?", 1)[0];
 					if (entityName === "EmployeeInfoSet") {
@@ -134,8 +134,6 @@ sap.ui.define([
 
 			_onBtnClickXXXX: function (pId, sInfty) {
 				var oModel = this.getModel();
-				var othat = this;
-
 				var oData = [];
 				var oTable = "";
 				var oModelName = "";
@@ -179,15 +177,12 @@ sap.ui.define([
 							Guid: "0",
 							Pakey: {},
 							Pernr: oModel.getProperty("/User/Pernr"),
-							Pnnnn: {}
-						};
-
+							Pnnnn: {}	};
 						this._openDialog(oDialogId, sRow);
 						break;
 					case btnEdit:
 						if (sIndex) {
 							oData[sIndex].Status = "Edit";
-
 							this._openDialog(oDialogId, oData[sIndex]);
 						} else {
 							this._BCAddMessage("W", this.getBundleText("Msg01"));
@@ -232,30 +227,6 @@ sap.ui.define([
 			},
 			_onBtnClick0006: function (oEvent) {
 				this._onBtnClickXXXX(oEvent.getParameter("id"), "0006");
-				/*
-				var oModel = this.getModel();
-				switch (oEvent.getParameter("id").split("Main--")[1]) {
-					case "btnEdit0006":
-						if (oModel.getProperty("/Address/Status") === "Edit") {
-
-							oModel.setProperty("/Address/Status", "");
-						}
-						else {
-							oModel.setProperty("/Address/Status", "Edit");
-						}
-						break;
-					case "btnSave0006":
-						if (this._checkIT0006() === true) {
-							this._saveITnnnn("/Address", "/PersonelData0006Set", "UploadCollection0006", true, "title0006");
-						 }
-						break;
-					case "btnAtta0006":
-						var oUploadCollection = this.byId("UploadCollection");
-						oUploadCollection.openFileDialog({});
-						break;
-				}
-				this._BCMessageDialog();
-				*/
 			},
 			_onBtnClick0105: function (oEvent) {
 				var oModel = this.getModel();
@@ -433,7 +404,7 @@ sap.ui.define([
 					}
 				}
 
-				var sCollection = pCollection + "p";
+				//var sCollection = pCollection + "p";
 				var tRequest = [];
 				if (this._oDialogPnnnn) {
 					tRequest.push(this._oDialogPnnnn.getModel().getData());
@@ -540,7 +511,6 @@ sap.ui.define([
 				oUploadCollection.addHeaderParameter(oCustomerHeaderToken);
 			},
 			onBeforeUploadStarts: function (oEvent) {
-				var oModel = this.getModel();
 				var sGuid;
 				// Header Slug
 				if (oEvent.getParameter("id").split("Main--").length > 1) {
@@ -733,7 +703,7 @@ sap.ui.define([
 				if (pId === "it0022p") {
 					this._getAttach("UploadCollection0022", oData.Guid);
 				}
-				if (pId === "it00006p") {
+				if (pId === "it0006p") {
 					this._getAttach("UploadCollection0006", oData.Guid);
 				}
 				this._oDialogPnnnn.open();
@@ -781,7 +751,6 @@ sap.ui.define([
 								default: oData.Pnnnn.Emrgn = "G"; break;
 							}
 						}
-
 						this._filterSelectReason(oData.Pnnnn.Famsa);
 						return;
 				}
