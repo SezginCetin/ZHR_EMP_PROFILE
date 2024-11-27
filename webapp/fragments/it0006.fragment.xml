@@ -19,14 +19,12 @@
 								<m:cells>
 									<m:ObjectStatus text="{ parts: [ {path:'mainView>Statu'}, {path:'i18n>Field_Statu'} ] , formatter:'.formatter.KeyValueField'}"
 										state="{ path: 'mainView>Statu', formatter: '.formatter.StatuState' }"/>
-									<m:Text
-										text="{ parts: [ {path:'mainView>Pakey/Subty'} , {path:'i18n>Field_it0006'}, {path:'i18n>Field_Subty'} ] , formatter:'.formatter.KeyValueFieldF'}"/>
+									<m:Text text="{ parts: [ {path:'mainView>Pakey/Subty'} , {path:'i18n>Field_it0006'}, {path:'i18n>Field_Subty'} ] , formatter:'.formatter.KeyValueFieldF'}"/>
 									<m:Text text="{mainView>Pnnnn/Stras}"/>
 									<m:Text text="{mainView>Pnnnn/Locat}"/>
 									<m:Text text="{mainView>Pnnnn/Ort02}"/> 
-									<m:Text
-										text="{ parts: [ {path:'mainView>Pnnnn/State'} ,  {path:'i18n>Field_State'} ] , formatter:'.formatter.KeyValueField'}"/>
-	
+									<m:Text text="{ parts: [ {path:'mainView>Pnnnn/State'} ,  {path:'i18n>Field_State'} ] , formatter:'.formatter.KeyValueField'}"/>
+
 									<m:Button id="btnEdit0006" icon="sap-icon://edit" press="_onBtnClick0006"/>
 								</m:cells>
 							</m:ColumnListItem>

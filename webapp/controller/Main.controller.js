@@ -295,8 +295,7 @@ sap.ui.define([
 				var oData = this.getModel().getProperty("/Membership");
 				var othat = this;
 
-				//4 ve 7 aynı anda olamaz.
-				//11 ve 8 aynı anda olamaz
+				//4 ve 7 aynı anda olamaz. 	//11 ve 8 aynı anda olamaz
 
 				oData.forEach(function (Data) {
 					if ((sData.Pnnnn.Mgart === "4" && Data.Pnnnn.Mgart === "7") || (sData.Pnnnn.Mgart === "7" && Data.Pnnnn.Mgart === "4")) {
