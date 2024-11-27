@@ -43,6 +43,7 @@ sap.ui.define([
 					new Filter("Fieldname", FilterOperator.EQ, "State"),
 					new Filter("Fieldname", FilterOperator.EQ, "Subty0021"),
 					new Filter("Fieldname", FilterOperator.EQ, "Subty0057"),
+					new Filter("Fieldname", FilterOperator.EQ, "Subty0006"),
 					new Filter("Fieldname", FilterOperator.EQ, "Gesch"),
 					new Filter("Fieldname", FilterOperator.EQ, "Statu"),
 					new Filter("Fieldname", FilterOperator.EQ, "Land1"),
@@ -112,7 +113,7 @@ sap.ui.define([
 							oModel.setProperty("/Membership", oData.results[0].toMembership.results);
 
 							oModel.setProperty("/Family57", oData.results[0].toFamily57.results);
-							oModel.setProperty("/Address", oData.results[0].toAddress.results.filter((oAddress) => oAddress.Pakey.Subty === "1"));
+							oModel.setProperty("/Address", oData.results[0].toAddress.results.filter((oAddress) => oAddress.Pakey.Subty != "3"));
 							oModel.setProperty("/Address3", oData.results[0].toAddress.results.filter((oAddress) => oAddress.Pakey.Subty === "3"));
 
 							othat._oBusy.close();

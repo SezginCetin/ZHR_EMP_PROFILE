@@ -7,6 +7,7 @@
 					<m:Table id="table0006" items="{mainView>/Address}">
 						<m:columns>
 							<m:Column demandPopin="true"><m:Text text="{i18n>Statu}"/></m:Column>
+							<m:Column><m:Text text="{sap>/#PersonelData0006/Pnnnn/Anssa/@sap:label}"/></m:Column>
 							<m:Column><m:Text text="{sap>/#PersonelData0006/Pnnnn/Stras/@sap:label}"/></m:Column>
 							<m:Column><m:Text text="{sap>/#PersonelData0006/Pnnnn/Locat/@sap:label}"/></m:Column>
 							<m:Column><m:Text text="{sap>/#PersonelData0006/Pnnnn/Ort02/@sap:label}"/></m:Column>
@@ -18,6 +19,8 @@
 								<m:cells>
 									<m:ObjectStatus text="{ parts: [ {path:'mainView>Statu'}, {path:'i18n>Field_Statu'} ] , formatter:'.formatter.KeyValueField'}"
 										state="{ path: 'mainView>Statu', formatter: '.formatter.StatuState' }"/>
+									<m:Text
+										text="{ parts: [ {path:'mainView>Pakey/Subty'} , {path:'i18n>Field_it0006'}, {path:'i18n>Field_Subty'} ] , formatter:'.formatter.KeyValueFieldF'}"/>
 									<m:Text text="{mainView>Pnnnn/Stras}"/>
 									<m:Text text="{mainView>Pnnnn/Locat}"/>
 									<m:Text text="{mainView>Pnnnn/Ort02}"/> 
