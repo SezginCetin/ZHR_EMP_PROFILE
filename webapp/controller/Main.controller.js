@@ -12,7 +12,7 @@ sap.ui.define([
 			formatter: formatter,
 			onInit: function () {
 				var oModel = new sap.ui.model.json.JSONModel();
-			 
+
 				this.getView().addStyleClass(this.getOwnerComponent().getContentDensityClass());
 				this.setModel(oModel, "mainView");
 				this._oBusy = new sap.m.BusyDialog();
@@ -177,7 +177,8 @@ sap.ui.define([
 							Guid: "0",
 							Pakey: {},
 							Pernr: oModel.getProperty("/User/Pernr"),
-							Pnnnn: {}	};
+							Pnnnn: {}
+						};
 						this._openDialog(oDialogId, sRow);
 						break;
 					case btnEdit:
@@ -256,7 +257,7 @@ sap.ui.define([
 						this._saveITnnnn("/Communication/" + selIndex, "/PersonelData0105Set");
 						break;
 					case "btnEdit0006":
-						for ( i = 0; i < oAddress3.length; i += 1) {
+						for (i = 0; i < oAddress3.length; i += 1) {
 							if (oAddress3[i].Pakey.Subty === btnSubty) {
 								if (oModel.getProperty("/Address3/" + i + "/Status") === "Edit") {
 									oModel.setProperty("/Address3/" + i + "/Status", "");
@@ -726,6 +727,17 @@ sap.ui.define([
 						sap.ui.getCore().byId("id_Insti").setValue(oEvent.getParameter("value"));
 						break;
 				}
+			},
+
+			_onLiveChange: function (oEvent) {
+				let newValue = oEvent.getParameter("value");
+				var oInput = oEvent.getSource();
+				oInput.setValueState(sap.ui.core.ValueState.Success);
+
+				if (newValue.length < 11 || newValue.includes("_")) {
+					oInput.setValueState(sap.ui.core.ValueState.Error);
+				}
+
 			},
 			_BChandleVHCloseMain: function (sId, oSelected) {
 				switch (sId.split("Main--")[1]) {

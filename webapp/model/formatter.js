@@ -76,9 +76,6 @@ sap.ui.define([], function () {
 				return sValue;
 			}
 		},
-
-		 
-
 		formatPeriod: function (sValue) {
 			return sValue.substring(4) + "." + sValue.substring(0, 4);
 		}
