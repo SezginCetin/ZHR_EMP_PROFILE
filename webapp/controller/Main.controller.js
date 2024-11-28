@@ -724,8 +724,9 @@ sap.ui.define([
 
 			_openDialog: function (pId, oData) {
 				var sId = "com.tupras.zhrempprofile.fragments." + pId;
-				this._oDialogPnnnn = this.byId(sId);
-				let sData = Object.assign({}, oData);
+				this._oDialogPnnnn = this.byId(sId); 
+				let sData =jQuery.extend(true,{}, oData);
+
 				var oModel = new sap.ui.model.json.JSONModel();
 				oModel.setData(sData);
 				if (!this._oDialogPnnnn) {
