@@ -134,8 +134,9 @@ sap.ui.define([
 			},
 
 			_onBtnClickXXXX: function (pId, sInfty) {
-				var oModel = this.getModel();
-				var oData = [];
+				//var oModel = this.getModel();
+				const oModel = this.getModel();
+				let oData = [];
 				var oTable = "";
 				var oModelName = "";
 				var oDialogId = "";
@@ -232,6 +233,7 @@ sap.ui.define([
 				this._onBtnClickXXXX(oEvent.getParameter("id"), "0006");
 			},
 			_onBtnClick0105: function (oEvent) {
+				var othat = this;
 				var oModel = this.getModel();
 				var oCommunication = oModel.getProperty("/Communication");
 				var oAddress3 = oModel.getProperty("/Address3");
@@ -256,7 +258,16 @@ sap.ui.define([
 								var selIndex = i;
 							}
 						}
-						this._saveITnnnn("/Communication/" + selIndex, "/PersonelData0105Set");
+						var pModelName = "/Communication/" + selIndex;
+						var sData = oModel.getProperty(pModelName);
+						if (sData.Pakey.Subty === "0004") { // ceptel
+							if (sData.Pnnnn.Usrid.length < 11 || sData.Pnnnn.Usrid.includes("_")) {
+								this._BCAddMessage("E", othat.getBundleText("Err03")); 
+								this._BCMessageDialog();
+								return;
+							}
+						}
+						this._saveITnnnn(pModelName, "/PersonelData0105Set");
 						break;
 					case "btnEdit0006":
 						for (i = 0; i < oAddress3.length; i += 1) {
@@ -276,20 +287,29 @@ sap.ui.define([
 								selIndex = i;
 							}
 						}
-						this._saveITnnnn("/Address3/" + selIndex, "/PersonelData0006Set");
+						pModelName = "/Address3/" + selIndex;
+						sData = oModel.getProperty(pModelName);
+						if (sData.Pnnnn.Telnr.length < 11 || sData.Pnnnn.Telnr.includes("_")) {
+							this._BCAddMessage("E", othat.getBundleText("Err03")); 
+							this._BCMessageDialog();
+							return;
+						}
+
+						this._saveITnnnn(pModelName, "/PersonelData0006Set");
 				}
 			},
 			_checkITNNNN: function (pFormId, pCollectionId, pTitle) {
-
+				var oModel = this._oDialogPnnnn.getModel();
+				var sData = oModel.getData();
 				switch (pFormId) {
 					case "id_OPSS_it0006p":
-						this._checkIT0006();
+						this._checkIT0006(sData);
 						break;
 					case "id_OPSS_it0021p":
-						this._checkIT0021();
+						this._checkIT0021(sData);
 						break;
 					case "id_OPSS_it0057p":
-						this._checkIT0057();
+						this._checkIT0057(sData);
 						break;
 				}
 
@@ -302,10 +322,7 @@ sap.ui.define([
 					return false;
 				}
 			},
-			_checkIT0006: function () {
-				var oModel = this._oDialogPnnnn.getModel();
-				var sData = oModel.getData();
-
+			_checkIT0006: function (sData) {
 				var oData = this.getModel().getProperty("/Address");
 				var othat = this;
 
@@ -313,17 +330,14 @@ sap.ui.define([
 					if (sData.Pnnnn.Telnr.length < 11 || sData.Pnnnn.Telnr.includes("_")) {
 						othat._BCAddMessage("E", othat.getBundleText("Err03"));
 					}
-					if (sData.Pnnnn.Pstlz.length != 5 && sData.Pnnnn.Pstlz.length > 0 ) {
+					if (sData.Pnnnn.Pstlz.length != 5 && sData.Pnnnn.Pstlz.length > 0) {
 						othat._BCAddMessage("E", othat.getBundleText("Err05"));
 					}
-					
+
 				});
 
 			},
-			_checkIT0021: function () {
-				var oModel = this._oDialogPnnnn.getModel();
-				var sData = oModel.getData();
-
+			_checkIT0021: function (sData) {
 				var oData = this.getModel().getProperty("/Family");
 				var othat = this;
 
@@ -333,11 +347,8 @@ sap.ui.define([
 					}
 				});
 
-			},	
-			_checkIT0057: function () {
-				var oModel = this._oDialogPnnnn.getModel();
-				var sData = oModel.getData();
-
+			},
+			_checkIT0057: function (sData) {
 				var oData = this.getModel().getProperty("/Membership");
 				var othat = this;
 
@@ -677,17 +688,7 @@ sap.ui.define([
 				}
 				return rText;
 			},
-			_closeDialog: function (oEvent) {
-				if (!this._oDialogPnnnn) { return; }
-				try {
-					oEvent.getSource().getParent().getParent().getParent().getParent().getParent().getParent().getParent().close();
-				} catch (err) { }
-				try {
-					this._oDialogPnnnn.close();
-				} catch (err) { }
-				this._oDialogPnnnn.destroy();
-				this._oDialogPnnnn = undefined;
-			},
+
 			_handleVHOpen: function (oEvent) {
 				var aFilters = [];
 				if (!this._oDialog) {
@@ -724,9 +725,9 @@ sap.ui.define([
 			_openDialog: function (pId, oData) {
 				var sId = "com.tupras.zhrempprofile.fragments." + pId;
 				this._oDialogPnnnn = this.byId(sId);
-
+				let sData = Object.assign({}, oData);
 				var oModel = new sap.ui.model.json.JSONModel();
-				oModel.setData(oData);
+				oModel.setData(sData);
 				if (!this._oDialogPnnnn) {
 					this._oDialogPnnnn = sap.ui.xmlfragment(this.getView().getId(), sId, this);
 					/*
@@ -755,7 +756,6 @@ sap.ui.define([
 				}
 				this._oDialogPnnnn.open();
 			},
-
 			_closeDialog: function (oEvent) {
 				if (!this._oDialogPnnnn) { return; }
 				try {
@@ -766,6 +766,8 @@ sap.ui.define([
 				} catch (err) { }
 				this._oDialogPnnnn.destroy();
 				this._oDialogPnnnn = undefined;
+				//this._getUserInfo("/User");
+
 			},
 			_onComboBox: function (oEvent) {
 				switch (oEvent.getParameter("id").split("Main--")[1]) {
