@@ -208,7 +208,8 @@ sap.ui.define([
 								}
 								break;
 							case "0057":
-								if (this._checkIT0057() === true) {
+								//if (this._checkIT0057() === true) {
+								if (this._checkITNNNN("id_OPSS_it0057p", "UploadCollection0057", "title0057") === true) {
 									this._saveITnnnn(oModelName, "/PersonelData0057Set", "UploadCollection0057", true, "title0057");
 								}
 								break;
@@ -279,6 +280,19 @@ sap.ui.define([
 				}
 			},
 			_checkITNNNN: function (pFormId, pCollectionId, pTitle) {
+
+				switch (pFormId) {
+					case "id_OPSS_it0006p":
+						this._checkIT0006();
+						break;
+					case "id_OPSS_it0021p":
+						this._checkIT0021();
+						break;
+					case "id_OPSS_it0057p":
+						this._checkIT0057();
+						break;
+				}
+
 				this._onSubmitCheck(pFormId);
 				this._onSubmitCheckAttach(pCollectionId, pTitle);
 
@@ -288,6 +302,38 @@ sap.ui.define([
 					return false;
 				}
 			},
+			_checkIT0006: function () {
+				var oModel = this._oDialogPnnnn.getModel();
+				var sData = oModel.getData();
+
+				var oData = this.getModel().getProperty("/Address");
+				var othat = this;
+
+				oData.forEach(function (Data) {
+					if (sData.Pnnnn.Telnr.length < 11 || sData.Pnnnn.Telnr.includes("_")) {
+						othat._BCAddMessage("E", othat.getBundleText("Err03"));
+					}
+					if (sData.Pnnnn.Pstlz.length != 5 && sData.Pnnnn.Pstlz.length > 0 ) {
+						othat._BCAddMessage("E", othat.getBundleText("Err05"));
+					}
+					
+				});
+
+			},
+			_checkIT0021: function () {
+				var oModel = this._oDialogPnnnn.getModel();
+				var sData = oModel.getData();
+
+				var oData = this.getModel().getProperty("/Family");
+				var othat = this;
+
+				oData.forEach(function (Data) {
+					if (sData.Pnnnn.Zztelnr.length < 11 || sData.Pnnnn.Zztelnr.includes("_")) {
+						othat._BCAddMessage("E", othat.getBundleText("Err03"));
+					}
+				});
+
+			},	
 			_checkIT0057: function () {
 				var oModel = this._oDialogPnnnn.getModel();
 				var sData = oModel.getData();
@@ -305,8 +351,6 @@ sap.ui.define([
 						othat._BCAddMessage("E", othat.getBundleText("Err02"));
 					}
 				});
-				return this._checkITNNNN("id_OPSS_it0057p", "UploadCollection0057", "title0057");
-
 			},
 			_onSubmitCheckAttach: function (sId, sText) {
 				var oUploadCollection = this.byId(sId);
@@ -349,6 +393,7 @@ sap.ui.define([
 				return sError;
 
 			},
+			/*
 			_checkRequired: function (ovalue, ofieldname) {
 				if ((!ovalue) || (ovalue === "")) {
 					var othat = this;
@@ -364,6 +409,7 @@ sap.ui.define([
 					);
 				}
 			},
+			*/
 			_saveITnnnn: function (pModelName, pService, pCollection, pAttach, pTitle) {
 				var oModel = this.getModel();
 				var oModelSAP = this.getOwnerComponent().getModel("sap");
