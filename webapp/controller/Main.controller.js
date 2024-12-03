@@ -209,7 +209,6 @@ sap.ui.define([
 								}
 								break;
 							case "0057":
-								//if (this._checkIT0057() === true) {
 								if (this._checkITNNNN("id_OPSS_it0057p", "UploadCollection0057", "title0057") === true) {
 									this._saveITnnnn(oModelName, "/PersonelData0057Set", "UploadCollection0057", true, "title0057");
 								}
@@ -333,9 +332,7 @@ sap.ui.define([
 					if (sData.Pnnnn.Pstlz.length != 5 && sData.Pnnnn.Pstlz.length > 0) {
 						othat._BCAddMessage("E", othat.getBundleText("Err05"));
 					}
-
 				});
-
 			},
 			_checkIT0021: function (sData) {
 				var oData = this.getModel().getProperty("/Family");
@@ -346,14 +343,11 @@ sap.ui.define([
 						othat._BCAddMessage("E", othat.getBundleText("Err03"));
 					}
 				});
-
 			},
 			_checkIT0057: function (sData) {
 				var oData = this.getModel().getProperty("/Membership");
 				var othat = this;
-
 				//4 ve 7 aynı anda olamaz. 	//11 ve 8 aynı anda olamaz
-
 				oData.forEach(function (Data) {
 					if ((sData.Pnnnn.Mgart === "4" && Data.Pnnnn.Mgart === "7") || (sData.Pnnnn.Mgart === "7" && Data.Pnnnn.Mgart === "4")) {
 						othat._BCAddMessage("E", othat.getBundleText("Err01"));
@@ -402,25 +396,7 @@ sap.ui.define([
 					}
 				});
 				return sError;
-
 			},
-			/*
-			_checkRequired: function (ovalue, ofieldname) {
-				if ((!ovalue) || (ovalue === "")) {
-					var othat = this;
-					sap.ui.getCore().getMessageManager().addMessages(
-						new sap.ui.core.message.Message({
-							message: this.getBundleText("RequiredF", this.getBundleText(ofieldname)),
-							type: sap.ui.core.MessageType.Error,
-							description: this.getBundleText("RequiredF", this.getBundleText(ofieldname)),
-							groupName: this.getBundleText("Required"),
-							target: "/" + ofieldname,
-							processor: othat._oDialogPnnnn.getModel()
-						})
-					);
-				}
-			},
-			*/
 			_saveITnnnn: function (pModelName, pService, pCollection, pAttach, pTitle) {
 				var oModel = this.getModel();
 				var oModelSAP = this.getOwnerComponent().getModel("sap");
@@ -461,8 +437,6 @@ sap.ui.define([
 						}
 					}
 				}
-
-				//var sCollection = pCollection + "p";
 				var tRequest = [];
 				if (this._oDialogPnnnn) {
 					tRequest.push(this._oDialogPnnnn.getModel().getData());
@@ -637,14 +611,11 @@ sap.ui.define([
 						await oUploadSet.upload();
 					}
 				}
-
 			},
-
 			onUploadComplete: function (oEvent) {
 				var sId = oEvent.getParameter("id").split("Main--")[1];
 				var oUploadCollection = this.getView().byId(sId);
 				oUploadCollection.getBinding("items").refresh();
-
 			},
 			onBeforeItemRemoved: function (oEvent) {
 				var oUploadCollection = oEvent.getSource();
@@ -767,8 +738,6 @@ sap.ui.define([
 				} catch (err) { }
 				this._oDialogPnnnn.destroy();
 				this._oDialogPnnnn = undefined;
-				//this._getUserInfo("/User");
-
 			},
 			_onComboBox: function (oEvent) {
 				switch (oEvent.getParameter("id").split("Main--")[1]) {
@@ -777,7 +746,6 @@ sap.ui.define([
 						break;
 				}
 			},
-
 			_onLiveChange: function (oEvent) {
 				let newValue = oEvent.getParameter("value");
 				var oInput = oEvent.getSource();
@@ -786,7 +754,6 @@ sap.ui.define([
 				if (newValue.length < 11 || newValue.includes("_")) {
 					oInput.setValueState(sap.ui.core.ValueState.Error);
 				}
-
 			},
 			_BChandleVHCloseMain: function (sId, oSelected) {
 				switch (sId.split("Main--")[1]) {
@@ -796,9 +763,7 @@ sap.ui.define([
 				}
 			},
 			_onChangeSelect: function (oEvent) {
-
 				var sSelectedKey = oEvent.getSource().getSelectedKey();
-
 				switch (oEvent.getParameter("id").split("Main--")[1]) {
 					case "id_SelectReason":
 						var oData = this.byId("id_OPSS_it0021p").getModel().getData();
@@ -815,11 +780,8 @@ sap.ui.define([
 						this._filterSelectReason(oData.Pnnnn.Famsa);
 						return;
 				}
-
 				oEvent.getSource().setValueState(sap.ui.core.ValueState.None);
-
 				this._generateMsgStrip(oEvent.getSource().getSelectedKey());
-
 			},
 			_filterSelectReason: function (oFamsa) {
 				var oFilter = [new Filter("Famsa", FilterOperator.EQ, oFamsa),
@@ -862,6 +824,5 @@ sap.ui.define([
 				this._pdfViewer.setTitle("Attachment.pdf");
 				this._pdfViewer.open();
 			}
-
 		});
 	});

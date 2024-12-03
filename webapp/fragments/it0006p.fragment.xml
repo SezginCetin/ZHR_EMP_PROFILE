@@ -47,7 +47,7 @@
 									<m:MaskInputRule maskFormatSymbol = "9" regex = "[0-9]"/>
 								</m:rules>	
 							</m:MaskInput>
-
+<!--
 							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Telnr/@sap:label}" class="formLabel" required="true"  />
 							<m:MaskInput   mask="09999999999"  placeholderSymbol="_" placeholder="Telefon numaraları “0” ile başlamalı ve 11 karakter olmalı." 
 								value="{/Pnnnn/Telnr}"   liveChange = "_onLiveChange"
@@ -56,6 +56,7 @@
 									<m:MaskInputRule maskFormatSymbol = "9" regex = "[0-9]"/>
 								</m:rules>	
 							</m:MaskInput>
+-->							
 						</form:content>
 					</form:SimpleForm>
 
