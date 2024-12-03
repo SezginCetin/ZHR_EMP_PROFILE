@@ -87,8 +87,6 @@
 							<m:Link id = "idLinkVSS" text="{i18n>Lbl_VSSForm}" 	press="_FileTemplate($event ,'VSS')"  visible="{= ${/Pnnnn/Fnmzu} === 'Vakıf Sağlık'  ? true : false }"/>
 							</m:VBox>
 
-
-
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Zztelnr/@sap:label}" class="formLabel"  design="Bold" required="true" />
 							<m:MaskInput id="id_Zztelnr" mask="09999999999"  placeholderSymbol="_" placeholder="Telefon numaraları “0” ile başlamalı ve 11 karakter olmalı." 
 								value="{/Pnnnn/Zztelnr}"   liveChange = "_onLiveChange"
@@ -99,9 +97,9 @@
 								</m:rules>	
 							</m:MaskInput>
 
-				   
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Zztup/@sap:label}" class="formLabel"  design="Bold"  />
-							<m:CheckBox selected="{/Pnnnn/Zztup}" enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"	  />									
+							<m:CheckBox selected="{/Pnnnn/Zztup}" enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"	 
+										visible="{= ${/Pnnnn/Famsa} === '1' ? true : false }" />									
 
 							<m:Label text="{sap>/#PersonelData0021/Pakey/Begda/@sap:label}" class="formLabel" required="true" design="Bold"/>
 							<m:DatePicker dateValue="{/Pakey/Endda}" valueFormat="yyyyMMdd" displayFormat="short" width="150px"

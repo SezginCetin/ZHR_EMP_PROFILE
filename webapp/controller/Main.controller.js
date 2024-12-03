@@ -669,6 +669,7 @@ sap.ui.define([
 				if (aId.length > 1) {
 					var sId = aId[1];
 				} else { sId = aId[0]; }
+				var param = sId.split("_")[1];
 				switch (sId) {
 					case "id_Fgbld":
 						aFilters.push(new Filter("Fieldname", "EQ", "Land1"));
@@ -680,15 +681,15 @@ sap.ui.define([
 						aFilters.push(new Filter("Fieldname", "EQ", "Fachr"));
 					case "id_Sltp2":
 						aFilters.push(new Filter("Fieldname", "EQ", "Fachr"));
-					case "id_Schcd" || "id_Ausbi":
+					case "id_Ausbi":
 						aFilters = [];
 						aFilters.push(new Filter("Filter", "EQ", oEvent.getSource().getModel().getData().Pnnnn.Ausbi));
+					case "id_Schcd" :
+						aFilters = [];
+						aFilters.push(new Filter("Filter", "EQ", oEvent.getSource().getModel().getData().Pnnnn.Schcd));
 					default:
-						var param = sId.split("_")[1];
 						if (sId.split("_")[1].split("-").length > 1) { param = sId.split("_")[1].split("-")[0]; }
-
 						aFilters.push(new Filter("Fieldname", "EQ", param));
-
 				}
 				this._BChandleVHOpen(oEvent, aFilters);
 			},

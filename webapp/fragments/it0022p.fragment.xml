@@ -17,7 +17,7 @@
 								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
 							</m:ComboBox>
 
-							<m:Label  text="{sap>/#PersonelData0022/Pnnnn/Schcd/@sap:label}" class="formLabel" design="Bold"    />
+							<m:Label  text="{sap>/#PersonelData0022/Pnnnn/Schcd/@sap:label}" class="formLabel" design="Bold"  required="true"  />
 							<m:VBox>
 
 								<m:Input id="id_Schcd" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Schcd}"
@@ -35,36 +35,22 @@
 			
 							</m:VBox>
 
-							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Faccd/@sap:label}" class="formLabel" design="Bold"/>
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Faccd/@sap:label}" class="formLabel" design="Bold" required="true"/>
 							<m:Input id="id_Faccd" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Faccd}"
 									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
 									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? true : false }"
 									description="{ parts: [ {path:'/Pnnnn/Faccd'}, 'i18n>Field_Faccd' ] , formatter:'.formatter.KeyValueField'}"/>		
 							
-							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Dptmt/@sap:label}" class="formLabel" design="Bold"/>
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Dptmt/@sap:label}" class="formLabel" design="Bold" required="true"/>
 							<m:Input id="id_Dptmt" value="{/Pnnnn/Dptmt}" type="Text" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"  
 												    visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? false : true }"/>							
-							<!-- 	
-							<m:ComboBox id="id_Faccd"  selectedKey="{/Pnnnn/Faccd}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
-								 visible="{= ${/Pnnnn/Slart} === '50' ? true : false }"
-								 	    
-								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Faccd'} ] , templateShareable:false}">
-								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
-							</m:ComboBox>
-				 				
-							<m:ComboBox id="id_Sltp1"  selectedKey="{/Pnnnn/Sltp1}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
-							   visible="{= ${mainView>/Pnnnn/Slart} === '50' ? false : true }"
-								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Fachr'} ] , templateShareable:false}">
-								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
-							</m:ComboBox> 
-							-->
-							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Sltp1/@sap:label}" class="formLabel" design="Bold"/>
+								<m:Label text="{sap>/#PersonelData0022/Pnnnn/Sltp1/@sap:label}" class="formLabel" design="Bold"/>
 							<m:Input id="id_Sltp1" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Sltp1}"
 									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
 									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? true : false }"
 									description="{ parts: [ {path:'/Pnnnn/Sltp1'}, 'i18n>Field_Fachr' ] , formatter:'.formatter.KeyValueField'}"/>		
 
-							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Sltp2/@sap:label}" class="formLabel" design="Bold"/>
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Sltp2/@sap:label}" class="formLabel" design="Bold" required="true"/>
 	 						<m:Input id="id_Sltp2" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/Sltp2}"
 									valueHelpRequest="_handleVHOpen" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" 
 									fieldWidth="30%"    visible="{= ${/Pnnnn/Slart} === '50' || ${/Pnnnn/Slart} === '52' ? true : false }"
@@ -76,11 +62,11 @@
 								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Slabs'} ] , templateShareable:false}">
 								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
 							</m:ComboBox>
-
+							<!-- 	
 							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Emark/@sap:label}" class="formLabel" design="Bold"/>
 							<m:Input value="{/Pnnnn/Emark}" maxLength="5" type="Text" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" width="5em"/>
- 
-							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Zbegda/@sap:label}" class="formLabel" design="Bold"/>
+							-->
+							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Zbegda/@sap:label}" class="formLabel" design="Bold" required="true"/>
 							<m:DatePicker dateValue="{/Pnnnn/Zbegda}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" valueFormat="yyyyMMdd"
 								displayFormat="short" width="150px"/>
 							<m:Label text="{sap>/#PersonelData0022/Pnnnn/Zendda/@sap:label}" class="formLabel" design="Bold"/>
