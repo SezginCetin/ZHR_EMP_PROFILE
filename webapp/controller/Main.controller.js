@@ -16,63 +16,30 @@ sap.ui.define([
 				this.getView().addStyleClass(this.getOwnerComponent().getContentDensityClass());
 				this.setModel(oModel, "mainView");
 				this._oBusy = new sap.m.BusyDialog();
-				this._getDefaults();
+				this._getSetting();
 
 				this._pdfViewer = new sap.m.PDFViewer({
 					isTrustedSource: true
 				});
 				this.getView().addDependent(this._pdfViewer);
 
-				/*
+
 				var that = this;
 				var oModelSAP = this.getOwnerComponent().getModel("sap");
 				oModelSAP.attachRequestCompleted(function (oEvent) {
 					var entityName = oEvent.getParameter("url").split("?", 1)[0];
-					if (entityName === "EmployeeInfoSet") {
-						var sGuid = that.getModel().getProperty("/Address/Guid");
-						that._getAttach("UploadCollection0006", sGuid);
+					if (entityName === "AppSettingSet") {
+						//var sGuid = that.getModel().getProperty("/Address/Guid");
+						that._getDefaults();
+						that._getUserInfo("/User");
 					}
 				});
-				*/
+
 			},
-			_getDefaults: function () {
+			_getSetting: function () {
 				var othat = this;
 				var oModel = this.getModel();
 				var oModelSAP = this.getOwnerComponent().getModel("sap");
-				var aFilters = [
-					new Filter("Fieldname", FilterOperator.EQ, "State"),
-					new Filter("Fieldname", FilterOperator.EQ, "Subty0021"),
-					new Filter("Fieldname", FilterOperator.EQ, "Subty0057"),
-					new Filter("Fieldname", FilterOperator.EQ, "Subty0006"),
-					new Filter("Fieldname", FilterOperator.EQ, "Gesch"),
-					new Filter("Fieldname", FilterOperator.EQ, "Statu"),
-					new Filter("Fieldname", FilterOperator.EQ, "Land1"),
-					new Filter("Fieldname", FilterOperator.EQ, "Kdsvh"),
-					new Filter("Fieldname", FilterOperator.EQ, "Slart"),
-					new Filter("Fieldname", FilterOperator.EQ, "Ausbi"),
-					new Filter("Fieldname", FilterOperator.EQ, "Fachr"),
-					new Filter("Fieldname", FilterOperator.EQ, "Slabs"),
-					new Filter("Fieldname", FilterOperator.EQ, "Ausgr"),
-					new Filter("Fieldname", FilterOperator.EQ, "Schcd"),
-					new Filter("Fieldname", FilterOperator.EQ, "Faccd"),
-					new Filter("Fieldname", FilterOperator.EQ, "Fnmzu"),
-					new Filter("Fieldname", FilterOperator.EQ, "Zzsap"),
-					new Filter("Fieldname", FilterOperator.EQ, "Zzyak"),
-					new Filter("Fieldname", FilterOperator.EQ, "Anzeh0022"),
-					new Filter("Fieldname", FilterOperator.EQ, "Subty0105"),
-				];
-
-				oModelSAP.read("/KeyValueSet", {
-					filters: aFilters,
-					success: function (oData) {
-						var appModel = othat.getOwnerComponent().getModel("app");
-						if (oData) {
-							oModel.setProperty("/sKeyValue", oData.results);
-							appModel.setProperty("/sKeyValue", oData.results);
-							othat._getUserInfo("/User");
-						}
-					}
-				});
 
 				oModelSAP.read("/AppSettingSet", {
 					success: function (oData) {
@@ -90,6 +57,54 @@ sap.ui.define([
 				var sServiceUrl = this.getOwnerComponent().getModel("sap").sServiceUrl;
 				var sUploadUrl = sServiceUrl + "/PersonelDataFileSet";
 				oModel.setProperty("/AttachmentUploadUrl", sUploadUrl);
+			},
+
+			_getDefaults: function () {
+				var othat = this;
+				var oModel = this.getModel();
+				var oModelSAP = this.getOwnerComponent().getModel("sap");
+
+				this._oBusy.open();
+				var aFilters = [
+					new Filter("Fieldname", FilterOperator.EQ, "State"),
+					new Filter("Fieldname", FilterOperator.EQ, "Subty0021"),
+					new Filter("Fieldname", FilterOperator.EQ, "Subty0057"),
+					new Filter("Fieldname", FilterOperator.EQ, "Subty0006"),
+					new Filter("Fieldname", FilterOperator.EQ, "Gesch"),
+					new Filter("Fieldname", FilterOperator.EQ, "Statu"),
+					new Filter("Fieldname", FilterOperator.EQ, "Land1"),
+					new Filter("Fieldname", FilterOperator.EQ, "Kdsvh"),
+					new Filter("Fieldname", FilterOperator.EQ, "Fnmzu"),
+					new Filter("Fieldname", FilterOperator.EQ, "Zzsap"),
+					new Filter("Fieldname", FilterOperator.EQ, "Zzyak"),
+					new Filter("Fieldname", FilterOperator.EQ, "Anzeh0022"),
+					new Filter("Fieldname", FilterOperator.EQ, "Subty0105"),
+				];
+				var oUI = oModel.getProperty("/UI");
+				if (oUI.Education.Visible === true) {
+					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Slart"));
+					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Ausbi"));
+					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Fachr"));
+					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Slabs"));
+					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Ausgr"));
+					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Schcd"));
+					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Faccd"));
+				}
+
+				oModelSAP.read("/KeyValueSet", {
+					filters: aFilters,
+					success: function (oData) {
+						othat._oBusy.close();
+						var appModel = othat.getOwnerComponent().getModel("app");
+						if (oData) {
+							oModel.setProperty("/sKeyValue", oData.results);
+							appModel.setProperty("/sKeyValue", oData.results);
+						}
+					},
+					error: function (oError) {
+						othat._oBusy.close();
+					}
+				});
 			},
 			_getUserInfo: function (pPropertyName) {
 				var oModel = this.getModel();
@@ -261,7 +276,7 @@ sap.ui.define([
 						var sData = oModel.getProperty(pModelName);
 						if (sData.Pakey.Subty === "0004") { // ceptel
 							if (sData.Pnnnn.Usrid.length < 11 || sData.Pnnnn.Usrid.includes("_")) {
-								this._BCAddMessage("E", othat.getBundleText("Err03")); 
+								this._BCAddMessage("E", othat.getBundleText("Err03"));
 								this._BCMessageDialog();
 								return;
 							}
@@ -289,7 +304,7 @@ sap.ui.define([
 						pModelName = "/Address3/" + selIndex;
 						sData = oModel.getProperty(pModelName);
 						if (sData.Pnnnn.Telnr.length < 11 || sData.Pnnnn.Telnr.includes("_")) {
-							this._BCAddMessage("E", othat.getBundleText("Err03")); 
+							this._BCAddMessage("E", othat.getBundleText("Err03"));
 							this._BCMessageDialog();
 							return;
 						}
@@ -684,7 +699,7 @@ sap.ui.define([
 					case "id_Ausbi":
 						aFilters = [];
 						aFilters.push(new Filter("Filter", "EQ", oEvent.getSource().getModel().getData().Pnnnn.Ausbi));
-					case "id_Schcd" :
+					case "id_Schcd":
 						aFilters = [];
 						aFilters.push(new Filter("Filter", "EQ", oEvent.getSource().getModel().getData().Pnnnn.Schcd));
 					default:
@@ -696,8 +711,8 @@ sap.ui.define([
 
 			_openDialog: function (pId, oData) {
 				var sId = "com.tupras.zhrempprofile.fragments." + pId;
-				this._oDialogPnnnn = this.byId(sId); 
-				let sData =jQuery.extend(true,{}, oData);
+				this._oDialogPnnnn = this.byId(sId);
+				let sData = jQuery.extend(true, {}, oData);
 
 				var oModel = new sap.ui.model.json.JSONModel();
 				oModel.setData(sData);
