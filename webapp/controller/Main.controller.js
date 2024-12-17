@@ -34,10 +34,8 @@ sap.ui.define([
 						that._getUserInfo("/User");
 					}
 				});
-
 			},
 			_getSetting: function () {
-				var othat = this;
 				var oModel = this.getModel();
 				var oModelSAP = this.getOwnerComponent().getModel("sap");
 
@@ -341,9 +339,9 @@ sap.ui.define([
 				var othat = this;
 
 				oData.forEach(function (Data) {
-					if (sData.Pnnnn.Telnr.length < 11 || sData.Pnnnn.Telnr.includes("_")) {
-						othat._BCAddMessage("E", othat.getBundleText("Err03"));
-					}
+					//if (sData.Pnnnn.Telnr.length < 11 || sData.Pnnnn.Telnr.includes("_")) {
+					//	othat._BCAddMessage("E", othat.getBundleText("Err03"));
+					//}
 					if (sData.Pnnnn.Pstlz.length != 5 && sData.Pnnnn.Pstlz.length > 0) {
 						othat._BCAddMessage("E", othat.getBundleText("Err05"));
 					}
