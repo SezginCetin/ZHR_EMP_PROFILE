@@ -328,8 +328,9 @@ sap.ui.define([
 				}
 
 				this._onSubmitCheck(pFormId);
-				this._onSubmitCheckAttach(pCollectionId, pTitle);
-
+				if(sData.Pakey.Infty = '0006' && sData.Pakey.Subty === "2" ){
+					this._onSubmitCheckAttach(pCollectionId, pTitle);
+				}	
 				if (sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/").length < 1) {
 					return true;
 				} else {
