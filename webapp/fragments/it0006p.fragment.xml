@@ -19,18 +19,18 @@
 							</m:Select>
 
 							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Stras/@sap:label}" class="formLabel" required="true" />
-							<m:Input value="{/Pnnnn/Stras}" maxLength="40" valueState="{/Strasf}" type="Text"
+							<m:Input value="{ path: '/Pnnnn/Stras', type: 'custom.type.StringExtended' }" maxLength="40" valueState="{/Strasf}" type="Text"
 								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />
 
 							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Locat/@sap:label}" class="formLabel" required="true" />
-							<m:Input value="{/Pnnnn/Locat}" maxLength="40" valueState="{/Locatf}" type="Text"
+							<m:Input value="{ path: '/Pnnnn/Locat', type: 'custom.type.StringExtended' }" maxLength="40" valueState="{/Locatf}" type="Text"
 								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />			
 							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Ort01/@sap:label}" class="formLabel" required="true" />
-							<m:Input value="{/Pnnnn/Ort01}" maxLength="40" valueState="{/Ort01f}" type="Text"
+							<m:Input value="{ path: '/Pnnnn/Ort01', type: 'custom.type.StringExtended' }" maxLength="40" valueState="{/Ort01f}" type="Text"
 								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />	
 
 							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Ort02/@sap:label}" class="formLabel" required="true" />
-							<m:Input value="{/Pnnnn/Ort02}" maxLength="40" valueState="{/Ort02f}" type="Text"
+							<m:Input value="{ path: '/Pnnnn/Ort02', type: 'custom.type.StringExtended' }" maxLength="40" valueState="{/Ort02f}" type="Text"
 								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />	
 										
 							<m:Label text="{sap>/#PersonelData0006/Pnnnn/State/@sap:label}" class="formLabel" required="true" />

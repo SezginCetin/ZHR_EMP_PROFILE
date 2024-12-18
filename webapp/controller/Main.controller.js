@@ -1,15 +1,17 @@
 sap.ui.define([
 	"com/tupras/zhrempprofile/controller/BaseController",
 	"com/tupras/zhrempprofile/model/formatter",
+	"com/tupras/zhrempprofile/model/StringExtended",
 	"sap/ui/model/Filter",
 	"sap/ui/model/FilterOperator",
 	"sap/m/MessageBox"
 ],
-	function (BaseController, formatter, Filter, FilterOperator, MessageBox) {
+	function (BaseController, formatter, StringExtended,Filter, FilterOperator, MessageBox) {
 		"use strict";
 
 		return BaseController.extend("com.tupras.zhrempprofile.controller.Main", {
 			formatter: formatter,
+			StringExtended: StringExtended,
 			onInit: function () {
 				var oModel = new sap.ui.model.json.JSONModel();
 
