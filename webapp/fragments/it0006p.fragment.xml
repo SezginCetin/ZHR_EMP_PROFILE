@@ -24,21 +24,23 @@
 
 							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Locat/@sap:label}" class="formLabel" required="true" />
 							<m:Input value="{ path: '/Pnnnn/Locat', type: 'custom.type.StringExtended' }" maxLength="40" valueState="{/Locatf}" type="Text"
-								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />			
-							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Ort01/@sap:label}" class="formLabel" required="true" />
-							<m:Input value="{ path: '/Pnnnn/Ort01', type: 'custom.type.StringExtended' }" maxLength="40" valueState="{/Ort01f}" type="Text"
-								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />	
+								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />		
 
-							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Ort02/@sap:label}" class="formLabel" required="true" />
-							<m:Input value="{ path: '/Pnnnn/Ort02', type: 'custom.type.StringExtended' }" maxLength="40" valueState="{/Ort02f}" type="Text"
-								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />	
-										
 							<m:Label text="{sap>/#PersonelData0006/Pnnnn/State/@sap:label}" class="formLabel" required="true" />
 							<m:Input id="id_State" type="Text" showValueHelp="true" valueHelpOnly="true" value="{/Pnnnn/State}"
 								valueHelpRequest="_handleVHOpen" width="15rem" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
 								fieldWidth="30%"
-								description="{ parts: [ {path:'/Pnnnn/State'}, 'i18n>Field_State' ] , formatter:'.formatter.KeyValueField'}"/>
-
+								description="{ parts: [ {path:'/Pnnnn/State'}, 'i18n>Field_State' ] , formatter:'.formatter.KeyValueField'}"/>	
+							<!--
+							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Ort01/@sap:label}" class="formLabel" required="true" />
+							<m:Input value="{ path: '/Pnnnn/Ort01', type: 'custom.type.StringExtended' }" maxLength="40" valueState="{/Ort01f}" type="Text"
+								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />	
+							-->	
+							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Ort02/@sap:label}" class="formLabel" required="true" />
+						 
+							<m:Input value="{ path: '/Pnnnn/Ort02', type: 'custom.type.StringExtended' }" maxLength="40" valueState="{/Ort02f}" type="Text"
+								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />	
+									
 							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Pstlz/@sap:label}" class="formLabel" required="true" />								
 							<m:MaskInput   mask="99999"  
 								value="{/Pnnnn/Pstlz}"   
@@ -47,6 +49,7 @@
 									<m:MaskInputRule maskFormatSymbol = "9" regex = "[0-9]"/>
 								</m:rules>	
 							</m:MaskInput>
+					 
 <!--
 							<m:Label text="{sap>/#PersonelData0006/Pnnnn/Telnr/@sap:label}" class="formLabel" required="true"  />
 							<m:MaskInput   mask="09999999999"  placeholderSymbol="_" placeholder="Telefon numaraları “0” ile başlamalı ve 11 karakter olmalı." 
@@ -63,7 +66,8 @@
 
 					<m:Panel expandable="false" headerText="{i18n>titleAttach}" width="auto" class="sapUiResponsiveMargin" expanded="true">
 						<m:content>
-							<m:MessageStrip text="{i18n>Msg03}" showIcon="false" showCloseButton="false"/>
+							<m:MessageStrip text="{= ${/Pakey/Subty} === '1'  ? ${i18n>Msg03} : ${i18n>Msg06} }" showIcon="false" showCloseButton="false"/>
+							 
 							<upload:UploadSet id="UploadCollection0006" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
 								instantUpload="false"								
 								uploadButtonInvisible="{=!${mainView>/UI/Address/Editable}}"
