@@ -19,7 +19,7 @@
 								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Slart/@sap:label}"/></m:Column>
 								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Schcd/@sap:label}"/></m:Column>
 								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Sltp1/@sap:label}"/></m:Column>
-								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Sltp2/@sap:label}"/></m:Column>
+								<m:Column visible="false"><m:Text text="{sap>/#PersonelData0022/Pnnnn/Sltp2/@sap:label}"/></m:Column>
 								<m:Column><m:Text text="{sap>/#PersonelData0022/Pnnnn/Slabs/@sap:label}"/></m:Column>
 								<m:Column hAlign="Center" width="4em"></m:Column>
 							</m:columns>
@@ -32,7 +32,7 @@
 										<!--<m:Text text="{mainView>Pnnnn/Insti}"/>-->
 										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Ausbi'}, {path:'i18n>Field_Ausbi'} ] , formatter:'.formatter.KeyValueField'} {mainView>Pnnnn/Insti}"/>
 										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Sltp1'}, {path:'i18n>Field_Fachr'} ] , formatter:'.formatter.KeyValueField'}"/>
-										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Sltp2'}, {path:'i18n>Field_Fachr'} ] , formatter:'.formatter.KeyValueField'}"/>
+										<m:Text visible="false" text="{ parts: [ {path:'mainView>Pnnnn/Sltp2'}, {path:'i18n>Field_Fachr'} ] , formatter:'.formatter.KeyValueField'}"/>
 										<m:Text text="{ parts: [ {path:'mainView>Pnnnn/Slabs'}, {path:'i18n>Field_Slabs'} ] , formatter:'.formatter.KeyValueField'}"/>
 										<m:Button id="btnEdit0022" icon="sap-icon://edit" press="_onBtnClick0022"/>
 									</m:cells>

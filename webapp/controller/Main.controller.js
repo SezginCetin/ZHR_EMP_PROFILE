@@ -4,9 +4,10 @@ sap.ui.define([
 	"com/tupras/zhrempprofile/model/StringExtended",
 	"sap/ui/model/Filter",
 	"sap/ui/model/FilterOperator",
+	//"sap/m/plugins/UploadSetwithTable"
 	"sap/m/MessageBox"
 ],
-	function (BaseController, formatter, StringExtended,Filter, FilterOperator, MessageBox) {
+	function (BaseController, formatter, StringExtended, Filter, FilterOperator, MessageBox) {
 		"use strict";
 
 		return BaseController.extend("com.tupras.zhrempprofile.controller.Main", {
@@ -25,18 +26,21 @@ sap.ui.define([
 				});
 				this.getView().addDependent(this._pdfViewer);
 
-
 				var that = this;
 				var oModelSAP = this.getOwnerComponent().getModel("sap");
 				oModelSAP.attachRequestCompleted(function (oEvent) {
 					var entityName = oEvent.getParameter("url").split("?", 1)[0];
 					if (entityName === "AppSettingSet") {
-						//var sGuid = that.getModel().getProperty("/Address/Guid");
 						that._getDefaults();
 						that._getUserInfo("/User");
 					}
 				});
 			},
+			onUploadPhoto: function (oEvent) {
+				this._getAttachments("/User");
+				this._onBtnClickXXXX(oEvent.getParameter("id"), "103");
+			},
+
 			_getSetting: function () {
 				var oModel = this.getModel();
 				var oModelSAP = this.getOwnerComponent().getModel("sap");
@@ -51,6 +55,8 @@ sap.ui.define([
 							oModel.setProperty("/UI/Membership", oData.results.filter((oSetting) => oSetting.AppId === "004")[0]);
 							oModel.setProperty("/UI/Communication", oData.results.filter((oSetting) => oSetting.AppId === "005")[0]);
 							oModel.setProperty("/UI/Address3", oData.results.filter((oSetting) => oSetting.AppId === "006")[0]);
+							oModel.setProperty("/UI/Files001", oData.results.filter((oSetting) => oSetting.AppId === "007")[0]);
+							oModel.setProperty("/UI/Files103", oData.results.filter((oSetting) => oSetting.AppId === "008")[0]);
 						}
 					}
 				});
@@ -58,7 +64,6 @@ sap.ui.define([
 				var sUploadUrl = sServiceUrl + "/PersonelDataFileSet";
 				oModel.setProperty("/AttachmentUploadUrl", sUploadUrl);
 			},
-
 			_getDefaults: function () {
 				var othat = this;
 				var oModel = this.getModel();
@@ -89,6 +94,7 @@ sap.ui.define([
 					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Ausgr"));
 					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Schcd"));
 					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Faccd"));
+					aFilters.push(new Filter("Fieldname", FilterOperator.EQ, "Zslrt"));
 				}
 
 				oModelSAP.read("/KeyValueSet", {
@@ -130,7 +136,7 @@ sap.ui.define([
 							oModel.setProperty("/Family57", oData.results[0].toFamily57.results);
 							oModel.setProperty("/Address", oData.results[0].toAddress.results.filter((oAddress) => oAddress.Pakey.Subty != "3"));
 							oModel.setProperty("/Address3", oData.results[0].toAddress.results.filter((oAddress) => oAddress.Pakey.Subty === "3"));
-
+							othat._getAttachments(pPropertyName);
 							othat._oBusy.close();
 						}
 					},
@@ -147,9 +153,60 @@ sap.ui.define([
 					}
 				});
 			},
+			_toShortDate: function (sdate) {
+				var regex = "[0-9]{4}-[0-9]{2}-[0-9]{2}";
 
+				jQuery.sap.require("sap.ui.core.format.DateFormat");
+				var oDateFormat = sap.ui.core.format.DateFormat.getInstance({ pattern: "dd.MM.yyyy", style: "short" });
+				return oDateFormat.format(sdate);
+			},
+			_getAttachments: function (pPropertyName) {
+				var oModel = this.getModel();
+				var oModelSAP = this.getOwnerComponent().getModel("sap");
+				var aFilters = [];
+				var othat = this;
+				this._oBusy.open();
+				aFilters.push(new Filter("ObjectId", FilterOperator.EQ, oModel.getProperty(pPropertyName).Pernr));
+
+				oModelSAP.read("/AttachmentSet", {
+					filters: aFilters,
+					success: function (oData) {
+						if (oData) {
+							oData.results.forEach((oItem) => {
+								oItem.url = othat.getOwnerComponent().getModel("sap").sServiceUrl + "/AttachmentSet(ArcDocId='" + oItem.ArcDocId + "',ObjectId='" + oItem.ObjectId + "')/$value";
+								oItem.statuses = [
+									{
+										title: "Dosya Adı",
+										text: oItem.Filename,
+										active: true
+									},
+									{
+										title: "Güncelleme Tarihi",
+										text: othat._toShortDate(oItem.ArDate),
+										active: true
+									}
+								];
+							});
+							oModel.setProperty("/Files001", oData.results.filter((oSetting) => oSetting.ArObject === "ZHRIPRJ001"));
+							oModel.setProperty("/Files103", oData.results.filter((oSetting) => oSetting.ArObject === "ZHRIPRJ103"));
+							othat._oBusy.close();
+						}
+					},
+					error: function (oError) {
+						othat._oBusy.close();
+						var aMessages = sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/");
+						for (var i = 0; i < aMessages.length; i += 1) {
+							if (aMessages[i].code === "SY/530" || aMessages[i].code === "/IWBEP/CX_MGW_BUSI_EXCEPTION") {
+								sap.ui.getCore().getMessageManager().removeMessages(aMessages[i]);
+							}
+							continue;
+						}
+						othat._BCMessageDialog();
+					}
+				});
+			},
 			_onBtnClickXXXX: function (pId, sInfty) {
-				//var oModel = this.getModel();
+
 				const oModel = this.getModel();
 				let oData = [];
 				var oTable = "";
@@ -182,6 +239,11 @@ sap.ui.define([
 						oTable = this.getView().byId("table0057");
 						oModelName = "/Membership";
 						oDialogId = "it0057p";
+						break;
+					case "103":
+						oTable = this.getView().byId("table0006");
+						oModelName = "/User";
+						oDialogId = "Files103";
 						break;
 				}
 
@@ -312,6 +374,20 @@ sap.ui.define([
 						this._saveITnnnn(pModelName, "/PersonelData0006Set");
 				}
 			},
+			_onBtnClickFiles: function (oEvent) {
+				var oModel = this.getModel();
+				var btnMode = oEvent.getParameter("id").split("Main--")[1];
+				var btnSubty = btnMode.split("_")[1];
+				switch (btnMode.substring(0, 12)) {
+					case "btnEditFiles":
+						if (oModel.getProperty("/Files" + btnSubty + "/Status") === "Edit") {
+							oModel.setProperty("/Files" + btnSubty + "/Status", "");
+						}
+						else {
+							oModel.setProperty("/Files" + btnSubty + "/Status", "Edit");
+						}
+				}
+			},
 			_checkITNNNN: function (pFormId, pCollectionId, pTitle) {
 				var oModel = this._oDialogPnnnn.getModel();
 				var sData = oModel.getData();
@@ -328,11 +404,11 @@ sap.ui.define([
 				}
 
 				this._onSubmitCheck(pFormId);
-				if(pFormId === "id_OPSS_it0006p" && sData.Pakey.Subty === "2" ){
+				if (pFormId === "id_OPSS_it0006p" && sData.Pakey.Subty === "2") {
 
-				}else{
+				} else {
 					this._onSubmitCheckAttach(pCollectionId, pTitle);
-				}	
+				}
 				if (sap.ui.getCore().getMessageManager().getMessageModel().getProperty("/").length < 1) {
 					return true;
 				} else {
@@ -520,6 +596,9 @@ sap.ui.define([
 										sData.push(oData);
 									}
 								}
+								if (othat._oDialogPnnnn) {
+									othat._oDialogPnnnn.getModel().getData().Guid = oData.Guid;
+								}
 								oModel.setProperty(pModelName, sData);
 								othat.uploadDocument(pCollection);
 
@@ -567,6 +646,15 @@ sap.ui.define([
 					var sId = oEvent.getParameter("id").split("Main--")[1];
 				} else { sId = oEvent.getParameter("id"); }
 				var sInfty = "";
+				const oItem = oEvent.getParameter("item");
+				oItem.removeAllHeaderFields();
+				oItem.addHeaderField(
+					new sap.ui.core.Item({
+						key: "x-csrf-token",
+						text: this.getModel("sap").getSecurityToken(),
+					})
+				);
+
 				switch (sId) {
 					case "UploadCollection0006":
 						sInfty = "0006";
@@ -584,16 +672,15 @@ sap.ui.define([
 						sInfty = "0057";
 						sGuid = this._oDialogPnnnn.getModel().getData().Guid;
 						break;
+					case "UploadSetFiles_001":
+						sInfty = "ZHRIPRJ001";
+						sGuid = this.getModel().getProperty("/User/Pernr");
+						break;
+					case "UploadSetFiles_103":
+						sInfty = "ZHRIPRJ103";
+						sGuid = this.getModel().getProperty("/User/Pernr");
+						break;
 				}
-
-				const oItem = oEvent.getParameter("item");
-				oItem.removeAllHeaderFields();
-				oItem.addHeaderField(
-					new sap.ui.core.Item({
-						key: "x-csrf-token",
-						text: this.getModel("sap").getSecurityToken(),
-					})
-				);
 				oItem.addHeaderField(
 					new sap.ui.core.Item({
 						key: "slug",
@@ -633,11 +720,31 @@ sap.ui.define([
 			onUploadComplete: function (oEvent) {
 				var sId = oEvent.getParameter("id").split("Main--")[1];
 				var oUploadCollection = this.getView().byId(sId);
+
+				var sapMessage = oEvent.getParameter("response");
+				if (sapMessage) {
+					const xmlModel = new sap.ui.model.xml.XMLModel(undefined);
+					xmlModel.setXML(sapMessage);
+					var sMsg = "";
+					sMsg = xmlModel.getProperty("/message");
+					xmlModel.getProperty("/message") && MessageBox.error(sMsg);
+					if (sMsg === "") {
+						if (sId === "UploadSetFiles_103") {
+							MessageBox.success(this.getBundleText("Msg07"));
+						}
+					} else {
+						var oItem = oEvent.getParameter("item");
+						oUploadCollection.removeItem(oItem);
+						oItem.destroy();
+					}
+					//oUploadCollection.removeAllIncompleteItems();
+				}
 				oUploadCollection.getBinding("items").refresh();
 			},
 			onBeforeItemRemoved: function (oEvent) {
 				var oUploadCollection = oEvent.getSource();
-				if (this._oDialogPnnnn.getModel().getData().Statu === "05" && (oUploadCollection.getItems().length + oUploadCollection.getIncompleteItems().length) < 2) {
+				//if (this._oDialogPnnnn.getModel().getData().Statu === "05" && (oUploadCollection.getItems().length + oUploadCollection.getIncompleteItems().length) < 2) {
+				if ((oUploadCollection.getItems().length + oUploadCollection.getIncompleteItems().length) < 2) {
 					oEvent.preventDefault();
 					MessageBox.error(this.getBundleText("Msg05"));
 				}
@@ -677,7 +784,6 @@ sap.ui.define([
 				}
 				return rText;
 			},
-
 			_handleVHOpen: function (oEvent) {
 				var aFilters = [];
 				if (!this._oDialog) {
@@ -688,6 +794,8 @@ sap.ui.define([
 					var sId = aId[1];
 				} else { sId = aId[0]; }
 				var param = sId.split("_")[1];
+				if (sId.split("_")[1].split("-").length > 1) { param = sId.split("_")[1].split("-")[0]; }
+				aFilters.push(new Filter("Fieldname", "EQ", param));
 				switch (sId) {
 					case "id_Fgbld":
 						aFilters.push(new Filter("Fieldname", "EQ", "Land1"));
@@ -696,22 +804,19 @@ sap.ui.define([
 						aFilters.push(new Filter("Fieldname", "EQ", "Land1"));
 						break;
 					case "id_Sltp1":
-						aFilters.push(new Filter("Fieldname", "EQ", "Fachr"));
+						aFilters.push(new Filter("Fieldname", "EQ", "Fachr")); break;
 					case "id_Sltp2":
-						aFilters.push(new Filter("Fieldname", "EQ", "Fachr"));
-					case "id_Ausbi":
-						aFilters = [];
-						aFilters.push(new Filter("Filter", "EQ", oEvent.getSource().getModel().getData().Pnnnn.Ausbi));
+						aFilters.push(new Filter("Fieldname", "EQ", "Fachr")); break;
 					case "id_Schcd":
-						aFilters = [];
-						aFilters.push(new Filter("Filter", "EQ", oEvent.getSource().getModel().getData().Pnnnn.Schcd));
+						aFilters.push(new Filter("Filter", "EQ", oEvent.getSource().getModel().getData().Pnnnn.Slart)); break;
+					case "id_Ausbi":
+						//aFilters.push(new Filter("Filter", "EQ", oEvent.getSource().getModel().getData().Pnnnn.Ausbi));	
+						break;
 					default:
-						if (sId.split("_")[1].split("-").length > 1) { param = sId.split("_")[1].split("-")[0]; }
-						aFilters.push(new Filter("Fieldname", "EQ", param));
+
 				}
 				this._BChandleVHOpen(oEvent, aFilters);
 			},
-
 			_openDialog: function (pId, oData) {
 				var sId = "com.tupras.zhrempprofile.fragments." + pId;
 				this._oDialogPnnnn = this.byId(sId);
@@ -741,6 +846,13 @@ sap.ui.define([
 				}
 				if (pId === "it0022p") {
 					this._getAttach("UploadCollection0022", oData.Guid);
+					var aFilters = [
+						new Filter("Fieldname", FilterOperator.EQ, "Slabs"),
+						new Filter("Filter", FilterOperator.EQ, oData.Pnnnn.Slart)
+					];
+					var oBinding = this.byId("id_Slabs").getBinding("items");
+					oBinding.filter(aFilters);
+
 				}
 				if (pId === "it0006p") {
 					this._getAttach("UploadCollection0006", oData.Guid);
@@ -759,9 +871,26 @@ sap.ui.define([
 				this._oDialogPnnnn = undefined;
 			},
 			_onComboBox: function (oEvent) {
+				var aFilters = [];
 				switch (oEvent.getParameter("id").split("Main--")[1]) {
 					case "id_Schcd":
 						sap.ui.getCore().byId("id_Insti").setValue(oEvent.getParameter("value"));
+						break;
+					case "id_Zslrt":
+						aFilters = [
+							new Filter("Fieldname", FilterOperator.EQ, "Slart"),
+							new Filter("Filter", FilterOperator.EQ, oEvent.getSource().getModel().getData().Pnnnn.Zslrt)
+						];
+						var oBinding = this.byId("id_Slart").getBinding("items");
+						oBinding.filter(aFilters);
+						break;
+					case "id_Slart":
+						aFilters = [
+							new Filter("Fieldname", FilterOperator.EQ, "Slabs"),
+							new Filter("Filter", FilterOperator.EQ, oEvent.getSource().getModel().getData().Pnnnn.Slart)
+						];
+						var oBinding = this.byId("id_Slabs").getBinding("items");
+						oBinding.filter(aFilters);
 						break;
 				}
 			},

@@ -30,13 +30,9 @@ server:
       configuration:
         ignoreCertError: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
         backend:
-          - url: http://tupgwdev.tuprasnet.local:44300
-            path: /sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV
-            destination: TGD_XSENKRON
-            authenticationType: BasicAuthentication
-          - path: /sap
-            url: http://tupgwdev.tuprasnet.local:44300
-            destination: TGD_XSENKRON
+          - url: http://t4dev.tupras.sap.local:443
+            path: /sap
+            destination: T4D_XSENKRON
             authenticationType: BasicAuthentication
     - name: fiori-tools-preview
       afterMiddleware: fiori-tools-appreload

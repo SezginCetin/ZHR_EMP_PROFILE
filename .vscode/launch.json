@@ -21,9 +21,8 @@
       "internalConsoleOptions": "openOnSessionStart",
       "outputCapture": "std",
       "env": {
-        "run.config": "{\"handlerId\":\"fiori_tools\",\"runnableId\":\"/home/user/projects/zhr_emp_profile\"}",
-        "FIORI_TOOLS_BACKEND_CONFIG": "[{\"url\":\"http://tupgwdev.tuprasnet.local:44300\",\"path\":\"/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV\",\"destination\":\"TGD_XSENKRON\",\"authenticationType\":\"BasicAuthentication\"},{\"path\":\"/sap\",\"url\":\"http://tupgwdev.tuprasnet.local:44300\",\"destination\":\"TGD_XSENKRON\",\"authenticationType\":\"BasicAuthentication\"}]",
-        "FIORI_TOOLS_URL_PARAMS": "sap-ui-xx-viewCache=false&sap-ui-language=TR"
+        "FIORI_TOOLS_URL_PARAMS": "sap-ui-xx-viewCache=false&sap-ui-language=TR",
+        "run.config": "{\"handlerId\":\"fiori_tools\",\"runnableId\":\"/home/user/projects/zhr_emp_profile\"}"
       }
     }
   ],

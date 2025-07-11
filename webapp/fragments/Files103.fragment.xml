@@ -1,0 +1,44 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.uxap"
+	xmlns:ui="sap.ui.table"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:core="sap.ui.core" 
+	xmlns:upload="sap.m.upload">
+	<Dialog showHeader="false">
+ 		
+		<Panel expandable="false" headerText="{i18n>Files103}" width="auto" class="sapUiResponsiveMargin" expanded="true">
+			<content>
+				<upload:UploadSet id="UploadSetFiles_103" items="{ path: 'mainView>/Files103', templateShareable: false}"
+					instantUpload="true"								
+					uploadButtonInvisible="{=!${mainView>/UI/Files103/Editable}}"
+					uploadEnabled="{ parts: [{ path: '/Status' }, { path: 'mainView>/UI/Files103/Editable' }], formatter: '.formatter.EditMode' }"
+					uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/AttachmentSet" 
+					afterItemRemoved="onFileDeleted"
+					uploadCompleted="onUploadComplete"
+					beforeItemRemoved = "onBeforeItemRemoved"
+					beforeUploadStarts="onBeforeUploadStarts">
+					<upload:items>
+						<upload:UploadSetItem fileName="{mainView>Objecttext}" mediaType="{mainView>Reserve}"
+							url="{mainView>url}" enabledEdit="false"
+							statuses="{path: 'mainView>statuses', templateShareable: false}"
+							visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }">
+							<upload:statuses>
+								<ObjectStatus
+										title="{mainView>title}"
+										text="{mainView>text}" 
+										active="{mainView>active}"/>
+							</upload:statuses>
+						</upload:UploadSetItem>	
+					</upload:items>
+				</upload:UploadSet>
+			</content>
+		</Panel>		
+ 
+		<buttons> 
+			<Button text="{i18n>btnClose}" icon="sap-icon://reset" press="_closeDialog"/>
+		</buttons>
+
+		</Dialog>
+</core:FragmentDefinition>

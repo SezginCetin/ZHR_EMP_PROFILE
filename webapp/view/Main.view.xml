@@ -8,8 +8,13 @@
 							<ObjectPageHeader isObjectIconAlwaysVisible="false" isObjectTitleAlwaysVisible="false" showPlaceholder="true" objectImageShape="Circle"
 								objectTitle="{mainView>/User/Ename}" objectImageAlt="{mainView>/User/Pernr}"
 								objectImageURI="/sap/opu/odata/sap/HCMFAB_MYPROFILE_SRV/EmployeePictureSet('{mainView>/User/Pernr}')/$value" 
-								showTitleSelector="false" 	/>
+								showTitleSelector="false" >
+							<actions>
+							<ObjectPageHeaderActionButton id="btnAddNew103" text="{i18n>btn_photo}" icon="sap-icon://edit" press="onUploadPhoto" tooltip="edit" hideText="false" visible="{mainView>/UI/Files103/Visible}" /> 
+							</actions>	
+							</ObjectPageHeader>	
 						</headerTitle>
+
 						<headerContent>
 							<l:VerticalLayout>
 								<m:Text text=" {= parseFloat(${mainView>/User/Pernr}) }"/>
@@ -31,6 +36,7 @@
 							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0022" type="XML"/>
 							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0057" type="XML"/>
 							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.it0105" type="XML"/>
+							<core:Fragment fragmentName="com.tupras.zhrempprofile.fragments.Files" type="XML"/>
 						</sections>
 					</ObjectPageLayout>
 				</m:content>

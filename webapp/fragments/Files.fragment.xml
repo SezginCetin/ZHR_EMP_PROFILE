@@ -1,0 +1,106 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:u="sap.uxap"
+	xmlns:ui="sap.ui.table"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	xmlns:t="sap.ui.table"
+	xmlns:upload="sap.m.upload">
+	<u:ObjectPageSection id="id_OPS_Files" title="{i18n>titleFile01}" visible="{= ${mainView>/UI/Files001/Visible} === true ? true : false }">
+		<u:subSections>
+			<u:ObjectPageSubSection id="id_OPSS_Files">
+				<u:blocks>			
+					<!--
+					<Table id="TableFiles_001" sticky="ColumnHeaders,HeaderToolbar" width="auto" mode="MultiSelect" fixedLayout="false" inset="true" autoPopinMode="true" hiddenInPopin="None" 
+							items="{path: 'mainView>/Files001', templateShareable: false}" selectionChange="onSelectionChange">
+
+						<headerToolbar>
+							<OverflowToolbar>
+								<ToolbarSpacer /> 
+								<upload:ActionsPlaceholder id="uploadButton" placeholderFor="UploadButtonPlaceholder"  visible="{= ${mainView>/UI/Files001/Editable} === true ? true : false }"/>
+
+								<Button id="downloadSelectedButton" text="Download" enabled="false" press="onDownloadFiles" />
+							</OverflowToolbar>
+						</headerToolbar>
+
+						<dependents>
+							<plugins.UploadSetwithTable
+								id="UploadSetFiles_001"
+								uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/AttachmentSet"
+								multiple="true"
+								beforeUploadStarts="onBeforeUploadStarts" 
+								uploadCompleted="onUploadCompletedX"
+								beforeItemRemoved = "onBeforeItemRemoved"
+								afterItemRemoved="onFileDeleted"
+								onActivated="onPluginActivated" 
+								actions="uploadButton"
+								previewDialog="FilePreviewDialog">
+								<rowConfiguration>
+									<upload.UploadItemConfiguration
+										fileNamePath="fileName"
+										mediaTypePath="mediaType"
+										urlPath="url"
+										previewablePath="previewable"
+										fileSizePath="fileSize"
+										isTrustedSourcePath="trustedSource"	/>
+								</rowConfiguration>
+							</plugins.UploadSetwithTable>
+							<upload.FilePreviewDialog id="FilePreviewDialog" showCarouselArrows="true" maxFileSizeforPreview="5">
+							</upload.FilePreviewDialog>
+						</dependents>
+
+
+						<columns>
+							<Column><Text text="{sap>/#Attachment/ArObject/@sap:label}"/></Column> 
+							<Column><Text text="{sap>/#Attachment/Objecttext/@sap:label}"/></Column> 
+							<Column><Text text="{sap>/#Attachment/Reserve/@sap:label}"/></Column> 
+							<Column><Text text="{sap>/#Attachment/ArDate/@sap:label}"/></Column> 
+							<Column><Text text="{sap>/#Attachment/Creatime/@sap:label}"/></Column> 
+							
+							<Column hAlign="Center" width="4em" importance="High" />
+						</columns>
+						<items>
+							<ColumnListItem>
+								<cells>
+									<Text text="{mainView>ArObject}"/>  
+									<Text text="{mainView>Objecttext}"/>    
+									<Text text="{mainView>Reserve}"/>   
+									<Text text ="{path:'mainView>ArDate', type:'sap.ui.model.type.Date', formatOptions : { style:'medium', UTC: true}}"/>
+									<Text text="{mainView>Creatime}"/>    
+									<Button class="sapUiTinyMarginBegin" type="Transparent" icon="sap-icon://decline" press="onRemoveButtonPress" enabled="{= ${mainView>/UI/Files001/Editable} === true ? true : false }"/>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+
+					--> 
+
+							<upload:UploadSet id="UploadSetFiles_001" items="{ path: 'mainView>/Files001', templateShareable: false}"
+								instantUpload="true"								
+								uploadButtonInvisible="{=!${mainView>/UI/Files001/Editable}}"
+								uploadEnabled="{ parts: [{ path: '/Status' }, { path: 'mainView>/UI/Files001/Editable' }], formatter: '.formatter.EditMode' }"
+								uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/AttachmentSet" 
+								afterItemRemoved="onFileDeleted"
+								uploadCompleted="onUploadComplete"
+								beforeItemRemoved = "onBeforeItemRemoved"
+								beforeUploadStarts="onBeforeUploadStarts">
+								<upload:items>
+									<upload:UploadSetItem fileName="{mainView>Objecttext}" mediaType="{mainView>Reserve}"
+										url="{mainView>url}" enabledEdit="false"
+										statuses="{path: 'mainView>statuses', templateShareable: false}"
+										visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }">
+										<upload:statuses>
+											<ObjectStatus
+													title="{mainView>title}"
+													text="{mainView>text}" 
+													active="{mainView>active}"/>
+										</upload:statuses>
+									</upload:UploadSetItem>	
+								</upload:items>
+							</upload:UploadSet>
+				</u:blocks>
+			</u:ObjectPageSubSection>
+		</u:subSections>
+	</u:ObjectPageSection>
+</core:FragmentDefinition>

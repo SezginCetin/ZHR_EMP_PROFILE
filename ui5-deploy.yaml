@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
 
-specVersion: '3.1'
+specVersion: "3.1"
 metadata:
-  name: env:UI5_PROJECT
+  name: com.tupras.zhrempprofile
 type: application
 builder:
   resources:
@@ -14,13 +14,13 @@ builder:
       afterTask: generateCachebusterInfo
       configuration:
         target:
-          url: env:UI5_SERVER
-        credentials:
-          username: env:UI5_USERNAME
-          password: env:UI5_PASSWORD
+          destination: T4D_XSENKRON
+          url: http://t4dev.tupras.sap.local:443
         app:
-          name: env:UI5_PROJECT
-          description: env:UI5_PROJECT
-          package: env:UI5_PACKAGE
-          transport: TGDK905736
+          name: zhrempprofile
+          description: Kişisel Veriler          
+          package: ZFIORI
+          transport: T4DK975645
+        exclude:
+          - /test/
 
