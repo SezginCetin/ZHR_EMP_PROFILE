@@ -69,6 +69,24 @@ sap.ui.define([
 				var oModel = this.getModel();
 				var oModelSAP = this.getOwnerComponent().getModel("sap");
 
+				var navContact = ""; 
+				var complete_url = window.location.href;
+				var pieces = complete_url.split("?");
+				var params = pieces[1].split("&");
+				$.each(params, function (key, value) {
+					var param_value = value.split("=");
+					if (param_value[0] == "navContact") {
+						navContact = param_value[1].substring(0, 1);
+					} 
+				});
+				if (navContact == "X") {
+					var oObjectPageLayout = this.byId("ObjectPageLayout");
+					var oObjectPageSection = this.byId("id_OPS_it0105");
+					oObjectPageLayout.setSelectedSection(oObjectPageSection);
+					var oIconTab = this.byId("id_OPSS_it0105_icon");
+					oIconTab.setSelectedKey(2);
+				}
+
 				this._oBusy.open();
 				var aFilters = [
 					new Filter("Fieldname", FilterOperator.EQ, "State"),

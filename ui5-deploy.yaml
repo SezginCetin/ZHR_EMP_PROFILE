@@ -20,7 +20,7 @@ builder:
           name: zhrempprofile
           description: Kişisel Veriler          
           package: ZFIORI
-          transport: T4DK975645
+          transport: T4DK979750
         exclude:
           - /test/
 

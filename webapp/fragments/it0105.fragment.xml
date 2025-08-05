@@ -4,10 +4,10 @@
 		<u:subSections>
 			<u:ObjectPageSubSection id="id_OPSS_it0105">
 				<u:blocks>
-					<IconTabBar expanded="{device>/isNoPhone}" class="sapUiResponsiveContentPadding" headerBackgroundDesign="Translucent">
+					<IconTabBar id="id_OPSS_it0105_icon" expanded="{device>/isNoPhone}" class="sapUiResponsiveContentPadding" headerBackgroundDesign="Translucent">
 						<items>
 							<!--Cep Telefonu -->
-							<IconTabFilter text="{i18n>Subty0004}" visible="{mainView>/UI/Communication/Visible}">
+							<IconTabFilter text="{i18n>Subty0004}" visible="{mainView>/UI/Communication/Visible}" key="1">
 								<form:SimpleForm maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
 									emptySpanM="4" columnsL="1" columnsM="1">
 									<form:toolbar>
@@ -39,7 +39,7 @@
 
 
  
-							<IconTabFilter text="{i18n>Subty0006_3}" visible="{mainView>/UI/Address3/Visible}">
+							<IconTabFilter text="{i18n>Subty0006_3}" visible="{mainView>/UI/Address3/Visible}" key="2">
 								<form:SimpleForm maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
 									emptySpanM="4" columnsL="1" columnsM="1">
 									<form:toolbar>
