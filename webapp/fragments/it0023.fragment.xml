@@ -1,0 +1,103 @@
+<core:FragmentDefinition
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:u="sap.uxap"
+    xmlns="sap.ui.table"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table"
+>
+    <u:ObjectPageSection
+        id="id_OPS_it0023"
+        title="{i18n>title0023}"
+        visible="{mainView>/UI/Outside/Visible}"
+    >
+        <u:subSections>
+            <u:ObjectPageSubSection id="id_OPSS_it0023">
+                <u:blocks>
+                    <m:IconTabBar expanded="{device>/isNoPhone}">
+                        <m:items>
+                            <m:IconTabFilter text="{i18n>title0023}">
+                                <m:Table
+                                    id="table0023"
+                                    items="{mainView>/Outside}"
+                                >
+                                    <m:headerToolbar>
+                                        <m:Toolbar>
+                                            <m:Label text="{i18n>OutsideInfo}" />
+                                            <m:ToolbarSpacer />
+                                            <m:Button
+                                                id="btnAddNew0023"
+                                                text="{i18n>btnAddNew}"
+                                                press="_onBtnClick0023"
+                                                icon="sap-icon://add-document"
+                                                visible="{mainView>/UI/Outside/Editable}"
+                                            />
+                                        </m:Toolbar>
+                                    </m:headerToolbar>
+                                    <m:columns>
+                                        <m:Column demandPopin="true">
+                                            <m:Text text="{i18n>Statu}" />
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:Text
+                                                text="{sap>/#PersonelData0023/Pakey/Begda/@sap:label}"
+                                            />
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:Text
+                                                text="{sap>/#PersonelData0023/Pakey/Endda/@sap:label}"
+                                            />
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:Text
+                                                text="{sap>/#PersonelData0023/Pnnnn/Arbgb/@sap:label}"
+                                            />
+                                        </m:Column>
+										 <m:Column>
+                                            <m:Text
+                                                text="{sap>/#PersonelData0023/Pnnnn/Ort01/@sap:label}"
+                                            />
+                                        </m:Column>
+                                        <m:Column
+                                            hAlign="Center"
+                                            width="4em"
+                                        />
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem>
+                                            <m:cells>
+                                                <m:ObjectStatus
+                                                    text="{ parts: [ {path:'mainView>Statu'}, {path:'i18n>Field_Statu'} ] , formatter:'.formatter.KeyValueField'}"
+                                                    state="{ path: 'mainView>Statu', formatter: '.formatter.StatuState' }"
+                                                />
+                                                <m:Text
+                                                    text="{ path:'mainView>Pakey/Begda', type:'sap.ui.model.type.Date', formatOptions: { style: 'short'} }"
+                                                />
+                                                <m:Text
+                                                    text="{ path:'mainView>Pakey/Endda', type:'sap.ui.model.type.Date', formatOptions: { style: 'short'} }"
+                                                />
+                                                <m:Text
+                                                    text="{mainView>Pnnnn/Arbgb}"
+                                                />
+												 <m:Text
+                                                    text="{mainView>Pnnnn/Ort01}"
+                                                />
+                                                <m:Button
+                                                    id="btnEdit0023"
+                                                    icon="sap-icon://edit"
+                                                    press="_onBtnClick0023"
+                                                />
+                                            </m:cells>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </m:IconTabFilter>
+                        </m:items>
+                    </m:IconTabBar>
+                </u:blocks>
+            </u:ObjectPageSubSection>
+        </u:subSections>
+    </u:ObjectPageSection>
+</core:FragmentDefinition>

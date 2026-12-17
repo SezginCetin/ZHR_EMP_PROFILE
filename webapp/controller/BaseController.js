@@ -131,6 +131,7 @@ sap.ui.define([
 			if (!this._oDialog) {
 				this._oDialog = null;
 			}
+			var oMainModel = this.getModel("mainView");
 			this._oDialogId = oEvent.getParameter("id").split("--")[1];
 			this._oSHFieldId = oEvent.getParameter("id");
 			this._oDialog = new sap.m.SelectDialog({
@@ -138,7 +139,7 @@ sap.ui.define([
 				noDataText: "No Data Found",
 				growingThreshold: 20,
 				cancel: this._BChandleVHClose,
-				confirm: [this._BChandleVHClose, this],
+				confirm: [this._BChandleVHClose, this, oMainModel],
 				search: this._BChandleVHSearch,
 				items: {
 					path: oId,
@@ -182,7 +183,7 @@ sap.ui.define([
 					}
 
 					oEvent.getSource().getBinding("items").filter([]);
-					sap.ui.controller("com.tupras.zhrempprofile.controller.Main")._BChandleVHCloseMain(sId, oSelected);
+					sap.ui.controller("com.tupras.zhrempprofile.controller.Main")._BChandleVHCloseMain(sId, oSelected, this.getModel("mainView"),this);
 				}
 			}
 		},

@@ -1,6 +1,6 @@
 <core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap"
 	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt"  xmlns:upload="sap.m.upload">
-	<m:Dialog showHeader="false">
+	<m:Dialog showHeader="false" escapeHandler=".handleEscape">
 		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
 			<m:items>
 				<m:IconTabFilter text="{i18n>title0057}" enabled="{mainView>/UI/Membership/Editable}">
@@ -9,8 +9,9 @@
 						<form:content>
 							<m:Label text="{i18n>Statu}" class="formLabel"/>
 							<m:VBox>
-							<m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
-								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" />
+							<m:Text text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}" />
+							<!-- <m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
+								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" /> -->
 
 							<m:MessageStrip text="{i18n>Msg04}" showIcon="false" showCloseButton="true" type="Warning"
 										 visible="{= ${mainView>/User/Trfgr} === 'PL-1' ||  ${mainView>/User/Trfgr} === 'PL-2'  ||  ${mainView>/User/Trfgr} === 'PL-3' ||  ${mainView>/User/Trfgr} === 'PL-4' ||  ${mainView>/User/Trfgr} === ''  ? false : true }"/>	
@@ -73,13 +74,19 @@
 									</m:ColumnListItem>
 								</m:items>
 							</m:Table>
+							</form:content>
+							</form:SimpleForm>
 
-							<m:Label text="{i18n>titleAttach}" class="formLabel" required="true"/>
-	
-							<upload:UploadSet id="UploadCollection0057" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
-								instantUpload="false"
+							<m:Panel expandable="false" headerText="{i18n>titleAttach}" width="auto" class="sapUiResponsiveMargin" expanded="true">
+							<m:content>	
+							<!-- <m:Label text="{i18n>titleAttach}" class="formLabel" required="true"/> -->
+							<m:MessageStrip text="{i18n>Msg33}" showIcon="false" />
+							<upload:UploadSet id="UploadCollection0057" class="zhrPendingUpload" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
+								instantUpload="true" terminationEnabled="false"	
 								uploadButtonInvisible="{=!${mainView>/UI/Membership/Editable}}"
 								uploadEnabled="{ parts: [{ path: '/Status' }, { path: 'mainView>/UI/Membership/Editable' }], formatter: '.formatter.EditMode' }"
+								uploadCompleted="onUploadComplete"
+								mediaTypes="application/pdf"
 								uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
 								afterItemRemoved="onFileDeleted"
 								beforeUploadStarts="onBeforeUploadStarts">
@@ -89,9 +96,11 @@
 										visibleRemove= "{ path: '/Status', formatter: '.formatter.EditMode' }"/>
 								</upload:items>
 							</upload:UploadSet> 
+									</m:content>
+						</m:Panel>
 			 
-					</form:content>
-					</form:SimpleForm>
+				
+				
 
 				</m:IconTabFilter> 
 	 

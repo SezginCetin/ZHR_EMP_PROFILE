@@ -9,20 +9,18 @@ server:
     - name: fiori-tools-proxy
       afterMiddleware: compression
       configuration:
-        ignoreCertError: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        ignoreCertError: true # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
         ui5:
           path:
             - /resources
             - /test-resources
           url: https://ui5.sap.com
-
+          version: 1.136.24
         backend:
-          - url: http://t4dev.tupras.sap.local:443
-            path: /sap
-            destination: T4D_XSENKRON
-            authenticationType: BasicAuthentication
- 
-
+          - path: /sap
+            url: https://10.210.1.141:443
+            client: '100'
+            # destination: T4D_XSENKRON
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:

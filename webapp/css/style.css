@@ -1,1 +1,6 @@
-/* Enter your custom styles here */
+/* Yeni talepte (talep no oluşmadan) popup'lardaki bekleyen dokümanlarda "Beklemede / %0" alanını gizle.
+   Sadece zhrPendingUpload sınıflı UploadSet'lerde (it0006p/it0021p/it0022p/it0057p) geçerli;
+   anında yükleme yapan bölümleri (Adli Sicil Kaydı vb.) etkilemez. */
+.zhrPendingUpload .sapMUSProgressBox:has(.sapMPIValueMin) {
+    display: none;
+}

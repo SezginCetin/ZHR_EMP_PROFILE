@@ -1,6 +1,6 @@
 <core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap"
 	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt"  xmlns:upload="sap.m.upload">
-	<m:Dialog showHeader="false">
+	<m:Dialog showHeader="false" escapeHandler=".handleEscape">
 		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
 			<m:items>
 				<m:IconTabFilter text="{i18n>title0021}" enabled="{mainView>/UI/Family/Editable}">
@@ -9,21 +9,23 @@
 						<form:content>
 							 
 							<m:Label text="{i18n>Statu}" class="formLabel"/>
-							<m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
-								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" showCloseButton="false"/>
+							<m:Text text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}" />
+							<!-- <m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
+								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" showCloseButton="false" /> -->
 							 
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Famsa/@sap:label}" class="formLabel" required="true" design="Bold"/>
-							<m:Select id="id_SelectFamsa" selectedKey="{/Pnnnn/Famsa}"  change="_onChangeSelect"
+							<!-- id="id_SelectFamsa" -->
+							<m:Select name="id_SelectFamsa"  selectedKey="{/Pnnnn/Famsa}"  change="_onChangeSelect"
 								enabled="{= ${/Guid} === '0' ? true : false }"
 								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Subty'}, { path : 'Filter', operator : 'EQ', value1 : '0021'} ] , templateShareable:false}">
 								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
 							</m:Select>
 
 
-							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Emrgn/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:Label id="id_SelectReasonLabel" text="{sap>/#PersonelData0021/Pnnnn/Emrgn/@sap:label}" class="formLabel" required="true" design="Bold"/>
 							<l:VerticalLayout  id="id_SelectReasonContent" 	width="100%">
 								<l:content>
-									<m:Select id="id_SelectReason" selectedKey="{/Pnnnn/Emrgn}"   change="_onChangeSelect"
+									<m:Select name="id_SelectReason" id="id_SelectReason" selectedKey="{/Pnnnn/Emrgn}"   change="_onChangeSelect"
 										items="{ path: 'model>/changeReason', templateShareable:false}" >
 										<core:Item text="{model>Value}" key="{model>Key}"/>
 									</m:Select>
@@ -40,11 +42,12 @@
 							</m:Select>
 							<!--Adı-->
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Favor/@sap:label}" class="formLabel" required="true" design="Bold"/>
-							<m:Input value="{/Pnnnn/Favor}" type="Text" 
+
+							<m:Input value="{/Pnnnn/Favor}" type="Text" liveChange = "onLiveChangeToUpper"
 								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"/>
 							<!--Soyadı-->
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fanam/@sap:label}" class="formLabel" required="true" design="Bold"/>
-							<m:Input value="{/Pnnnn/Fanam}" type="Text" 
+							<m:Input value="{/Pnnnn/Fanam}" type="Text" liveChange = "onLiveChangeToUpper"
 								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"/>
 							<!--Doğum tarihi-->
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fgbdt/@sap:label}" class="formLabel" required="true" design="Bold"/>
@@ -52,7 +55,7 @@
 								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"/>
 							<!--Doğum yeri-->
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fgbot/@sap:label}" class="formLabel"  design="Bold"/>
-							<m:Input value="{/Pnnnn/Fgbot}" type="Text"  
+							<m:Input value="{/Pnnnn/Fgbot}" type="Text" liveChange = "onLiveChangeToUpper"
 								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"/>
 
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Erbnr/@sap:label}" class="formLabel" required="true" design="Bold"/>
@@ -62,6 +65,7 @@
 							<!--Doğduğu Ülke-->
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fgbld/@sap:label}" class="formLabel"  design="Bold"/>
 							<m:ComboBox
+								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"
 								showSecondaryValues= "true" selectedKey="{/Pnnnn/Fgbld}"
 								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Land1'} ] , templateShareable:false,length : 500 }">
 								<core:ListItem text="{mainView>Value}" key="{mainView>Key}" additionalText = "{mainView>Key}"/>
@@ -71,20 +75,25 @@
 							<!--Uyruğu-->
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fanat/@sap:label}" class="formLabel"  design="Bold"/>
 							<m:ComboBox
+								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"
 								showSecondaryValues= "true" selectedKey="{/Pnnnn/Fanat}"
 								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Land1'} ] , templateShareable:false,length : 500 }">
 								<core:ListItem text="{mainView>Value}" key="{mainView>Key}" additionalText = "{mainView>Key}"/>
 							</m:ComboBox>
 
-							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fnmzu/@sap:label}" class="formLabel"  design="Bold"/>
+							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Fnmzu/@sap:label}" class="formLabel"  design="Bold" visible="{mainView>/FnmzuVis}" required="{mainView>/FnmzuEdit}"/>
 							<m:VBox>
-							<m:Select selectedKey="{/Pnnnn/Fnmzu}" 
-								enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"
-								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Fnmzu'} ] , templateShareable:false}">
-								<core:Item text="{mainView>Value}" key="{mainView>Value}"/>
+							<!-- enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }" -->
+							<m:Select selectedKey="{/Pnnnn/Fnmzu}" forceSelection="false" id="id_Fnmzu"
+								 enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Fnmzu'} ] , templateShareable:false}"
+								visible="{mainView>/FnmzuVis}" editable="{mainView>/FnmzuEdit}" change="onFnmzuChange"
+								 >
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
 							</m:Select>
-							<m:Link id = "idLinkTSS" text="{i18n>Lbl_TSSForm}" 	press="_FileTemplate($event ,'TSS')"  visible="{= ${/Pnnnn/Fnmzu} === 'Tamamlyc.Silver'  ? true : false }"/>	
-							<m:Link id = "idLinkVSS" text="{i18n>Lbl_VSSForm}" 	press="_FileTemplate($event ,'VSS')"  visible="{= ${/Pnnnn/Fnmzu} === 'Vakıf Sağlık'  ? true : false }"/>
+							<m:Link id = "idLinkTSS" text="{i18n>Lbl_TSSForm}" 	press="_FileTemplate($event ,'TSS')"  visible="{= ${/Pnnnn/Fnmzu} === 'B' &amp;&amp; ( ${/Pnnnn/Emrgn} === 'E' || ${/Pnnnn/Emrgn} === 'G' || ${/Pnnnn/Emrgn} === 'D' ) ? true : false }"/>	
+							<m:Link id = "idLinkVSS" text="{i18n>Lbl_VSSForm}" 	press="_FileTemplate($event ,'VSS')"  visible="{= ${/Pnnnn/Fnmzu} === 'A' &amp;&amp; ( ${/Pnnnn/Emrgn} === 'E' || ${/Pnnnn/Emrgn} === 'G' || ${/Pnnnn/Emrgn} === 'D' ) ? true : false }"/>
+							<m:Text text="{i18n>Lbl_VSSForm_Child}" visible="{= ${/Pnnnn/Fnmzu} === 'A' &amp;&amp; ${/Pnnnn/Famsa} === '2'}"/> 
 							</m:VBox>
 
 							<m:Label text="{sap>/#PersonelData0021/Pnnnn/Zztelnr/@sap:label}" class="formLabel"  design="Bold" required="true" />
@@ -101,11 +110,15 @@
 							<m:CheckBox selected="{/Pnnnn/Zztup}" enabled="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? false : true }"	 
 										visible="{= ${/Pnnnn/Famsa} === '1' ? true : false }" />									
 
-							<m:Label text="{sap>/#PersonelData0021/Pakey/Begda/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<!-- <m:Label text="{sap>/#PersonelData0021/Pakey/Begda/@sap:label}" class="formLabel" required="true" design="Bold"/>
 							<m:DatePicker dateValue="{/Pakey/Endda}" valueFormat="yyyyMMdd" displayFormat="short" width="150px"
 								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
-								visible="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? true : false }"/>
+								visible="{= ${/Pnnnn/Emrgn} === 'B' ||  ${/Pnnnn/Emrgn} === 'V' ? true : false }"/> -->
 
+							<m:Label text="{i18n>ColumnBegda}" class="formLabel" required="true" design="Bold"/>
+							<m:DatePicker dateValue="{/Pakey/Begda}" valueFormat="yyyyMMdd" displayFormat="short" width="150px"
+								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
+								visible="{= ${/Pnnnn/Emrgn} === 'E' ? true : false }"/>
 						</form:content>
 					</form:SimpleForm>
 
@@ -113,13 +126,16 @@
 					<m:Panel expandable="false" headerText="{i18n>titleAttach}" width="auto" class="sapUiResponsiveMargin" expanded="true">
 						<m:content>
 							<m:MessageStrip text="{i18n>Msg03}" showIcon="false" />
-							<upload:UploadSet id="UploadCollection0021" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
-								instantUpload="false"
+							<m:MessageStrip text="{i18n>Msg33}" showIcon="false" />
+							<upload:UploadSet id="UploadCollection0021" class="zhrPendingUpload" items="{ path: 'sap>/PersonelDataFileSet', templateShareable: false}"
+								instantUpload="true" terminationEnabled="false"	
 								uploadButtonInvisible="{=!${mainView>/UI/Family/Editable}}"
 								uploadEnabled="{ parts: [{ path: '/Status' }, { path: 'mainView>/UI/Family/Editable' }], formatter: '.formatter.EditMode' }"
 								uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/PersonelDataFileSet" 
+								uploadCompleted="onUploadComplete"
 								afterItemRemoved="onFileDeleted"
 								beforeItemRemoved = "onBeforeItemRemoved"
+								mediaTypes="application/pdf"
 								beforeUploadStarts="onBeforeUploadStarts">
 								<upload:items>
 									<upload:UploadSetItem fileName="{sap>FileName}" mediaType="{sap>FileType}"

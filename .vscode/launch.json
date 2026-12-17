@@ -26,32 +26,32 @@
       }
     },
     {
-        "name": "zhr_emp_profile-config2",
-        "type": "node",
-        "request": "launch",
-        "cwd": "${workspaceFolder}",
-        "runtimeExecutable": "npx",
-        "windows": {
-            "runtimeExecutable": "npx.cmd"
-        },
-        "runtimeArgs": [
-            "fiori",
-            "run"
-        ],
-        "args": [
-            "--open",
-            "index.html"
-        ],
-        "console": "internalConsole",
-        "internalConsoleOptions": "openOnSessionStart",
-        "outputCapture": "std",
-        "env": {
-            "run.config": "{\"handlerId\":\"fiori_tools\",\"runnableId\":\"/home/user/projects/zhr_emp_profile\"}",
-            "FIORI_TOOLS_BACKEND_CONFIG": "[{\"url\":\"http://t4dev.tupras.sap.local:443\",\"path\":\"/sap\",\"destination\":\"T4D_XSENKRON\",\"authenticationType\":\"BasicAuthentication\"}]",
-            "FIORI_TOOLS_URL_PARAMS": "sap-ui-xx-viewCache=false&navContact=X"
-        }
+      "name": "zhr_emp_profile-config2",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "npx",
+      "windows": {
+        "runtimeExecutable": "npx.cmd"
+      },
+      "runtimeArgs": [
+        "fiori",
+        "run"
+      ],
+      "args": [
+        "--open",
+        "test/flpSandbox.html"
+      ],
+      "console": "internalConsole",
+      "internalConsoleOptions": "openOnSessionStart",
+      "outputCapture": "std",
+      "env": {
+        "run.config": "{\"handlerId\":\"fiori_tools\",\"runnableId\":\"/home/user/projects/zhr_emp_profile\"}",
+        "FIORI_TOOLS_BACKEND_CONFIG": "[{\"url\":\"http://t4dev.tupras.sap.local:443\",\"path\":\"/sap\",\"destination\":\"T4D_XSENKRON\",\"authenticationType\":\"BasicAuthentication\"}]",
+        "FIORI_TOOLS_URL_PARAMS": "sap-ui-xx-viewCache=false"
+      }
     }
   ],
   "compounds": [],
-  "version": ""
+  "version": "0.2.0"
 }

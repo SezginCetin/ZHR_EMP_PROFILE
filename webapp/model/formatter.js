@@ -30,6 +30,12 @@ sap.ui.define([], function () {
 			return value;
 		},
 
+		toUpperCase: function(oValue) {
+			if (oValue) {
+				oValue.toUpperCase();
+			}
+		},
+
 		EditMode: function (sStatu,sEnabled) {
 			if(sEnabled){
 				if(sEnabled === false){ return false }

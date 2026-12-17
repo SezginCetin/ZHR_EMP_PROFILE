@@ -75,15 +75,15 @@
 					</Table>
 
 					--> 
-
 							<upload:UploadSet id="UploadSetFiles_001" items="{ path: 'mainView>/Files001', templateShareable: false}"
-								instantUpload="true"								
+								instantUpload="true" terminationEnabled="false"					
 								uploadButtonInvisible="{=!${mainView>/UI/Files001/Editable}}"
 								uploadEnabled="{ parts: [{ path: '/Status' }, { path: 'mainView>/UI/Files001/Editable' }], formatter: '.formatter.EditMode' }"
 								uploadUrl="/sap/opu/odata/sap/ZHR_EMP_PROFILE_SRV/AttachmentSet" 
 								afterItemRemoved="onFileDeleted"
 								uploadCompleted="onUploadComplete"
-								beforeItemRemoved = "onBeforeItemRemoved"
+								mediaTypes="application/pdf"
+								beforeItemRemoved = "onBeforeItemRemoved" 
 								beforeUploadStarts="onBeforeUploadStarts">
 								<upload:items>
 									<upload:UploadSetItem fileName="{mainView>Objecttext}" mediaType="{mainView>Reserve}"

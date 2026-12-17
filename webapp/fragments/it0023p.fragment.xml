@@ -1,0 +1,85 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap"
+	xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:tnt="sap.tnt"  xmlns:upload="sap.m.upload">
+	<m:Dialog showHeader="false" escapeHandler=".handleEscape">
+		<m:IconTabBar expanded="{device>/isNoPhone}" select="_onIconTabSelect">
+			<m:items>
+				<m:IconTabFilter text="{i18n>title0023}" enabled="{mainView>/UI/Outside/Editable}">
+					<form:SimpleForm id="id_OPSS_it0023p" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4"
+						emptySpanM="4" columnsL="1" columnsM="1">
+						<form:content>
+							 
+							<m:Label text="{i18n>Statu}" class="formLabel"/>
+							<m:Text text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}" />
+							<!-- <m:MessageStrip text="{ parts: [ {path:'/Statu'}, 'i18n>Field_Statu' ] , formatter:'.formatter.KeyValueField'}"
+								type="{ path: '/Statu', formatter: '.formatter.StatuState' }" showIcon="false" showCloseButton="false"/> -->
+							 
+							<m:Label text="{sap>/#PersonelData0023/Pnnnn/Arbgb/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:Input value="{ path: '/Pnnnn/Arbgb', type: 'custom.type.StringExtended' }" maxLength="60" valueState="{/Arbgbf}" type="Text"
+								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" />
+
+							<m:Label text="{sap>/#PersonelData0023/Pnnnn/Ort01/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:Input value="{ path: '/Pnnnn/Ort01', type: 'custom.type.StringExtended' }" maxLength="25" valueState="{/Ort01f}" type="Text"
+								enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" placeholder="{i18n>maxLength25}"/>
+
+							<m:Label text="{sap>/#PersonelData0023/Pnnnn/Branc/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:ComboBox id="id_Branc" selectedKey="{/Pnnnn/Branc}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Branc'} ], templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:ComboBox>
+
+							<m:Label text="{sap>/#PersonelData0023/Pnnnn/Zzskt/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:ComboBox id="id_Zzskt" selectedKey="{/Pnnnn/Zzskt}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Zzskt'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:ComboBox>
+
+							<m:Label text="{sap>/#PersonelData0023/Pnnnn/Zzfnc/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:ComboBox id="id_Zzfnc" selectedKey="{/Pnnnn/Zzfnc}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Zzfnc'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:ComboBox>
+
+							<m:Label text="{sap>/#PersonelData0023/Pnnnn/Zzlnd/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:ComboBox id="id_Zzlnd" selectedKey="{/Pnnnn/Zzlnd}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" change="onZzlnd"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Zzlnd'} ] , length : 1000, templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:ComboBox>
+
+							<m:Label text="{sap>/#PersonelData0023/Pnnnn/Zzbln/@sap:label}" class="formLabel" required="false" design="Bold"/>
+							<m:ComboBox id="id_Zzbln" selectedKey="{/Pnnnn/Zzbln}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
+								items="{ path: 'mainView>/ZzblnSet', length : 1000, templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:ComboBox>
+
+							<m:Label text="{sap>/#PersonelData0023/Pnnnn/Zzcty/@sap:label}" class="formLabel" required="true" design="Bold"/>
+							<m:ComboBox id="id_Zzcty" selectedKey="{/Pnnnn/Zzcty}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"
+								items="{ path: 'mainView>/sKeyValue', filters : [ { path : 'Fieldname', operator : 'EQ', value1 : 'Zzcty'} ] , templateShareable:false}">
+								<core:Item text="{mainView>Value}" key="{mainView>Key}"/>
+							</m:ComboBox>
+
+							<m:Label text="{sap>/#PersonelData0023/Pakey/Begda/@sap:label}" class="formLabel" design="Bold" required="true"/>
+							<m:DatePicker dateValue="{/Pakey/Begda}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" valueFormat="yyyyMMdd"
+								displayFormat="short" width="150px"/>
+							<m:Label text="{sap>/#PersonelData0023/Pakey/Endda/@sap:label}" class="formLabel" design="Bold" required="true"/>
+							<m:DatePicker dateValue="{/Pakey/Endda}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }" valueFormat="yyyyMMdd"
+								displayFormat="short" width="150px" minDate="{/Pakey/Begda}"/>
+
+
+							<m:Label text="{sap>/#PersonelData0023/Pnnnn/Zzkst/@sap:label}" class="formLabel"/>
+							<m:CheckBox selected="{/Pnnnn/Zzkst}" enabled="{ path: '/Status', formatter: '.formatter.EditMode' }"   />
+
+
+							<m:Label text=" " class="formLabel"/>
+							<m:MessageStrip text="{mainView>/User/OutsideTotal}" showIcon="false" />
+
+						</form:content>
+					</form:SimpleForm>
+				</m:IconTabFilter>
+			</m:items>
+		</m:IconTabBar>
+		<m:buttons>
+			<m:Button id="btnSave0023" icon="sap-icon://save" text="{i18n>btnSave}" press="_onBtnClick0023" visible="{mainView>/UI/Outside/Editable}"/>
+			<m:Button text="{i18n>btnClose}" icon="sap-icon://reset" press="_closeDialog"/>
+		</m:buttons>
+	</m:Dialog>
+</core:FragmentDefinition>

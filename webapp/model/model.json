@@ -19,11 +19,11 @@
             "Key": "D",
             "Value": "Doğum",
             "Famsa":"2"
-        },
+        }, 
         {
             "Key": "V",
             "Value": "Vefat",
-            "Famsa":"" 
+            "Famsa":"X" 
         }
     ]
 }
