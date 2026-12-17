@@ -13,14 +13,20 @@ builder:
     - name: deploy-to-abap
       afterTask: generateCachebusterInfo
       configuration:
+        ignoreCertError: true
         target:
-          destination: T4D_XSENKRON
-          url: http://t4dev.tupras.sap.local:443
+          # destination: T4D_XSENKRON
+          url: https://10.210.1.141:443
+          client: '100'
+          auth: basic
+        credentials:
+          username: env:UI5_USERNAME # References the UI5_USERNAME environment variable
+          password: env:UI5_PASSWORD # References the UI5_PASSWORD environment variable
         app:
           name: zhrempprofile
           description: Kişisel Veriler          
           package: ZFIORI
-          transport: T4DK9A01KC
+          transport: T4DK9A09Y2
         exclude:
           - /test/
 
